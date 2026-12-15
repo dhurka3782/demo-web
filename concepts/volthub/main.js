@@ -16,7 +16,7 @@ const DEV = [
   ['Tick Watch S', 'Smart watch', 24900, '⌚', ['1.8" display', 'Heart rate · sleep', '7 day battery'], '1 year warranty'],
   ['Charge Pack 20K', 'Power bank', 9800, '🔋', ['20 000 mAh', '45 W fast charge', 'USB-C + USB-A'], '6 months warranty'],
 ];
-$('#dgrid').innerHTML = DEV.map((d, i) => `<article class="dev" data-cursor="Reserve"><span class="em" aria-hidden="true">${d[3]}</span><small>${d[1]}</small><h3>${d[0]}</h3><ul class="specs">${d[4].map((s) => `<li>${s}</li>`).join('')}</ul><div class="row"><span><b>${rs(d[2])}</b><br><span class="w">✓ ${d[5]}</span></span><button type="button" class="add" data-i="${i}" aria-label="Reserve ${d[0]}">Reserve</button></div></article>`).join('');
+$('#dgrid').innerHTML = DEV.map((d, i) => `<article class="dev" data-cursor="Reserve"><div class="dimg slot" data-img="volthub/p-${i + 1}.jpg" data-alt="${d[0]}"><span class="fb em" aria-hidden="true">${d[3]}</span></div><small>${d[1]}</small><h3>${d[0]}</h3><ul class="specs">${d[4].map((s) => `<li>${s}</li>`).join('')}</ul><div class="row"><span><b>${rs(d[2])}</b><br><span class="w">✓ ${d[5]}</span></span><button type="button" class="add" data-i="${i}" aria-label="Reserve ${d[0]}">Reserve</button></div></article>`).join('');
 $('#ogrid').innerHTML = [['10%', 'Off earbuds when bought with any phone', 'Sample offer'], ['0%', 'Installments on laptops, 6 months', 'Sample offer'], ['Free', 'Screen guard and case with every phone', 'Sample offer']].map(([b, t, s]) => `<div class="of"><b>${b}</b><span>${t}</span><small>${s}</small></div>`).join('');
 
 // ---- trust layer (sample content)

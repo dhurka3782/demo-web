@@ -18,7 +18,7 @@ const CATS = [
 ];
 const ITEMS = CATS.flatMap(([, , list]) => list);
 let k = 0;
-$('#cats').innerHTML = CATS.map(([em, name, list]) => `<article class="cat" data-cursor="Add"><header><span aria-hidden="true">${em}</span><h3>${name}</h3></header><ul>${list.map(([n, d]) => `<li><span><b>${n}</b><small>${d}</small></span><button type="button" class="add" data-i="${k++}" aria-label="Add ${n} to quote">+ Add</button></li>`).join('')}</ul></article>`).join('');
+$('#cats').innerHTML = CATS.map(([em, name, list]) => `<article class="cat" data-cursor="Add"><div class="cimg slot" data-img="buildmart/cat-${CATS.findIndex((c) => c[1] === name) + 1}.jpg" data-alt="${name}"></div><header><span aria-hidden="true">${em}</span><h3>${name}</h3></header><ul>${list.map(([n, d]) => `<li><span><b>${n}</b><small>${d}</small></span><button type="button" class="add" data-i="${k++}" aria-label="Add ${n} to quote">+ Add</button></li>`).join('')}</ul></article>`).join('');
 
 // ---- trust layer (sample content)
 const HOURS = [null, [450, 1080], [450, 1080], [450, 1080], [450, 1080], [450, 1080], [450, 960]];

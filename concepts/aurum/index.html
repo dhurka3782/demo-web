@@ -17,39 +17,71 @@
 </head>
 <body>
 <div class="pre"><div class="pre-n">000</div><div class="pre-l">Polishing the gold</div></div>
-<div class="fx" id="fx"></div>
-<div class="ring-wrap" id="ringWrap"></div>
-<header class="nav"><a class="logo" href="#top">AURUM</a><nav><a href="#craft">Craft</a><a href="#purity">Purity</a><a href="#visit">Visit</a></nav><a class="navbtn" href="#visit" data-flow data-magnet>Price a piece</a></header>
+<!-- One fixed ring that travels with the scroll, always BEHIND text and media cards -->
+<div class="ring-wrap" id="ringWrap" aria-hidden="true"></div>
+<header class="nav"><a class="logo" href="#top">AURUM</a><nav><a href="#craft">Craft</a><a href="#purity">Purity</a><a href="#forever">Forever</a><a href="#visit">Visit</a></nav><a class="navbtn" href="#visit" data-flow data-magnet>Price a piece</a></header>
 
 <main>
-  <section class="s hero" id="top">
-    <p class="eyebrow">Jewellers · Batticaloa · Est. 1989</p>
-    <h1>Gold,<br><i>remembered.</i></h1>
-    <p class="lead">Wedding sets, rings and heirlooms, made by hand and kept for generations.</p>
-    <a class="cta" href="#visit" data-flow data-magnet data-cursor="Estimate">Estimate your piece</a>
-    <div class="hint">Scroll ↓</div>
+  <!-- HERO: sticky stage. The ring lives ONLY here and turns as you scroll. -->
+  <section class="hero" id="top">
+    <div class="hero-bg" data-v="sparkle-bg"></div>
+    <div class="hero-stick">
+      <div class="hero-copy">
+        <p class="eyebrow">Jewellers · Batticaloa · Est. 1989</p>
+        <h1>Gold,<br><i>remembered.</i></h1>
+        <p class="lead">Wedding sets, rings and heirlooms, made by hand in our own workshop and kept for generations.</p>
+        <div class="actions">
+          <a class="cta" href="#visit" data-flow data-magnet data-cursor="Estimate">Estimate your piece</a>
+          <a class="ghost" href="#craft">See how we make it</a>
+        </div>
+        <ul class="trust"><li>22K &amp; 18K hallmarked</li><li>Written weight bill</li><li>Free lifetime care</li></ul>
+      </div>
+      <div class="spec" id="spec" aria-live="off">
+        <span class="spec-n" id="specN">01</span>
+        <div class="spec-t"><b id="specH">22K gold</b><span id="specP">Hallmarked and weighed in front of you.</span></div>
+      </div>
+      <div class="rail" aria-hidden="true"><i id="railFill"></i></div>
+      <div class="hint">Scroll to turn the ring</div>
+    </div>
   </section>
-  <section class="s right" id="craft">
-    <div class="s-media" data-v="craft-gold"></div>
-    <p class="eyebrow">01 · Craft</p>
-    <h2>Shaped by hand.<br><i>Never rushed.</i></h2>
-    <p>Every piece starts as a sketch with you. Our goldsmiths cut, set and polish it in-house, so you meet the person who made it.</p>
+
+  <div class="strip" aria-hidden="true"><div class="strip-in"><span>22K Gold</span><span>18K Gold</span><span>Hallmarked</span><span>Since 1989</span><span>Handmade in Batticaloa</span><span>Lifetime care</span><span>22K Gold</span><span>18K Gold</span><span>Hallmarked</span><span>Since 1989</span><span>Handmade in Batticaloa</span><span>Lifetime care</span></div></div>
+
+  <section class="chap" id="craft">
+    <figure class="media"><div class="s-media" data-v="craft-gold"></div><figcaption><i></i>Live from our workshop</figcaption></figure>
+    <div class="txt">
+      <p class="eyebrow">01 · Craft</p>
+      <h2>Shaped by hand.<br><i>Never rushed.</i></h2>
+      <p>Every piece starts as a sketch with you. Our goldsmiths cast, cut, set and polish it in-house, so you meet the person who made it.</p>
+      <ul class="facts"><li><b>Sketch</b>Designed with you, not for you</li><li><b>Cast &amp; set</b>Done in our own workshop</li><li><b>Polish</b>Checked before it leaves</li></ul>
+    </div>
   </section>
-  <section class="s" id="purity">
-    <div class="s-media" data-v="purity-stamp"></div>
-    <p class="eyebrow">02 · Purity</p>
-    <h2>22K. 18K.<br><i>Certified.</i></h2>
-    <p>Hallmarked gold, certified stones, and a written bill of weight and purity with every sale. No surprises, ever.</p>
+
+  <section class="chap flip" id="purity">
+    <figure class="media"><div class="s-media" data-v="purity-stamp"></div><figcaption><i></i>Hallmarked, every piece</figcaption></figure>
+    <div class="txt">
+      <p class="eyebrow">02 · Purity</p>
+      <h2>22K. 18K.<br><i>Certified.</i></h2>
+      <p>Hallmarked gold, certified stones, and a written bill of weight and purity with every sale. No surprises, ever.</p>
+      <ul class="facts"><li><b>Hallmark</b>Stamped on every piece</li><li><b>Weight</b>Written on your bill</li><li><b>Stones</b>Certified, never guessed</li></ul>
+    </div>
   </section>
-  <section class="s right" id="forever">
-    <div class="s-media" data-v="forever-necklace"></div>
-    <p class="eyebrow">03 · Forever</p>
-    <h2>Made to be<br><i>handed down.</i></h2>
-    <p>Free lifetime cleaning, resizing and repair. Bring it back whenever it needs us.</p>
+
+  <section class="chap" id="forever">
+    <figure class="media"><div class="s-media" data-v="forever-necklace"></div><figcaption><i></i>Heirloom, made new</figcaption></figure>
+    <div class="txt">
+      <p class="eyebrow">03 · Forever</p>
+      <h2>Made to be<br><i>handed down.</i></h2>
+      <p>Free lifetime cleaning, resizing and repair. Bring it back whenever it needs us.</p>
+      <ul class="facts"><li><b>Cleaning</b>Free, for life</li><li><b>Resizing</b>Free, for life</li><li><b>Repair</b>Free, for life</li></ul>
+    </div>
   </section>
-  <section class="s end" id="visit">
+
+  <section class="end" id="visit">
+    <div class="end-bg" data-v="sparkle-bg"></div>
+    <p class="eyebrow">Visit the shop</p>
     <h2>Come see it <i>shine.</i></h2>
-    <a class="cta" href="#" data-magnet data-cursor="Visit" data-flow>Book a private viewing</a>
+    <div class="actions"><a class="cta" href="#" data-magnet data-cursor="Visit" data-flow>Book a private viewing</a></div>
     <p class="foot">Mon–Sat 10am – 7pm · Main Street, Batticaloa · Concept design</p>
   </section>
 </main>

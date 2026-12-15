@@ -1,14 +1,14 @@
 import { gsap, ScrollTrigger, $, $$, smooth, preload, splitChars, cursor, ribbon, magnet, video, playInView, scrubber } from '../src/core.js';
 import { flow, opt, chip, field, dayStrip, rs, esc, fmtDay } from '../src/flow.js';
 import { extras, progressBar, schema } from '../src/extras.js';
-import { torch, sparks } from '../src/fx.js';
+import { sparks } from '../src/fx.js';
 import { polish } from '../src/polish.js';
 import './style.css';
 
 ribbon('Aurum Jewellers');
-torch('#top', { r: 260, a: .6 }); sparks('#e6c27a', { glyph: '✦' });
+sparks('#e6c27a', { glyph: '✦' });
 
-// ---- trust layer (sample content). Added after <main> with a solid background, so the fixed ring stays behind it.
+// ---- trust layer (sample content). Added after <main> with a solid background.
 const HOURS = [null,[600,1140],[600,1140],[600,1140],[600,1140],[600,1140],[600,1140]];
 progressBar('#e6c36a');
 schema({ type: 'JewelryStore', name: 'Aurum Jewellers (concept)', desc: 'Handmade gold jewellery, wedding sets and heirlooms in Batticaloa.', street: 'Main Street', phone: '+94 65 000 0001', price: 'Rs 50,000+', hours: HOURS, themeColor: '#0a0806' });
@@ -59,47 +59,79 @@ cursor();
 magnet();
 
 // ---- layers (videos live in public/media/aurum/)
-const vSpark = video('aurum/sparkle-bg.mp4', { autoplay: true });
-$('#fx').appendChild(vSpark);
-
+// Ring: scroll-scrubbed, lives ONLY inside the sticky hero stage. It never overlaps the chapter videos.
 const vRing = video('aurum/ring-spin.mp4', { loop: false });
 $('#ringWrap').appendChild(vRing);
-const setRing = scrubber(vRing); // scroll scrubs one full turn of the ring
+const setRing = scrubber(vRing);
 
-$$('.s-media').forEach((el) => {
+// Every other clip (hero dust, 3 chapters, finale) mounts into its [data-v] slot and plays only while in view.
+$$('[data-v]').forEach((el) => {
   const v = video(`aurum/${el.dataset.v}.mp4`, { autoplay: true });
   el.appendChild(v);
   playInView(v);
 });
 
-const wide = () => innerWidth > 760;
+const SPECS = [
+  ['22K gold', 'Hallmarked and weighed in front of you.'],
+  ['Hand-set stones', 'Every stone set and checked under the loupe.'],
+  ['Mirror polish', 'Finished by the goldsmith who made it.'],
+  ['Yours for life', 'Free cleaning, resizing and repair.'],
+];
 
 function build() {
-  // ring video scrubs with the whole page
+  const fill = $('#railFill'), n = $('#specN'), h = $('#specH'), p = $('#specP'), spec = $('#spec');
+  let cur = -1;
   ScrollTrigger.create({
-    trigger: 'main', start: 'top top', end: 'bottom bottom',
-    onUpdate: (s) => setRing(s.progress),
+    trigger: '.hero', start: 'top top', end: 'bottom bottom',
+    onUpdate: (s) => {
+      setRing(s.progress * 0.5); // first half of the turn happens in the hero
+      fill.style.transform = `scaleX(${s.progress})`;
+      const i = Math.min(SPECS.length - 1, Math.floor(s.progress * SPECS.length));
+      if (i !== cur) {
+        cur = i;
+        gsap.fromTo(spec, { opacity: 0.2, y: 8 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' });
+        n.textContent = String(i + 1).padStart(2, '0'); h.textContent = SPECS[i][0]; p.textContent = SPECS[i][1];
+      }
+    },
   });
+  // second half of the turn plays while the chapters scroll
+  ScrollTrigger.create({ trigger: '.strip', start: 'top top', endTrigger: '#visit', end: 'bottom bottom', onUpdate: (s) => setRing(0.5 + s.progress * 0.5) });
 
-  // ring glides left / right, opposite to the text of each chapter
-  const side = () => (wide() ? innerWidth * 0.2 : 0);
-  gsap.set(vRing, { x: side() });
-  const tl = gsap.timeline({ scrollTrigger: { trigger: 'main', start: 'top top', end: 'bottom bottom', scrub: 1.2 }, defaults: { ease: 'none' } });
-  tl.to(vRing, { x: () => -side(), duration: 1 })
-    .to(vRing, { x: () => side(), duration: 1 })
-    .to(vRing, { x: () => -side(), duration: 1 })
-    .to(vRing, { x: () => side(), duration: 1 });
+  // The ring TRAVELS with the page: one fixed layer, always behind text and media cards.
+  // It parks behind the text column of each chapter (opposite the media card) and dims so copy stays readable.
+  const wrap = $('#ringWrap');
+  const W = () => innerWidth, H = () => innerHeight, wd = () => innerWidth > 900;
+  const stops = [
+    { el: '.hero',   x: () => (wd() ? W() * 0.19 : 0),  y: () => 0,                      o: 1,    s: 1 },
+    { el: '#craft',  x: () => (wd() ? W() * 0.24 : 0),  y: () => (wd() ? 0 : H() * 0.3), o: 0.4,  s: 1 },
+    { el: '#purity', x: () => (wd() ? -W() * 0.24 : 0), y: () => (wd() ? 0 : H() * 0.3), o: 0.4,  s: 1 },
+    { el: '#forever',x: () => (wd() ? W() * 0.24 : 0),  y: () => (wd() ? 0 : H() * 0.3), o: 0.4,  s: 1 },
+    { el: '#visit',  x: () => 0,                        y: () => 0,                      o: 0.2,  s: 1.15 },
+  ];
+  gsap.set(wrap, { x: stops[0].x(), y: 0, opacity: 1 });
+  for (let i = 1; i < stops.length; i++) {
+    const a = stops[i - 1], b = stops[i];
+    gsap.fromTo(wrap, { x: a.x, y: a.y, opacity: a.o, scale: a.s }, { x: b.x, y: b.y, opacity: b.o, scale: b.s, ease: 'none', immediateRender: false, scrollTrigger: { trigger: b.el, start: 'top bottom', end: 'top 25%', scrub: 1, invalidateOnRefresh: true } });
+  }
+  // after the finale, fade it out so it never floats over the trust section
+  gsap.to(wrap, { opacity: 0, ease: 'none', immediateRender: false, scrollTrigger: { trigger: '#visit', start: 'bottom 70%', end: 'bottom 10%', scrub: true } });
+
+  // chapter videos: slow push-in as the frame scrolls through
+  $$('.media').forEach((m) => {
+    gsap.fromTo($('video', m), { scale: 1.16 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: m, start: 'top bottom', end: 'bottom 35%', scrub: true } });
+  });
 }
 
 function intro() {
   const ch = splitChars($('.hero h1'));
   gsap.from(ch, { yPercent: 110, opacity: 0, duration: 1.2, stagger: 0.03, ease: 'power4.out' });
-  gsap.from('.hero .eyebrow, .hero .lead, .nav', { opacity: 0, y: 24, duration: 1, stagger: 0.12, delay: 0.3 });
-  gsap.from('.ring-wrap', { opacity: 0, scale: 0.85, duration: 2, ease: 'power3.out' });
+  gsap.from('.hero .eyebrow, .hero .lead, .hero .actions, .hero .trust, .nav', { opacity: 0, y: 24, duration: 1, stagger: 0.1, delay: 0.3 });
+  gsap.from(vRing, { opacity: 0, scale: 0.9, duration: 1.8, ease: 'power3.out' });
 
-  $$('.s:not(.hero) > :not(.s-media)').forEach((el) => {
-    gsap.from(el, { y: 50, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 85%' } });
+  $$('.chap .txt > *, .end > *:not(.end-bg)').forEach((el) => {
+    gsap.from(el, { y: 40, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%' } });
   });
+  $$('.media').forEach((m) => gsap.from(m, { y: 60, opacity: 0, duration: 1.2, ease: 'power3.out', scrollTrigger: { trigger: m, start: 'top 90%' } }));
 }
 
 smooth();

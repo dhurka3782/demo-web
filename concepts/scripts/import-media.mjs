@@ -7,7 +7,7 @@ import { join, extname } from 'node:path';
 
 const NAMES = {
   threadhouse: ['hero-2', 'hero-3', 'cat-1', 'cat-2', 'cat-3', 'cat-4', 'p-1', 'p-2', 'p-3', 'p-4', 'p-5', 'p-6', 'p-7', 'p-8'],
-  buildmart: ['job-1', 'job-2', 'job-3'],
+  buildmart: ['job-1', 'job-2', 'job-3', 'cat-1', 'cat-2', 'cat-3', 'cat-4', 'cat-5', 'cat-6'],
   volthub: ['p-1', 'p-2', 'p-3', 'p-4', 'p-5', 'p-6'],
 };
 const [site, dir] = process.argv.slice(2);

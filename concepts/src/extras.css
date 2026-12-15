@@ -13,8 +13,8 @@
 .ex-rv::-webkit-scrollbar{display:none}
 .ex-rv.drag{cursor:grabbing;scroll-snap-type:none}
 .ex-rv:focus-visible{outline:2px solid var(--ex-acc);outline-offset:2px;border-radius:12px}
-.ex-card{flex:none;width:min(84vw,380px);scroll-snap-align:start;padding:28px;border-radius:24px;background:var(--ex-card);border:1px solid var(--ex-line);display:flex;flex-direction:column;gap:16px;transition:transform .5s cubic-bezier(.2,.8,.2,1),border-color .3s}
-.ex-card:hover{transform:translateY(-6px);border-color:var(--ex-acc)}
+.ex-card{flex:none;width:min(84vw,380px);scroll-snap-align:start;padding:28px;border-radius:24px;background:var(--ex-card);border:1px solid var(--ex-line);display:flex;flex-direction:column;gap:16px;transition:border-color .3s,box-shadow .3s}
+.ex-card:hover{border-color:var(--ex-acc);box-shadow:0 14px 34px -18px var(--ex-acc)}
 .ex-stars{color:var(--ex-acc);letter-spacing:.2em;font-size:1rem}
 .ex-card blockquote{font-size:1.05rem;line-height:1.6;flex:1;user-select:none}
 .ex-card figcaption{font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ex-mut)}

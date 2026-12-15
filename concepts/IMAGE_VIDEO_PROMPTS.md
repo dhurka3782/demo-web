@@ -63,6 +63,19 @@ Look: charcoal `#16181B`, safety yellow `#FFC400`, **dusk** light (kit 06 Local 
 | `job-2.jpg` | 4:5 | A newly tiled bathroom wall with neat grey ceramic tiles, a copper tap and a bucket of tile adhesive, soft light |
 | `job-3.jpg` | 4:5 | A neat electrical conduit run on a plastered wall with a switch socket set and a coil of copper cable, close up |
 
+Category card banners (shown as a 170 px strip at the top of each category card). Landscape **16:9**, same dusk light and charcoal/yellow grade as the jobs above, subject in the middle 60%, no people.
+
+| File | Card | Prompt |
+|---|---|---|
+| `cat-1.jpg` | Timber | Neatly stacked teak planks and plywood sheets in a covered timber yard, warm low dusk sun from the right, visible wood grain, shallow depth of field |
+| `cat-2.jpg` | Cement & Bricks | Stacked grey cement bags beside a pallet of red clay bricks and a pile of river sand, hardware yard at dusk, warm low sun, honest working look |
+| `cat-3.jpg` | Plumbing | Rows of white PVC pipes, brass gate valves and fittings laid on a workshop bench, side light, close up, a small blue water tank in the soft background |
+| `cat-4.jpg` | Electrical | A coil of red and black copper cable, a pack of white switch sockets and LED bulbs on a dark workbench, one warm key light, close up |
+| `cat-5.jpg` | Paint | A row of sealed paint cans in white, sand and yellow with a clean roller and brush on top, a faint drip of paint on one can, dusk light, shallow depth of field |
+| `cat-6.jpg` | Tiles | Neat stacks of grey and warm-brown ceramic floor tiles with a box and tile spacers in front, three-quarter angle, soft side light |
+
+Quick path: generate all six in one batch with the same STYLE block, name them in this order, then `node scripts/import-media.mjs buildmart <folder>` (put `job-1..3` first, then `cat-1..6`, 9 files, filename order).
+
 Later, for each real client, replace with **their own dusk job photos**. That is the trust signal.
 
 ## 3. Volt Hub (electronics / mobile) · `public/media/volthub/`
@@ -78,7 +91,18 @@ Turntable clips (the colourway switch swaps these): 8 s, one continuous 360° ro
 
 Generate the **midnight still first**, then use it as the first frame for the other two colours so the shape stays identical.
 
-Optional later (not wired yet): device card photos `p-1..6.jpg`, 4:5, product on #121A24 with a cyan rim light.
+Device card photos (wired now: shown in a 200 px frame at the top of each card). Ratio **4:3 landscape**, product centred, on a **#121A24** backdrop with one cyan `#22D3EE` rim light and a soft floor reflection. Generic, logo-free devices. Keep the same light and camera angle for all six so the grid reads as one shoot.
+
+| File | Card | Prompt (then add STYLE) |
+|---|---|---|
+| `p-1.jpg` | Nova 12 Pro | A sleek generic flagship smartphone in midnight navy, three-quarter view showing the screen and back edge, cyan rim light, dark studio backdrop #121A24, no logo |
+| `p-2.jpg` | Nova 12 Lite | A slimmer generic budget smartphone in soft lime green, three-quarter view, same light and angle as p-1, dark studio backdrop #121A24, no logo |
+| `p-3.jpg` | Slate Book 14 | A thin generic 14-inch laptop in space grey, half open at three-quarter angle, dark screen with a faint cyan glow, dark backdrop #121A24, no logo |
+| `p-4.jpg` | Pulse Buds | A pair of generic wireless earbuds resting open in a rounded charging case, matte graphite, cyan rim light, dark backdrop #121A24, no logo |
+| `p-5.jpg` | Tick Watch S | A generic round smartwatch with a dark display and a graphite sport strap, slightly angled, cyan rim light, dark backdrop #121A24, no logo, no readable text on the screen |
+| `p-6.jpg` | Charge Pack 20K | A generic slim 20,000 mAh power bank in matte black with a small cyan LED strip, a short USB-C cable coiled beside it, dark backdrop #121A24, no logo |
+
+Import: `node scripts/import-media.mjs volthub <folder>` (6 files, filename order = the table order).
 
 ## 4. Link-preview (WhatsApp / Facebook) images · `public/og/`
 1200 x 630, JPG, under 200 KB. Text is allowed here **only if you add it afterwards in Canva** (AI text is unreliable).

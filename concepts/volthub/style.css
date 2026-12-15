@@ -83,3 +83,6 @@ h1,h2{text-wrap:balance}
 .xc.tall{grid-row:auto;grid-column:span 2}
 .xg{grid-auto-rows:minmax(160px,auto)}
 @media(max-width:860px){.xc.tall{grid-column:span 2}}
+.dev .dimg{display:grid;place-items:center;height:200px;margin:-8px -8px 18px;border-radius:16px;background:radial-gradient(circle at 50% 40%,#22d3ee22,#ffffff05 70%)}
+.dev .dimg .em{margin:0}
+.dev .dimg .slot-m{object-fit:cover;border-radius:16px}
