@@ -14,7 +14,7 @@ progressBar('#c8ff3d');
 schema({ type: 'Photographer', name: 'Frame Studio (concept)', desc: 'Wedding and event photography across Sri Lanka.', street: 'Studio by appointment', phone: '+94 77 000 0004', price: 'Rs 45,000 - Rs 185,000', hours: HOURS, themeColor: '#0e0e10' });
 extras({
   before: '#book', title: 'Your day, kept the way it felt.', eyebrow: 'Happy couples',
-  theme: { bg: '#101012', fg: '#f2f2ee', mut: '#9a9aa2', line: 'rgba(255,255,255,.16)', card: 'rgba(255,255,255,.05)', acc: '#c8ff3d', on: '#111', font: "'Space Grotesk', system-ui, sans-serif", head: 'Syne, sans-serif' },
+  theme: { bg: '#101012', fg: '#f2f2ee', mut: '#9a9aa2', line: 'rgba(255,255,255,.16)', card: 'rgba(255,255,255,.05)', acc: '#c8ff3d', on: '#111', font: "Inter, system-ui, sans-serif", head: "'Instrument Serif', Georgia, serif" },
   stats: [['400', '+', 'Events shot'], ['2', '', 'Photographers per day'], ['4.9', '★', 'Sample rating'], ['14', ' days', 'Gallery delivery']],
   reviews: [
     { n: 5, who: 'Dilan & Shanthi · Wedding', t: 'They were everywhere and nowhere. Candid moments we did not know happened. The album made our parents cry.' },
@@ -36,7 +36,7 @@ const KINDS = ['Wedding', 'Engagement', 'Puberty ceremony', 'Baby shoot', 'Birth
 const booked = (d) => (d.getDate() * 5 + d.getMonth() * 2) % 6 === 0 || (d.getDay() === 6 && d.getDate() % 2 === 0);
 const book = flow({
   id: 'date', name: 'Frame Studio', title: 'Is your date free?', cta: 'Hold my date',
-  theme: { bg: '#141416', fg: '#f2f2ee', mut: '#9a9aa2', line: 'rgba(255,255,255,.16)', card: 'rgba(255,255,255,.05)', acc: '#c8ff3d', on: '#111', font: "'Space Grotesk', system-ui, sans-serif", head: 'Syne, sans-serif', r: '24px' },
+  theme: { bg: '#141416', fg: '#f2f2ee', mut: '#9a9aa2', line: 'rgba(255,255,255,.16)', card: 'rgba(255,255,255,.05)', acc: '#c8ff3d', on: '#111', font: "Inter, system-ui, sans-serif", head: "'Instrument Serif', Georgia, serif", r: '24px' },
   init: { kind: '', day: '', m: 0, pk: '', name: '', phone: '' },
   steps: [
     { title: 'What are we shooting?', ok: (s) => !!s.kind, body: (s) => '<div class="fl-chips">' + KINDS.map((k) => chip('kind', k, k, s.kind)).join('') + '</div><p class="fl-note">Not on the list? Pick “Other event”, we shoot all kinds.</p>' },
@@ -72,7 +72,7 @@ const SHOTS = [
 ];
 const N = SHOTS.length, STEP = 360 / N;
 const ring = $('#ring');
-const R = () => (innerWidth < 700 ? 230 : Math.round((Math.max(120, Math.min(210, innerWidth * 0.15)) / 2) / Math.tan(Math.PI / N)) + 60);
+const R = () => (innerWidth < 700 ? 230 : Math.round((Math.max(150, Math.min(270, innerWidth * 0.19)) / 2) / Math.tan(Math.PI / N)) + 60);
 
 const vids = [];
 SHOTS.forEach(([t, file], i) => {
@@ -141,7 +141,7 @@ $('#lbX').addEventListener('click', closeLb);
 lb.addEventListener('click', (e) => { if (e.target === lb) closeLb(); });
 
 function intro() {
-  gsap.from('.hero .eyebrow, .tag, .nav', { opacity: 0, y: 24, duration: 1, stagger: 0.12, delay: 0.4 });
+  gsap.from('.hero .eyebrow, .tag, .actions, .nav', { opacity: 0, y: 24, duration: 1, stagger: 0.12, delay: 0.4 });
   gsap.from('#h1', { yPercent: 40, opacity: 0, duration: 1.4, ease: 'power4.out' });
 }
 smooth();
