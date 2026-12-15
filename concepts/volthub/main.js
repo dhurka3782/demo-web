@@ -2,6 +2,7 @@ import { gsap, $, $$, smooth, preload, splitChars, revealUp, cursor, ribbon, mag
 import { flow, opt, chip, field, rs, esc } from '../src/flow.js';
 import { extras, progressBar, schema } from '../src/extras.js';
 import { polish } from '../src/polish.js';
+import { slots, reveal } from '../src/slot.js';
 import './style.css';
 
 ribbon('Volt Hub');
@@ -21,7 +22,7 @@ $('#ogrid').innerHTML = [['10%', 'Off earbuds when bought with any phone', 'Samp
 // ---- trust layer (sample content)
 const HOURS = [[540, 1200], [540, 1200], [540, 1200], [540, 1200], [540, 1200], [540, 1200], [540, 1200]];
 progressBar('#22d3ee');
-schema({ type: 'ElectronicsStore', name: 'Volt Hub (concept)', desc: 'Phones, laptops and accessories with warranty and reserve-and-collect.', street: 'Main Street, Oddamavadi', phone: '+94 65 000 0006', price: 'Rs 9,800 - Rs 235,000', hours: HOURS, themeColor: '#07090f' });
+schema({ type: 'ElectronicsStore', name: 'Volt Hub (concept)', desc: 'Phones, laptops and accessories with warranty and reserve-and-collect.', street: 'Main Street, Batticaloa', phone: '+94 65 000 0006', price: 'Rs 9,800 - Rs 235,000', hours: HOURS, themeColor: '#07090f' });
 extras({
   before: '.visit', title: 'Sorted before you walk in.', eyebrow: 'Customers say',
   theme: { bg: '#07090f', fg: '#eef2ff', mut: '#8b93a8', line: 'rgba(255,255,255,.16)', card: 'rgba(255,255,255,.06)', acc: '#22d3ee', on: '#04121a', font: "'Space Grotesk', system-ui, sans-serif", head: "'Sora', sans-serif" },
@@ -37,7 +38,7 @@ extras({
     ['Do you offer installments?', 'Selected phones and laptops. Choose Installments in the reserve flow and we confirm eligibility.'],
     ['Can I trade in my old phone?', 'Yes, bring it in and we value it against the new one.'],
   ],
-  visit: { hours: HOURS, name: 'Volt Hub', street: 'Main Street, Oddamavadi', phone: '+94 65 000 0006', cta: 'Reserve a device', note: 'Concept address and number. Your real details go here.' },
+  visit: { hours: HOURS, name: 'Volt Hub', street: 'Main Street, Batticaloa', phone: '+94 65 000 0006', cta: 'Reserve a device', note: 'Concept address and number. Your real details go here.' },
 });
 
 // ---- RESERVE FLOW: device -> payment + day -> details -> reservation code (demo)
@@ -73,14 +74,33 @@ if (!isTouch) {
     c.style.setProperty('--my', e.clientY - r.top + 'px');
   }));
 }
+// colourway switch: hue-rotates the fallback device, tints the studio light, and swaps the turntable clip when real clips exist
+const GLOW = ['#22d3ee', '#9aa3b5', '#a3e635'];
+$$('.swatch').forEach((b, i) => b.addEventListener('click', () => {
+  $$('.swatch').forEach((x) => x.classList.toggle('on', x === b));
+  const st = $('#stage');
+  st.style.setProperty('--glowc', GLOW[i]);
+  $('#dev360').style.setProperty('--hue', b.dataset.h + 'deg');
+  $('#cwn').textContent = 'Nova 12 Pro · ' + b.dataset.n;
+  const v = $('#dev360 video');
+  if (v) { v.src = v.src.replace(/turntable-[a-z-]+\.mp4/, 'turntable-' + ['midnight', 'titanium', 'lime'][i] + '.mp4'); v.play().catch(() => {}); }
+  gsap.fromTo('#dev360', { scale: 0.94, rotate: -3 }, { scale: 1, rotate: 0, duration: 0.7, ease: 'back.out(2)' });
+}));
+slots();
+reveal(['#dgrid', '#ogrid', '.xg']);
+// count-up numbers in the spec bento
+$$('.xc [data-n]').forEach((el) => {
+  const end = +el.dataset.n, o = { v: 0 };
+  gsap.to(o, { v: end, duration: 1.6, ease: 'power2.out', onUpdate: () => (el.textContent = Math.round(o.v).toLocaleString('en-US')), scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
+});
 cursor();
 magnet();
 function intro() {
   gsap.from(splitChars($('.big')), { yPercent: 110, opacity: 0, duration: 1, stagger: 0.03, ease: 'power4.out' });
   gsap.from('.lead, .cta, .eyebrow', { y: 24, opacity: 0, duration: 1, stagger: 0.1, delay: 0.5 });
-  gsap.from('.orb', { scale: 0.7, opacity: 0, duration: 1.4, ease: 'power3.out', delay: 0.3 });
+  gsap.from('.stage', { scale: 0.85, opacity: 0, duration: 1.4, ease: 'power3.out', delay: 0.3 });
 }
 smooth();
 preload(intro);
 revealUp();
-polish({ nav: 'rgba(7,9,15,.78)', accent: '#22d3ee', grain: 0.05, heads: ['.offers h2', '.visit h2'], cards: ['#dgrid', '#ogrid'] });
+polish({ nav: 'rgba(7,9,15,.78)', accent: '#22d3ee', grain: 0.05, heads: ['.xray h2', '.offers h2', '.visit h2'] });

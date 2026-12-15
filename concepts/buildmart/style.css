@@ -17,8 +17,6 @@ h1,h2,h3,.logo{font-family:'Archivo',sans-serif;font-stretch:112%}
 .cta{padding:19px 36px;border-radius:6px;background:var(--yel);color:var(--steel);font-weight:800}
 .ghost{padding:19px 30px;border-radius:6px;border:1.5px solid #ffffff55;font-weight:700}
 .ghost:hover{border-color:var(--yel);color:var(--yel)}
-.spec{position:absolute;right:5vw;bottom:8vh;display:flex;flex-direction:column;gap:10px;align-items:flex-end;font-family:ui-monospace,monospace;color:var(--yel);opacity:.55;font-size:.85rem}
-.spec span{border-bottom:1px dashed var(--yel);padding-bottom:4px}
 
 .range{padding:14vh 5vw;background:var(--ink);color:var(--steel)}
 .range .eyebrow{color:#a87a00}
@@ -49,3 +47,31 @@ h1,h2,h3,.logo{font-family:'Archivo',sans-serif;font-stretch:112%}
 .visit h2{font-weight:900;font-size:clamp(2.8rem,10vw,9rem);line-height:.95;letter-spacing:-.04em;text-transform:uppercase}
 .visit .cta{background:var(--steel);color:var(--yel)}
 .foot{opacity:.75;font-size:.8rem}
+
+/* kit 06: Local Trust (dusk job photo + sticky quote button) */
+.hero>*{position:relative;z-index:1}
+.bgv{position:absolute!important;inset:0;z-index:0!important;background:linear-gradient(180deg,#16181b 0%,#2a2118 70%,#3a2a14 100%)}
+.bgv::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#16181bee 25%,#16181b66),linear-gradient(0deg,#16181b,transparent 40%)}
+.dim{width:min(520px,80%);height:34px;overflow:visible}
+.dim path{fill:none;stroke:var(--yel);stroke-width:1.6;stroke-dasharray:1200;stroke-dashoffset:1200;animation:draw 2.2s .8s var(--e,cubic-bezier(.2,.8,.2,1)) forwards}
+.dim text{fill:var(--yel);font:600 13px ui-monospace,monospace;letter-spacing:.12em;opacity:0;animation:fin .6s 2.4s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes fin{to{opacity:.8}}
+.badges{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;max-width:44rem;margin-top:1rem}
+.badges li{padding:14px 16px;border:1px solid #ffffff2a;border-radius:10px;background:#ffffff0d;font-size:.82rem;opacity:.9;backdrop-filter:blur(8px)}
+.badges b{display:block;font-family:'Archivo',sans-serif;font-size:1.5rem;color:var(--yel)}
+.jobs{padding:14vh 5vw;background:#1d1f23}
+.jobs h2{font-weight:900;font-size:clamp(2.2rem,6vw,4.6rem);text-transform:uppercase;letter-spacing:-.03em;margin:.4rem 0 2rem;line-height:1}
+.jg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.jg figure{position:relative;aspect-ratio:4/5;border-radius:14px;background:linear-gradient(170deg,#3a2a14,#16181b);display:grid;place-items:center}
+.jg .fb{font-size:5rem;opacity:.9}
+.jg figcaption{position:absolute;left:0;right:0;bottom:0;padding:20px;background:linear-gradient(transparent,#000c);font-weight:700;z-index:2}
+.jg figcaption small{display:block;font-weight:400;opacity:.7;font-size:.8rem}
+.jobs .pn{color:#f4f4f1}
+.sticky-q{position:fixed;left:50%;bottom:62px;translate:-50% 0;z-index:70;padding:15px 26px;border-radius:99px;background:var(--yel);color:var(--steel);font-weight:800;font-size:.9rem;box-shadow:0 12px 30px #0008;white-space:nowrap;transition:translate .4s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.sticky-q b{display:inline-block;transition:transform .3s}.sticky-q:hover b{transform:translateX(4px)}
+.has-list .sticky-q,html.rec .sticky-q{opacity:0;pointer-events:none;translate:-50% 140%}
+@media(prefers-reduced-motion:reduce){.dim path{animation:none;stroke-dashoffset:0}.dim text{animation:none;opacity:.8}}
+h1,h2{text-wrap:balance}
+#cats.cats,.cats{grid-template-columns:repeat(3,1fr)}
+@media(max-width:900px){.cats{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.cats{grid-template-columns:1fr}}

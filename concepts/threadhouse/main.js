@@ -2,7 +2,7 @@ import { gsap, ScrollTrigger, $, $$, smooth, preload, splitChars, revealUp, curs
 import { flow, qty, chip, field, rs, esc } from '../src/flow.js';
 import { extras, progressBar, schema } from '../src/extras.js';
 import { polish } from '../src/polish.js';
-import { slots } from '../src/slot.js';
+import { slots, reveal } from '../src/slot.js';
 import './style.css';
 
 ribbon('Thread House');
@@ -30,7 +30,7 @@ $('#sz').innerHTML = SIZES.map(([s, d]) => `<div><b>${s}</b><small>${d}</small><
 // ---- trust layer (sample content)
 const HOURS = [[540, 1260], [540, 1260], [540, 1260], [540, 1260], [540, 1260], [540, 1260], [540, 1260]];
 progressBar('#B9532E');
-schema({ type: 'ClothingStore', name: 'Thread House (concept)', desc: 'Family fashion with order-ahead pickup and delivery.', street: 'Main Street, Oddamavadi', phone: '+94 65 000 0004', price: 'Rs 2,400 - Rs 9,900', hours: HOURS, themeColor: '#FBFAF7' });
+schema({ type: 'ClothingStore', name: 'Thread House (concept)', desc: 'Family fashion with order-ahead pickup and delivery.', street: 'Main Street, Batticaloa', phone: '+94 65 000 0004', price: 'Rs 2,400 - Rs 9,900', hours: HOURS, themeColor: '#FBFAF7' });
 extras({
   before: '.visit', title: 'Dressed well, delivered fast.', eyebrow: 'Shoppers say',
   theme: { bg: '#FBFAF7', fg: '#1E1A17', mut: '#6F6A64', line: 'rgba(30,26,23,.16)', card: 'rgba(30,26,23,.05)', acc: '#B9532E', on: '#fff', font: "'Manrope', system-ui, sans-serif", head: "'Fraunces', serif" },
@@ -46,7 +46,7 @@ extras({
     ['Can I exchange a size?', 'Within 7 days, tags on, with the bill. Free of charge.'],
     ['Do you take bulk or uniform orders?', 'Yes. Send us the quantity and sizes and we will quote the same day.'],
   ],
-  visit: { hours: HOURS, name: 'Thread House', street: 'Main Street, Oddamavadi', phone: '+94 65 000 0004', cta: 'Start my order', note: 'Concept address and number. Your real details go here.' },
+  visit: { hours: HOURS, name: 'Thread House', street: 'Main Street, Batticaloa', phone: '+94 65 000 0004', cta: 'Start my order', note: 'Concept address and number. Your real details go here.' },
 });
 
 // ---- ORDER FLOW: pieces -> size + collection -> details -> order ticket (demo)
@@ -77,6 +77,7 @@ $$('.card .add').forEach((b) => b.addEventListener('click', (e) => {
 
 $$('.cc').forEach((b) => b.addEventListener('click', () => { $(`.chips [data-c="${b.dataset.go}"]`).click(); document.getElementById('shop').scrollIntoView({ behavior: 'smooth' }); }));
 slots();
+reveal(['#grid', '#cats']);
 
 // category filter
 $$('.chips button').forEach((c) => c.addEventListener('click', () => {
@@ -89,6 +90,8 @@ $$('.chips button').forEach((c) => c.addEventListener('click', () => {
   ScrollTrigger.refresh();
 }));
 
+// size cards: pure IntersectionObserver reveal (robust, no scroll-trigger offsets)
+new IntersectionObserver((es, o) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); o.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' }).observe($('#sz'));
 cursor();
 magnet();
 function intro() {
@@ -97,6 +100,5 @@ function intro() {
 }
 smooth();
 preload(intro);
-gsap.from('.sz div', { y: 40, opacity: 0, duration: 0.8, stagger: 0.08, ease: 'power3.out', scrollTrigger: { trigger: '.sz', start: 'top 85%' } });
 revealUp();
-polish({ media: ['.hero .t'], nav: 'rgba(251,250,247,.82)', accent: '#B9532E', grain: 0.03, heads: ['.cats h2', '.shop h2', '.size h2', '.visit h2'], cards: ['#grid', '#cats'] });
+polish({ media: ['.hero .t'], nav: 'rgba(251,250,247,.82)', accent: '#B9532E', grain: 0.03, heads: ['.cats h2', '.shop h2', '.size h2', '.visit h2'] });

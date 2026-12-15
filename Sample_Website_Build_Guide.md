@@ -1,6 +1,6 @@
 # Shop Sample Website – எப்படி இருக்க வேண்டும், எப்படி உருவாக்குவது
 
-Valaichchenai / Oddamavadi / Meeravodai shops-க்கான **sample (demo) website** guide.
+Valaichchenai / Batticaloa / Meeravodai shops-க்கான **sample (demo) website** guide.
 Stack: React + TypeScript (Vite), hand-written CSS. Target: ஒரு கடைக்கு 20–30 நிமிடத்தில் personalised sample.
 
 ---
@@ -173,11 +173,11 @@ export interface Shop {
   template: TemplateKind;
   lang: 'ta' | 'en';
   tagline: string;
-  area: string;         // "Oddamavadi, Valaichchenai"
+  area: string;         // "Batticaloa, Valaichchenai"
   phone: string;        // "+94 77 712 1214"
   whatsapp: string;     // "94777121214" (எண்கள் மட்டும்)
   hours?: string;       // தெரிந்தால் மட்டும்
-  mapQuery: string;     // "ZIDAN Outlet Store, Oddamavadi, Sri Lanka"
+  mapQuery: string;     // "ZIDAN Outlet Store, Batticaloa, Sri Lanka"
   theme: { primary: string; accent: string; bg: string; text: string };
   categories: string[];
   products: Product[];
@@ -210,10 +210,10 @@ export const zidan: Shop = {
   template: 'clothing',
   lang: 'en',
   tagline: 'Latest collections for the whole family',
-  area: 'Oddamavadi, Valaichchenai',
+  area: 'Batticaloa, Valaichchenai',
   phone: '+94 77 712 1214',
   whatsapp: '94777121214',
-  mapQuery: 'ZIDAN Outlet Store, Oddamavadi, Sri Lanka',
+  mapQuery: 'ZIDAN Outlet Store, Batticaloa, Sri Lanka',
   theme: { primary: '#1f3a5f', accent: '#e07a1f', bg: '#ffffff', text: '#1b1b1b' },
   categories: ['Men', 'Women', 'Kids', 'Accessories'],
   products: [

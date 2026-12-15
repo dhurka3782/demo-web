@@ -2,6 +2,7 @@ import { gsap, $, $$, smooth, preload, splitChars, revealUp, cursor, ribbon, mag
 import { flow, qty, chip, field, esc } from '../src/flow.js';
 import { extras, progressBar, schema } from '../src/extras.js';
 import { polish } from '../src/polish.js';
+import { slots, reveal } from '../src/slot.js';
 import './style.css';
 
 ribbon('BuildMart Hardware');
@@ -53,6 +54,7 @@ const quote = flow({
     { title: 'About the job', body: (s) => '<div class="fl-chips">' + ['Home build', 'Repair', 'Contractor'].map((j) => chip('job', j, j, s.job)).join('') + '</div><div class="fl-chips" style="margin-top:14px">' + chip('how', 'Pickup', 'Pick up at the shop', s.how) + chip('how', 'Site delivery', 'Deliver to site', s.how) + '</div>' + field('note', 'Anything else? (optional)', s.note, { ph: 'e.g. need by Friday' }) },
     { title: 'Where do we send the quote?', ok: (s) => s.name.trim().length > 1 && s.phone.replace(/\D/g, '').length >= 7, body: (s) => field('name', 'Your name', s.name, { ph: 'e.g. Kumar', auto: 'name' }) + field('phone', 'Phone', s.phone, { ph: '07x xxx xxxx', type: 'tel', auto: 'tel' }) },
   ],
+  onChange: (s) => document.body.classList.toggle('has-list', count(s) > 0),
   total: (s) => (count(s) ? { label: 'Items on your list', value: String(count(s)) } : null),
   bar: (s) => (count(s) ? { count: count(s), label: 'View quote list', value: lines(s).length + ' items' } : null),
   finish: {
@@ -67,13 +69,15 @@ $$('.cat .add').forEach((b) => b.addEventListener('click', (e) => {
   b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
 }));
 
+slots();
+reveal(['#cats', '.st', '.jg']);
 cursor();
 magnet();
 function intro() {
   gsap.from(splitChars($('.big')), { yPercent: 110, opacity: 0, duration: 1, stagger: 0.025, ease: 'power4.out' });
-  gsap.from('.lead, .btns, .eyebrow, .spec', { y: 24, opacity: 0, duration: 1, stagger: 0.1, delay: 0.5 });
+  gsap.from('.lead, .btns, .eyebrow, .badges li', { y: 24, opacity: 0, duration: 1, stagger: 0.1, delay: 0.5 });
 }
 smooth();
 preload(intro);
 revealUp();
-polish({ nav: 'rgba(22,24,27,.82)', accent: '#ffc400', grain: 0.04, heads: ['.how h2', '.visit h2'], cards: ['#cats', '.st'] });
+polish({ nav: 'rgba(22,24,27,.82)', accent: '#ffc400', grain: 0.04, heads: ['.jobs h2', '.how h2', '.visit h2'] });

@@ -42,6 +42,9 @@ One `polish({...})` call at the end of each `main.js` adds the premium details f
 - **One loud colour per site** (60 · 30 · 10). Spice & Fire buttons are now all gold; red stays in the glow and food imagery.
 Options: `nav` (glass colour), `navBlend` (Lumière keeps its difference-blend nav), `grain`, `heads`, `cards`, `media`, `accent` (favicon).
 
+## Media slots (new 3 sites)
+`src/slot.js`: any element with `data-img="site/x.jpg"` or `data-vid="site/x.mp4"` shows the file if it exists in `public/media/`, otherwise keeps the emoji/gradient fallback. Prompts + exact file names: `IMAGE_VIDEO_PROMPTS.md`.
+
 ## Run
 ```
 npm install

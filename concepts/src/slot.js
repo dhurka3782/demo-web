@@ -23,3 +23,15 @@ export function slots(root = document) {
     }
   });
 }
+
+/** Children of each matching container rise in one after another when they scroll into view. */
+export function reveal(selectors) {
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { const t = e.target; t.classList.add('in'); io.unobserve(t); t.addEventListener('transitionend', function done(ev) { if (ev.propertyName !== 'opacity') return; t.classList.remove('rvk', 'in'); t.style.transitionDelay = ''; t.removeEventListener('transitionend', done); }); } }), { rootMargin: '0px 0px -8% 0px' });
+  selectors.forEach((sel) => document.querySelectorAll(sel).forEach((wrap) => {
+    [...wrap.children].forEach((k, i) => {
+      k.classList.add('rvk');
+      k.style.transitionDelay = Math.min(i, 6) * 70 + 'ms';
+      io.observe(k);
+    });
+  }));
+}

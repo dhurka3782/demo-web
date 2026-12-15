@@ -13,7 +13,7 @@
 <title>Volt Hub · Electronics &amp; Mobile (concept)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Sora:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Sora:wght@500;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 </head>
 <body>
 <div class="pre"><div class="pre-n">000</div><div class="pre-l">Charging up</div></div>
@@ -25,7 +25,12 @@
   <h1 class="big">Power<br>your <em>pocket.</em></h1>
   <p class="lead">Compare specs, check the warranty, reserve the one you want and pick it up today.</p>
   <a class="cta" href="#devices" data-magnet data-cursor="Browse">See the devices</a>
-  <div class="orb" aria-hidden="true"><span>📱</span></div>
+  <div class="stage" id="stage">
+    <div class="sweep" aria-hidden="true"></div>
+    <div class="dev360 slot" id="dev360" data-vid="volthub/turntable-midnight.mp4"><span class="fb" aria-hidden="true">📱</span></div>
+    <div class="floor" aria-hidden="true"></div>
+    <div class="cw" role="group" aria-label="Choose colour"><button type="button" class="swatch on" data-h="0" data-n="Midnight" style="--c:#1d2433" aria-label="Midnight"></button><button type="button" class="swatch" data-h="140" data-n="Titanium" style="--c:#9aa3b5" aria-label="Titanium"></button><button type="button" class="swatch" data-h="260" data-n="Volt Lime" style="--c:#a3e635" aria-label="Volt Lime"></button><span class="cwn" id="cwn">Nova 12 Pro · Midnight</span></div>
+  </div>
 </section>
 
 <div class="brands marquee" aria-hidden="true"><div class="marquee-in"><span>PHONES</span><span>LAPTOPS</span><span>EARBUDS</span><span>SMART WATCHES</span><span>POWER BANKS</span><span>CHARGERS</span><span>PHONES</span><span>LAPTOPS</span><span>EARBUDS</span><span>SMART WATCHES</span><span>POWER BANKS</span><span>CHARGERS</span></div></div>
@@ -37,6 +42,13 @@
   <p class="dn">Sample devices and prices for this concept. Specs and warranty are confirmed by the shop.</p>
 </section>
 
+<section class="xray" id="xray">
+  <p class="eyebrow">Inside the Nova 12 Pro</p>
+  <h2 data-up>Numbers that matter.</h2>
+  <div class="xg"><div class="xc wide"><b><span data-n="5000">5000</span> mAh</b><small>Battery. All day, then some.</small></div><div class="xc"><b><span data-n="67">67</span> W</b><small>Charge to 50% in 20 minutes</small></div><div class="xc"><b><span data-n="120">120</span> Hz</b><small>AMOLED, 6.7"</small></div><div class="xc tall"><b><span data-n="50">50</span> MP</b><small>Main camera with night mode</small></div><div class="xc"><b><span data-n="256">256</span> GB</b><small>Storage</small></div><div class="xc"><b><span data-n="1">1</span> yr</b><small>Warranty, confirmed by shop</small></div></div>
+  <p class="dn">Sample specs for this concept.</p>
+</section>
+
 <section class="offers" id="offers">
   <h2 data-up>This week.</h2>
   <div class="ogrid" id="ogrid"></div>
@@ -45,7 +57,7 @@
 <section class="visit" id="visit">
   <h2 data-up>Hold it. Then collect it.</h2>
   <a class="cta" href="#" data-flow data-magnet data-cursor="Reserve" data-up>Reserve a device</a>
-  <p class="foot">Open 9am – 8pm · Oddamavadi · Concept design</p>
+  <p class="foot">Open 9am – 8pm · Batticaloa · Concept design</p>
 </section>
 <script type="module" src="./main.js"></script>
 </body>
