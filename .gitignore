@@ -1,0 +1,16 @@
+﻿node_modules/
+.cache/
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*
+
+WhatsApp Image*
+WhatsApp Video*
+
+# media (not pushed)
+*.mp4
+*.mp3
+*.wav
+*.pdf

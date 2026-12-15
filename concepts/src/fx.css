@@ -1,0 +1,10 @@
+.fx-sky{position:fixed;inset:0;z-index:7;pointer-events:none;mix-blend-mode:soft-light;opacity:.85}
+.fx-torch{position:absolute;inset:0;z-index:3;pointer-events:none;--mx:50%;--my:40%;--r:240px;--a:.55;background:radial-gradient(circle var(--r) at var(--mx) var(--my),transparent 0,transparent 35%,rgba(0,0,0,var(--a)) 100%)}
+.fx-trail{position:fixed;z-index:90;pointer-events:none;background-size:cover;background-position:center;border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.fx-spark{position:fixed;z-index:9990;pointer-events:none;width:6px;height:6px;border-radius:50%;box-shadow:0 0 12px currentColor;font-style:normal;font-size:14px;line-height:1;transform:translate(-50%,-50%)}
+.fx-spark:not(:empty){width:auto;height:auto;box-shadow:none}
+.fx-rip{position:fixed;z-index:9990;pointer-events:none;width:260px;height:260px;margin:-130px 0 0 -130px;border:2px solid;border-radius:50%}
+.fx-cup{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:60;pointer-events:none;color:#fff;text-align:center;opacity:.9;mix-blend-mode:normal}
+.fx-cup svg{width:30px;display:block;margin:auto}
+.fx-cup b{display:block;font:700 .55rem/1.2 system-ui;letter-spacing:.14em;text-transform:uppercase;margin-top:4px}
+@media(max-width:700px){.fx-cup{right:6px}.fx-cup svg{width:22px}}

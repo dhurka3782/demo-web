@@ -1,0 +1,1073 @@
+{
+  "cta": {
+    "title": "Need a website\nfor your business?",
+    "sub": "Tell us what you need. We'll build it at a price that fits your budget.",
+    "tamil": "Budget-க்கு ஏத்த மாதிரி செய்து தருவோம். DM / mail பண்ணுங்க!",
+    "email": "hello@mdxtora.com",
+    "site": "mdxtora.com"
+  },
+  "carousels": [
+    {
+      "id": "intro",
+      "accent": "web",
+      "slides": [
+        {
+          "k": "cover",
+          "eyebrow": "MEET MDXTORA",
+          "title": "Small studio.\nReal products.",
+          "tamil": "Free tools today. More on the way.",
+          "sub": "QRinst · Faviqo · Wayvert",
+          "logos": [
+            "logo-qrinst.png",
+            "logo-faviqo.png",
+            "logo-wayvert.png"
+          ]
+        },
+        {
+          "k": "list",
+          "eyebrow": "OUR PRODUCTS",
+          "title": "Three products.\nLive today.",
+          "items": [
+            {
+              "t": "QRinst",
+              "b": "Smart QR codes you can edit after printing"
+            },
+            {
+              "t": "Faviqo",
+              "b": "Every website & app icon from one logo"
+            },
+            {
+              "t": "Wayvert",
+              "b": "Currency, time zones & trip budget"
+            }
+          ]
+        },
+        {
+          "k": "list",
+          "eyebrow": "HOW WE BUILD",
+          "title": "Simple on purpose.",
+          "items": [
+            {
+              "t": "Free to start",
+              "b": "Useful tools without a gate in front"
+            },
+            {
+              "t": "Private by design",
+              "b": "Faviqo and Wayvert conversions run in your browser"
+            },
+            {
+              "t": "Honest numbers",
+              "b": "Estimates are labelled as estimates, not quotes"
+            },
+            {
+              "t": "Built to last",
+              "b": "Shipped, running and still being improved"
+            }
+          ]
+        },
+        {
+          "k": "list",
+          "eyebrow": "WHAT'S NEXT",
+          "title": "More free tools.\nYour ideas welcome.",
+          "items": [
+            {
+              "t": "More free tools on the way",
+              "b": "New products from MDXTORA, free to start"
+            },
+            {
+              "t": "Have an idea? Tell us",
+              "b": "If it helps many people, we may build it free under MDXTORA"
+            },
+            {
+              "t": "Need a business website?",
+              "b": "That is separate: custom work, priced to your budget"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qr",
+      "accent": "qr",
+      "slides": [
+        {
+          "k": "cover",
+          "eyebrow": "QRINST",
+          "logo": "logo-qrinst.png",
+          "title": "Print once.\nEdit forever.",
+          "tamil": "Print பண்ணின பிறகும் மாத்தலாம்",
+          "sub": "Every QRinst feature, in one carousel.",
+          "shot": "shot-qrinst.png",
+          "url": "qrinst.mdxtora.com"
+        },
+        {
+          "k": "flow",
+          "eyebrow": "HOW IT WORKS",
+          "title": "Every code is\na redirect",
+          "steps": [
+            {
+              "t": "Scan",
+              "b": "A phone reads a short URL"
+            },
+            {
+              "t": "Look up",
+              "b": "The short code is found and the scan recorded"
+            },
+            {
+              "t": "Redirect",
+              "b": "The visitor lands on the current destination"
+            }
+          ],
+          "note": "Change the destination any time. The printed code never changes."
+        },
+        {
+          "k": "chips",
+          "eyebrow": "STATIC · FREE",
+          "title": "12 static types",
+          "sub": "Unlimited, no account, made right in your browser.",
+          "chips": [
+            "Link",
+            "Text",
+            "Wi-Fi",
+            "vCard",
+            "Email",
+            "Phone",
+            "SMS",
+            "WhatsApp",
+            "Event",
+            "Social",
+            "Location",
+            "Bitcoin"
+          ]
+        },
+        {
+          "k": "list",
+          "eyebrow": "DYNAMIC · FREE ACCOUNT",
+          "title": "6 dynamic types",
+          "items": [
+            {
+              "t": "PDF",
+              "b": "Swap the document later"
+            },
+            {
+              "t": "Image",
+              "b": "Point a code at an uploaded image"
+            },
+            {
+              "t": "Video",
+              "b": "Point a code at an uploaded video"
+            },
+            {
+              "t": "App store",
+              "b": "iPhone and Android users sent to the right store"
+            },
+            {
+              "t": "Business card",
+              "b": "A hosted digital card"
+            },
+            {
+              "t": "Menu",
+              "b": "A hosted restaurant menu"
+            }
+          ]
+        },
+        {
+          "k": "list",
+          "eyebrow": "ANALYTICS",
+          "title": "Know what\ngets scanned",
+          "items": [
+            {
+              "t": "Lifetime scan counts",
+              "b": "Redirects and counts never stop, on any plan"
+            },
+            {
+              "t": "60-day detailed history",
+              "b": "Capped per month by plan; the lifetime count never stops"
+            },
+            {
+              "t": "Bot traffic filtered",
+              "b": "Counts reflect real people"
+            },
+            {
+              "t": "One dashboard",
+              "b": "Every code, destination and count together"
+            }
+          ]
+        },
+        {
+          "k": "list",
+          "eyebrow": "BUILT-IN TOOLS",
+          "title": "Check before\nyou print",
+          "items": [
+            {
+              "t": "QR Checker",
+              "b": "Tests scannability, contrast and print size"
+            },
+            {
+              "t": "UTM Builder",
+              "b": "Tag campaign links so Analytics stays clean"
+            }
+          ],
+          "note": "Both free to use."
+        },
+        {
+          "k": "list",
+          "eyebrow": "FOR BUSINESS",
+          "title": "Cards & menus,\nhosted for you",
+          "items": [
+            {
+              "t": "Digital business card",
+              "b": "Contact details and links behind one short QR"
+            },
+            {
+              "t": "Restaurant menu",
+              "b": "Ready for table stickers and takeaway boxes"
+            },
+            {
+              "t": "One short, stable link",
+              "b": "The printed QR code never has to change"
+            }
+          ]
+        },
+        {
+          "k": "list",
+          "eyebrow": "BUILT FOR",
+          "title": "Who uses it",
+          "items": [
+            {
+              "t": "Restaurants",
+              "b": "Update menu links without reprinting"
+            },
+            {
+              "t": "Events",
+              "b": "Keep destinations flexible as plans change"
+            },
+            {
+              "t": "Businesses",
+              "b": "Track scans on printed codes and packaging"
+            },
+            {
+              "t": "Creators",
+              "b": "One printed code, change where it points"
+            }
+          ]
+        },
+        {
+          "k": "list",
+          "eyebrow": "DEVELOPERS",
+          "title": "There's an API too",
+          "items": [
+            {
+              "t": "PNG or SVG codes",
+              "b": "Generated with an API key"
+            },
+            {
+              "t": "12 static types over REST",
+              "b": "Same types as the web app"
+            },
+            {
+              "t": "Dynamic codes over REST",
+              "b": "Create, re-point and delete from your backend"
+            },
+            {
+              "t": "Free test key",
+              "b": "100 requests / month to try it"
+            },
+            {
+              "t": "Usage in your dashboard",
+              "b": "With a warning at 80% of quota"
+            }
+          ],
+          "note": "Full deep-dive in our next carousel →"
+        }
+      ]
+    },
+    {
+      "id": "qrdev",
+      "accent": "qr",
+      "slides": [
+        {
+          "k": "cover",
+          "eyebrow": "QRINST FOR DEVELOPERS",
+          "logo": "logo-qrinst.png",
+          "title": "QR codes,\nfrom your code.",
+          "tamil": "Developers-க்கு QR API",
+          "sub": "The QRinst generation API, explained.",
+          "shot": "shot-qrinst.png",
+          "url": "qrinst.mdxtora.com/developers"
+        },
+        {
+          "k": "code",
+          "eyebrow": "ONE REQUEST",
+          "title": "Generate a QR",
+          "code": "curl -X POST .../functions/v1/api-qr \\\n  -H \"Authorization: Bearer qri_live_xxx\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"type\":\"url\",\n       \"url\":\"https://example.com\",\n       \"size\":512,\"format\":\"png\"}' \\\n  -o qr.png",
+          "label": "request.sh"
+        },
+        {
+          "k": "list",
+          "eyebrow": "REQUEST FIELDS",
+          "title": "What you send",
+          "items": [
+            {
+              "t": "type",
+              "b": "Required. One of 12 static types"
+            },
+            {
+              "t": "size",
+              "b": "Optional. 64–2000 px, default 512"
+            },
+            {
+              "t": "format",
+              "b": "Optional. png (default) or svg"
+            },
+            {
+              "t": "type fields",
+              "b": "e.g. url, or ssid + password for wifi"
+            }
+          ]
+        },
+        {
+          "k": "code",
+          "eyebrow": "THE RESPONSE",
+          "title": "Image + headers",
+          "code": "HTTP/1.1 200 OK\nContent-Type: image/png\nX-RateLimit-Limit-Minute: 60\nX-RateLimit-Remaining-Minute: 59\nX-RateLimit-Limit-Month: 3000\nX-RateLimit-Remaining-Month: 2999\n\n<binary PNG data>",
+          "label": "response"
+        },
+        {
+          "k": "list",
+          "eyebrow": "AUTH & LIMITS",
+          "title": "Keys and quotas",
+          "items": [
+            {
+              "t": "Bearer API keys",
+              "b": "Start with qri_live_, created in your dashboard"
+            },
+            {
+              "t": "Monthly quota per account",
+              "b": "Shared by all your keys. Per-minute limit is per key"
+            },
+            {
+              "t": "Free test key",
+              "b": "1 key · 100 requests / month · 10 / minute"
+            },
+            {
+              "t": "Developer and Dev Plus",
+              "b": "More keys and quota. The Pro plan has no API access"
+            }
+          ]
+        },
+        {
+          "k": "code",
+          "eyebrow": "DYNAMIC OVER REST",
+          "title": "Create, then re-point",
+          "label": "dynamic.sh",
+          "code": "POST /v1/qr\n{\"dynamic\": true,\n \"url\": \"https://example.com/menu\",\n \"label\": \"Menu\"}\n→ 201 {\"code\":\"Ab3dEf9\",\n       \"redirect_url\":\".../r/Ab3dEf9\"}\n\nPATCH  /v1/qr/Ab3dEf9   new url\nGET    /v1/qr/Ab3dEf9   read\nDELETE /v1/qr/Ab3dEf9   remove",
+          "note": "Shares your plan's dynamic-code limit."
+        },
+        {
+          "k": "list",
+          "eyebrow": "DEV PLUS",
+          "title": "Power features",
+          "items": [
+            {
+              "t": "Bulk generation",
+              "b": "Up to 50 static codes per request"
+            },
+            {
+              "t": "Advanced branding",
+              "b": "Colors, gradients, shapes, frames and a logo (SVG)"
+            },
+            {
+              "t": "Rotating codes",
+              "b": "Schedule-based links, or a live QR that refreshes"
+            },
+            {
+              "t": "Webhooks",
+              "b": "Signed callbacks for qr.created and quota events"
+            }
+          ],
+          "note": "Up to 5 rotating codes and 5 webhooks per account."
+        },
+        {
+          "k": "list",
+          "eyebrow": "ERRORS",
+          "title": "Clear JSON errors",
+          "items": [
+            {
+              "t": "MISSING / INVALID_API_KEY",
+              "b": "401 · no key, or key not found / revoked"
+            },
+            {
+              "t": "INVALID_TYPE / INVALID_FIELDS",
+              "b": "400 · unsupported type or bad fields"
+            },
+            {
+              "t": "RATE_LIMITED · MONTHLY_QUOTA_EXCEEDED",
+              "b": "429 · Retry-After and an upgrade_url included"
+            },
+            {
+              "t": "FEATURE_NOT_INCLUDED",
+              "b": "403 · the feature needs the Dev Plus plan"
+            },
+            {
+              "t": "FREE_QUOTA_EXCEEDED",
+              "b": "409 · your dynamic-code limit is reached"
+            }
+          ]
+        },
+        {
+          "k": "list",
+          "eyebrow": "BEST PRACTICES",
+          "title": "Codes that\nalways scan",
+          "items": [
+            {
+              "t": "SVG for print, PNG for screens",
+              "b": "Never upscale a raster image"
+            },
+            {
+              "t": "Keep the quiet zone",
+              "b": "At least four modules of blank margin"
+            },
+            {
+              "t": "Encode short URLs",
+              "b": "Simpler pattern, more reliable scans"
+            },
+            {
+              "t": "Keys stay on your server",
+              "b": "Never in client-side code or public repos"
+            }
+          ]
+        },
+        {
+          "k": "list",
+          "eyebrow": "GOOD TO KNOW",
+          "title": "Honest limits",
+          "items": [
+            {
+              "t": "Branded codes are SVG only",
+              "b": "PNG isn't offered for branding yet"
+            },
+            {
+              "t": "Bulk counts per item",
+              "b": "Each valid item is one API call"
+            },
+            {
+              "t": "Dashboard-only types",
+              "b": "PDF, image, video, business card and menu are made in the dashboard"
+            },
+            {
+              "t": "Rotating codes and webhooks",
+              "b": "API only for now, no dashboard screen yet"
+            }
+          ],
+          "note": "Docs: qrinst.mdxtora.com/developers"
+        }
+      ]
+    },
+    {
+      "id": "fav",
+      "accent": "fav",
+      "slides": [
+        {
+          "k": "cover",
+          "eyebrow": "FAVIQO",
+          "logo": "logo-faviqo.png",
+          "title": "One logo.\nEvery icon.",
+          "tamil": "ஒரு logo போதும் — எல்லா icon-உம் ready",
+          "sub": "Every Faviqo feature, in one carousel.",
+          "shot": "shot-faviqo.png",
+          "url": "faviqo.mdxtora.com"
+        },
+        {
+          "k": "list",
+          "eyebrow": "THE PROBLEM",
+          "title": "Icons are a small\njob, easy to get\nwrong",
+          "items": [
+            {
+              "t": "A blurry tab image"
+            },
+            {
+              "t": "A missing home-screen graphic"
+            },
+            {
+              "t": "A manifest that fails validation"
+            }
+          ],
+          "note": "Faviqo makes that work predictable."
+        },
+        {
+          "k": "list",
+          "eyebrow": "INSIDE THE ZIP",
+          "title": "Everything\nin one download",
+          "items": [
+            {
+              "t": "favicon.ico",
+              "b": "16, 32 and 48 px in a single file"
+            },
+            {
+              "t": "favicon.svg",
+              "b": "Scalable and sharp at any size"
+            },
+            {
+              "t": "apple-touch-icon",
+              "b": "120–180 px for iPhone and iPad"
+            },
+            {
+              "t": "android-chrome",
+              "b": "192 and 512 px for Android and installed apps"
+            },
+            {
+              "t": "maskable icons",
+              "b": "Artwork kept inside the safe zone"
+            },
+            {
+              "t": "site.webmanifest",
+              "b": "Names your app and lists the icons"
+            }
+          ]
+        },
+        {
+          "k": "list",
+          "eyebrow": "FIVE TOOLS",
+          "title": "More than\na favicon",
+          "items": [
+            {
+              "t": "Favicon Generator",
+              "b": "Logo → ICO, PNGs, Apple & Android icons + HTML"
+            },
+            {
+              "t": "Text & Emoji Favicon",
+              "b": "No logo yet? Use letters or an emoji"
+            },
+            {
+              "t": "App Icon Generator",
+              "b": "iOS AppIcon set + Android launcher densities"
+            },
+            {
+              "t": "PWA Icon Kit",
+              "b": "192/512 px, maskable icons, webmanifest"
+            },
+            {
+              "t": "Favicon Checker",
+              "b": "See what's missing in your icon and head"
+            }
+          ]
+        },
+        {
+          "k": "list",
+          "eyebrow": "PRIVATE",
+          "title": "Your artwork\nstays on your device",
+          "items": [
+            {
+              "t": "Runs in your browser",
+              "b": "Every size is drawn on a canvas, locally"
+            },
+            {
+              "t": "No upload, no account",
+              "b": "We never receive your images"
+            },
+            {
+              "t": "No trial or watermark",
+              "b": "Open it, finish the job, leave"
+            },
+            {
+              "t": "Install guides",
+              "b": "Where each file goes on your platform"
+            }
+          ]
+        },
+        {
+          "k": "flow",
+          "eyebrow": "FAVICON CHECKER",
+          "title": "A second opinion",
+          "steps": [
+            {
+              "t": "Inspect",
+              "b": "Check the icon you already ship"
+            },
+            {
+              "t": "Review",
+              "b": "Check your head markup"
+            },
+            {
+              "t": "Fix",
+              "b": "See exactly what's missing"
+            }
+          ]
+        },
+        {
+          "k": "list",
+          "eyebrow": "BUILT FOR",
+          "title": "Who it helps",
+          "items": [
+            {
+              "t": "Engineering teams",
+              "b": "Close the icon ticket without reading specs"
+            },
+            {
+              "t": "Brand designers",
+              "b": "See how a mark holds up at tiny sizes"
+            },
+            {
+              "t": "Founders",
+              "b": "Look launch-ready on day one"
+            },
+            {
+              "t": "Agencies",
+              "b": "The same process for every client site"
+            }
+          ]
+        },
+        {
+          "k": "code",
+          "eyebrow": "DEVELOPERS",
+          "title": "Paste in your <head>",
+          "code": "<link rel=\"icon\" href=\"/favicon.ico\"\n  sizes=\"48x48\">\n<link rel=\"icon\" href=\"/favicon.svg\"\n  type=\"image/svg+xml\">\n<link rel=\"apple-touch-icon\"\n  href=\"/apple-touch-icon-180x180.png\">\n<link rel=\"manifest\"\n  href=\"/site.webmanifest\">",
+          "label": "index.html"
+        }
+      ]
+    },
+    {
+      "id": "way",
+      "accent": "way",
+      "slides": [
+        {
+          "k": "cover",
+          "eyebrow": "WAYVERT",
+          "logo": "logo-wayvert.png",
+          "title": "Convert it.\nPlan it. Go.",
+          "tamil": "Trip plan பண்ண ஒரு இடம்",
+          "sub": "Every Wayvert feature, in one carousel.",
+          "shot": "shot-wayvert.png",
+          "url": "wayvert.mdxtora.com"
+        },
+        {
+          "k": "list",
+          "eyebrow": "SEVEN TOOLS",
+          "title": "One quick stop",
+          "items": [
+            {
+              "t": "Currency Converter",
+              "b": "Live mid-market rates"
+            },
+            {
+              "t": "Unit Converter",
+              "b": "Length, weight, temperature, volume, speed, area"
+            },
+            {
+              "t": "Time Zone Meeting Finder",
+              "b": "Two to five cities at once"
+            },
+            {
+              "t": "AI Trip Budget",
+              "b": "Per-day and total estimate"
+            },
+            {
+              "t": "Visa Checker",
+              "b": "199 passports"
+            },
+            {
+              "t": "Packing List",
+              "b": "Generated for your trip"
+            },
+            {
+              "t": "Tipping Guide",
+              "b": "Country by country"
+            }
+          ]
+        },
+        {
+          "k": "list",
+          "eyebrow": "AI TRIP BUDGET",
+          "title": "How the\nestimate works",
+          "items": [
+            {
+              "t": "Pick from 73 destinations",
+              "b": "Plus a travel style and trip length"
+            },
+            {
+              "t": "Per-person, per-day costs",
+              "b": "Stay, food, local transport, activities"
+            },
+            {
+              "t": "Shown in your currency",
+              "b": "At live mid-market rates"
+            },
+            {
+              "t": "Labelled fallback",
+              "b": "If AI is down, a regional average marked as offline"
+            }
+          ]
+        },
+        {
+          "k": "list",
+          "eyebrow": "HONEST BY DESIGN",
+          "title": "Ranges,\nnot promises",
+          "items": [
+            {
+              "t": "Estimates, labelled",
+              "b": "Shown as ranges, never as a quote"
+            },
+            {
+              "t": "Flights left out",
+              "b": "Fares vary too much, add them from a live search"
+            },
+            {
+              "t": "Mid-market rates",
+              "b": "Banks and exchange desks add fees, so expect a little less"
+            }
+          ]
+        },
+        {
+          "k": "list",
+          "eyebrow": "MEETING FINDER",
+          "title": "A call time\nthat's fair",
+          "items": [
+            {
+              "t": "2–5 cities",
+              "b": "Line them all up in one view"
+            },
+            {
+              "t": "Daylight saving aware",
+              "b": "Handles clock changes in different countries"
+            },
+            {
+              "t": "Ranked by fairness",
+              "b": "Best slot for everyone, not just the host"
+            }
+          ]
+        },
+        {
+          "k": "list",
+          "eyebrow": "PRIVATE & OFFLINE",
+          "title": "Light on data",
+          "items": [
+            {
+              "t": "Conversions on your device",
+              "b": "Nothing sent to a server"
+            },
+            {
+              "t": "Budget sends only two things",
+              "b": "The destination and travel style you chose"
+            },
+            {
+              "t": "My Trips",
+              "b": "Budgets and day plans saved in your browser"
+            },
+            {
+              "t": "Works offline",
+              "b": "Pages you've opened keep working with no signal"
+            }
+          ]
+        },
+        {
+          "k": "list",
+          "eyebrow": "BUILT FOR",
+          "title": "Who it's for",
+          "items": [
+            {
+              "t": "Holiday planners",
+              "b": "Sense-check a destination's cost"
+            },
+            {
+              "t": "Remote teams",
+              "b": "A call time that doesn't land in the night"
+            },
+            {
+              "t": "Students abroad",
+              "b": "Currencies and units without searching"
+            },
+            {
+              "t": "Digital nomads",
+              "b": "Compare places, keep your home currency handy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "web",
+      "accent": "web",
+      "slides": [
+        {
+          "k": "cover",
+          "eyebrow": "OPEN FOR PROJECTS",
+          "title": "Need a website\nfor your business?",
+          "tamil": "உங்க business-க்கு website வேணுமா?",
+          "sub": "We'll build it to fit your budget.",
+          "mock": true,
+          "url": "yourbusiness.lk"
+        },
+        {
+          "k": "list",
+          "eyebrow": "HOW WE WORK",
+          "title": "Five simple steps",
+          "items": [
+            {
+              "t": "Discover",
+              "b": "Understand the problem before touching a keyboard"
+            },
+            {
+              "t": "Design",
+              "b": "Reduce it to its simplest honest shape"
+            },
+            {
+              "t": "Build",
+              "b": "Ship a working product, not a prototype"
+            },
+            {
+              "t": "Validate",
+              "b": "Put it in front of real users, early"
+            },
+            {
+              "t": "Ship",
+              "b": "Deploy, watch it in production, keep improving"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "reels": [
+    {
+      "id": "qrinst",
+      "accent": "qr",
+      "logo": "logo-qrinst.png",
+      "name": "QRinst",
+      "hook": [
+        "Print once.",
+        "Edit forever."
+      ],
+      "tamil": "QR code-ஐ reprint பண்ணாம மாத்தலாம்",
+      "features": [
+        {
+          "t": "Editable codes",
+          "b": "Change the destination without reprinting"
+        },
+        {
+          "t": "12 static types",
+          "b": "Link, Wi-Fi, vCard, WhatsApp, Bitcoin & more. Free."
+        },
+        {
+          "t": "6 dynamic types",
+          "b": "PDF, image, video, app store, business card, menu"
+        },
+        {
+          "t": "Scan tracking",
+          "b": "Lifetime counts + 60-day history"
+        },
+        {
+          "t": "QR Checker",
+          "b": "Test scannability, contrast and print size"
+        },
+        {
+          "t": "UTM Builder",
+          "b": "Tag campaign links for clean analytics"
+        },
+        {
+          "t": "Cards & menus",
+          "b": "Hosted pages behind one short link"
+        },
+        {
+          "t": "Developer API",
+          "b": "PNG or SVG codes with an API key"
+        }
+      ],
+      "url": "qrinst.mdxtora.com",
+      "shots": [
+        "shot-qrinst.png"
+      ]
+    },
+    {
+      "id": "qrdev",
+      "accent": "qr",
+      "logo": "logo-qrinst.png",
+      "name": "QRinst API",
+      "hook": [
+        "QR codes,",
+        "via API."
+      ],
+      "tamil": "Developers-க்கு QR API",
+      "features": [
+        {
+          "t": "One request",
+          "b": "POST your content, get an image back",
+          "code": "POST /functions/v1/api-qr\n{\"type\":\"url\",\n \"url\":\"https://example.com\",\n \"format\":\"png\"}"
+        },
+        {
+          "t": "12 static types",
+          "b": "PNG or SVG, 64–2000 px"
+        },
+        {
+          "t": "Bearer API keys",
+          "b": "Created in your dashboard, kept on your server"
+        },
+        {
+          "t": "Rate-limit headers",
+          "b": "Per-minute and monthly, on every response"
+        },
+        {
+          "t": "Clear JSON errors",
+          "b": "Standard status codes + a readable error code"
+        },
+        {
+          "t": "Dynamic over REST",
+          "b": "Create, re-point and delete codes"
+        },
+        {
+          "t": "Dev Plus extras",
+          "b": "Bulk, branding, rotating codes, webhooks"
+        },
+        {
+          "t": "Free test key",
+          "b": "100 requests / month, usage shown in your dashboard"
+        }
+      ],
+      "url": "qrinst.mdxtora.com/developers",
+      "shots": [
+        "shot-qrinst.png"
+      ]
+    },
+    {
+      "id": "faviqo",
+      "accent": "fav",
+      "logo": "logo-faviqo.png",
+      "name": "Faviqo",
+      "hook": [
+        "One logo.",
+        "Every icon."
+      ],
+      "tamil": "ஒரு logo போதும்",
+      "features": [
+        {
+          "t": "favicon.ico + SVG",
+          "b": "Sharp in every browser tab"
+        },
+        {
+          "t": "Apple & Android icons",
+          "b": "120–180 px, 192 and 512 px PNGs"
+        },
+        {
+          "t": "Maskable icons",
+          "b": "Safe-zone artwork that never gets clipped"
+        },
+        {
+          "t": "site.webmanifest",
+          "b": "Ready to use, with your icons listed"
+        },
+        {
+          "t": "Text & emoji favicon",
+          "b": "No logo yet? Letters or an emoji work"
+        },
+        {
+          "t": "App Icon Generator",
+          "b": "iOS AppIcon set + Android densities"
+        },
+        {
+          "t": "Favicon Checker",
+          "b": "See what's missing in your icon and head"
+        },
+        {
+          "t": "100% in your browser",
+          "b": "No upload. No account. No watermark."
+        }
+      ],
+      "url": "faviqo.mdxtora.com",
+      "shots": [
+        "shot-faviqo.png"
+      ]
+    },
+    {
+      "id": "wayvert",
+      "accent": "way",
+      "logo": "logo-wayvert.png",
+      "name": "Wayvert",
+      "hook": [
+        "Convert it.",
+        "Plan it. Go."
+      ],
+      "tamil": "Trip plan பண்ண ஒரு இடம்",
+      "features": [
+        {
+          "t": "Currency converter",
+          "b": "Live mid-market rates"
+        },
+        {
+          "t": "Unit converter",
+          "b": "Length, weight, temperature, volume & more"
+        },
+        {
+          "t": "Time zone finder",
+          "b": "A call time that's fair to 2–5 cities"
+        },
+        {
+          "t": "AI trip budget",
+          "b": "73 destinations, labelled as an estimate"
+        },
+        {
+          "t": "Visa checker",
+          "b": "Entry requirements for 199 passports"
+        },
+        {
+          "t": "Packing list",
+          "b": "Generated for your trip"
+        },
+        {
+          "t": "Tipping guide",
+          "b": "Country by country"
+        },
+        {
+          "t": "Works offline",
+          "b": "Pages you've opened keep working"
+        }
+      ],
+      "url": "wayvert.mdxtora.com",
+      "shots": [
+        "shot-wayvert.png"
+      ]
+    },
+    {
+      "id": "intro",
+      "accent": "web",
+      "logo": "logo-mark.png",
+      "name": "MDXTORA",
+      "hook": [
+        "Meet",
+        "MDXTORA."
+      ],
+      "tamil": "Free tools. More on the way.",
+      "features": [
+        {
+          "t": "QRinst",
+          "b": "Smart QR codes you can edit after printing"
+        },
+        {
+          "t": "Faviqo",
+          "b": "Every website & app icon from one logo"
+        },
+        {
+          "t": "Wayvert",
+          "b": "Currency, time zones & trip budget"
+        },
+        {
+          "t": "Free to start",
+          "b": "Useful tools without a gate in front"
+        },
+        {
+          "t": "Private by design",
+          "b": "Your files and conversions stay in your browser"
+        },
+        {
+          "t": "Suggest a free tool",
+          "b": "Got an idea? We may build it free under MDXTORA"
+        }
+      ],
+      "url": "mdxtora.com",
+      "shots": [
+        "shot-qrinst.png",
+        "shot-faviqo.png",
+        "shot-wayvert.png"
+      ]
+    }
+  ]
+}

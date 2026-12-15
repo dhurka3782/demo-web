@@ -1,0 +1,51 @@
+:root{--steel:#16181b;--yel:#ffc400;--ink:#f4f4f1;--cur:#ffc400;--pre-bg:#ffc400;--pre-fg:#16181b}
+body{background:var(--steel);color:var(--ink);font-family:'Inter',system-ui,sans-serif}
+h1,h2,h3,.logo{font-family:'Archivo',sans-serif;font-stretch:112%}
+.eyebrow{font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;font-weight:700;color:var(--yel)}
+.nav{position:fixed;inset:0 0 auto 0;z-index:80;display:flex;justify-content:space-between;align-items:center;padding:18px 5vw}
+.logo{font-weight:900;font-size:1.2rem;letter-spacing:.04em;display:flex;align-items:center;gap:10px}
+.logo i{width:14px;height:14px;background:var(--yel);transform:rotate(45deg)}
+.nav nav{display:flex;gap:28px;font-weight:600;font-size:.9rem}
+.pill{padding:11px 22px;border-radius:6px;background:var(--yel);color:var(--steel);font-weight:800;font-size:.85rem}
+@media(max-width:700px){.nav nav{display:none}}
+
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:1.4rem;padding:16vh 5vw 8vh;overflow:hidden;background-image:linear-gradient(#ffffff0d 1px,transparent 1px),linear-gradient(90deg,#ffffff0d 1px,transparent 1px);background-size:56px 56px}
+.big{font-weight:900;font-size:clamp(3.2rem,10.5vw,9.5rem);line-height:.92;letter-spacing:-.035em;text-transform:uppercase}
+.big em{font-style:normal;color:var(--yel)}
+.lead{max-width:32rem;font-size:1.05rem;line-height:1.6;opacity:.75}
+.btns{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.cta{padding:19px 36px;border-radius:6px;background:var(--yel);color:var(--steel);font-weight:800}
+.ghost{padding:19px 30px;border-radius:6px;border:1.5px solid #ffffff55;font-weight:700}
+.ghost:hover{border-color:var(--yel);color:var(--yel)}
+.spec{position:absolute;right:5vw;bottom:8vh;display:flex;flex-direction:column;gap:10px;align-items:flex-end;font-family:ui-monospace,monospace;color:var(--yel);opacity:.55;font-size:.85rem}
+.spec span{border-bottom:1px dashed var(--yel);padding-bottom:4px}
+
+.range{padding:14vh 5vw;background:var(--ink);color:var(--steel)}
+.range .eyebrow{color:#a87a00}
+.range h2{font-weight:900;font-size:clamp(2.4rem,7vw,5.5rem);letter-spacing:-.03em;text-transform:uppercase;margin:.4rem 0 2.4rem;line-height:1}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.cat{background:#fff;border-radius:14px;padding:24px;border-top:6px solid var(--yel);box-shadow:0 10px 30px #0001}
+.cat header{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.cat header span{font-size:2.4rem}
+.cat h3{font-weight:800;font-size:1.4rem;text-transform:uppercase}
+.cat ul{list-style:none}
+.cat li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-top:1px solid #16181b1f}
+.cat li small{display:block;opacity:.55;font-size:.78rem}
+.cat li b{font-weight:600;font-size:.95rem}
+.add{flex:none;padding:9px 14px;border-radius:6px;border:1.5px solid var(--steel);font-weight:700;font-size:.8rem;transition:.25s}
+.add:hover,.add:focus-visible{background:var(--yel);border-color:var(--yel)}
+.add.pop{animation:addpop .5s}
+@keyframes addpop{50%{transform:scale(1.15)}}
+.pn{margin-top:1.4rem;font-size:.85rem;opacity:.6}
+
+.how{padding:14vh 5vw}
+.how h2{font-weight:900;font-size:clamp(2.2rem,6vw,4.8rem);text-transform:uppercase;letter-spacing:-.03em;margin-bottom:2rem}
+.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;list-style:none;counter-reset:s}
+.st li{counter-increment:s;padding:26px;border:1px solid #ffffff2a;border-radius:14px;line-height:1.5;opacity:.9}
+.st li::before{content:"0" counter(s);display:block;color:var(--yel);font-family:'Archivo',sans-serif;font-weight:900;font-size:2.4rem;margin-bottom:.4rem}
+.st b{display:block;font-size:1.2rem;margin-bottom:.3rem}
+
+.visit{min-height:80svh;display:grid;place-content:center;justify-items:center;text-align:center;gap:1.8rem;padding:10vh 5vw;background:var(--yel);color:var(--steel)}
+.visit h2{font-weight:900;font-size:clamp(2.8rem,10vw,9rem);line-height:.95;letter-spacing:-.04em;text-transform:uppercase}
+.visit .cta{background:var(--steel);color:var(--yel)}
+.foot{opacity:.75;font-size:.8rem}

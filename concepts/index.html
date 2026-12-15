@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>MDXTORA · Website Concepts</title>
+<meta name="description" content="Nine animated concept websites by MDXTORA, one per business type. Pick one and we personalise it for your business.">
+<meta property="og:title" content="MDXTORA · Websites that move">
+<meta property="og:description" content="Nine animated concept websites. Pick one and we personalise it for your business.">
+<meta property="og:image" content="og/hub.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#09090b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:#f4f4f5;font-family:'Space Grotesk',system-ui,sans-serif;padding:7vh 5vw 10vh}
+h1{font-size:clamp(2.4rem,7vw,5.5rem);line-height:1;letter-spacing:-.04em;max-width:16ch}
+h1 span{color:#c8ff3d}
+.lead{margin:1.4rem 0 3rem;opacity:.65;max-width:42rem;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+a.c{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:340px;padding:24px;border-radius:24px;overflow:hidden;color:#fff;text-decoration:none;background:var(--g);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+a.c:hover{transform:translateY(-8px) scale(1.01)}
+a.c::before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%,#000a)}
+a.c>*{position:relative}
+.e{position:absolute!important;right:20px;top:14px;font-size:5.5rem;filter:drop-shadow(0 10px 14px #0006);transition:transform .6s}
+a.c:hover .e{transform:rotate(-10deg) scale(1.15)}
+.n{font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;opacity:.85}
+.t{font-size:1.9rem;font-weight:700;margin:.3rem 0 .6rem;letter-spacing:-.02em}
+.d{font-size:.9rem;opacity:.85;line-height:1.45}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:.9rem}
+.tags b{font-size:.65rem;font-weight:500;letter-spacing:.08em;padding:5px 10px;border-radius:99px;background:#ffffff26;backdrop-filter:blur(6px)}
+.how{margin-top:5rem}
+.how h2{font-size:clamp(1.8rem,4vw,3rem);letter-spacing:-.03em;margin-bottom:1.6rem}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;padding:22px;border-radius:20px;background:#ffffff0d;line-height:1.5}
+.steps li::before{content:"0" counter(s);display:block;color:#c8ff3d;font-weight:700;letter-spacing:.2em;font-size:.8rem;margin-bottom:.6rem}
+.steps b{display:block;font-size:1.15rem;margin-bottom:.3rem}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:2.4rem}
+.btn{display:inline-block;padding:16px 26px;border-radius:99px;background:#c8ff3d;color:#09090b;font-weight:700;text-decoration:none;transition:transform .3s}
+.btn:hover{transform:translateY(-3px)}
+.cta small{opacity:.6}
+.honest{margin-top:2rem;opacity:.55;font-size:.85rem;max-width:44rem;line-height:1.55}
+footer{margin-top:4rem;opacity:.4;font-size:.8rem}
+</style>
+</head>
+<body>
+<h1>Websites that <span>move</span>.</h1>
+<p class="lead">Nine concept sites, one per business type. Real scroll animation <em style="font-style:normal;color:#c8ff3d">and</em> a working order or booking flow, built to be re-skinned with your own name, photos and colours in a day.</p>
+<div class="grid">
+  <a class="c" href="spicefire/" style="--g:linear-gradient(160deg,#e0431f,#4a1206)"><span class="e">🍛</span><span class="n">Restaurant</span><span class="t">Spice &amp; Fire</span><span class="d">Dark, hungry, cinematic.</span><span class="tags"><b>Pinned dish scroll</b><b>Order flow</b><b>Cart + delivery</b></span></a>
+  <a class="c" href="lumiere/" style="--g:linear-gradient(160deg,#f59db6,#3b0f2a)"><span class="e">💄</span><span class="n">Salon · Bridal</span><span class="t">Lumière</span><span class="d">Find the light with your cursor.</span><span class="tags"><b>Flashlight reveal</b><b>Booking flow</b><b>Live time slots</b></span></a>
+  <a class="c" href="aurum/" style="--g:linear-gradient(160deg,#b8902e,#1b1305)"><span class="e">💍</span><span class="n">Jewellery</span><span class="t">Aurum</span><span class="d">A real 3D gold ring that follows you.</span><span class="tags"><b>Scroll-driven 3D ring</b><b>Price estimator</b><b>Viewing request</b></span></a>
+  <a class="c" href="sunsetstay/" style="--g:linear-gradient(160deg,#ff8a3c,#2a1346)"><span class="e">🌅</span><span class="n">Guesthouse · Resort</span><span class="t">Sunset Stay</span><span class="d">Scroll and the day turns to night.</span><span class="tags"><b>Day to night</b><b>Booking request</b><b>Price by nights</b></span></a>
+  <a class="c" href="brewco/" style="--g:linear-gradient(160deg,#ff5a36,#2a1208)"><span class="e">☕</span><span class="n">Café</span><span class="t">Brew &amp; Co</span><span class="d">Scroll to pour the cold brew.</span><span class="tags"><b>Pour scroll</b><b>Pre-order + pickup code</b></span></a>
+  <a class="c" href="framestudio/" style="--g:linear-gradient(160deg,#4a5a14,#0e0e10)"><span class="e">📸</span><span class="n">Photography</span><span class="t">Frame Studio</span><span class="d">Walk through the portfolio in 3D.</span><span class="tags"><b>3D ring gallery</b><b>Free-date calendar</b><b>Packages</b></span></a>
+  <a class="c" href="threadhouse/" style="--g:linear-gradient(160deg,#3b4bff,#0b1050)"><span class="e">👕</span><span class="n">Clothing</span><span class="t">Thread House</span><span class="d">Pick the size, tap order, try it on.</span><span class="tags"><b>Category filter</b><b>Size + order flow</b><b>Pickup or delivery</b></span></a>
+  <a class="c" href="buildmart/" style="--g:linear-gradient(160deg,#ffc400,#16181b)"><span class="e">🧱</span><span class="n">Hardware · Tiles · Paint</span><span class="t">BuildMart</span><span class="d">Add materials, get a written quote.</span><span class="tags"><b>Blueprint look</b><b>Quotation flow</b><b>Site delivery</b></span></a>
+  <a class="c" href="volthub/" style="--g:linear-gradient(160deg,#22d3ee,#2a1060)"><span class="e">📱</span><span class="n">Electronics · Mobile</span><span class="t">Volt Hub</span><span class="d">Compare specs, reserve, collect today.</span><span class="tags"><b>Spec cards</b><b>Reserve flow</b><b>Warranty + offers</b></span></a>
+</div>
+<section class="how">
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><b>Pick a style</b>Open any concept above and play with it, scroll, move the cursor.</li>
+    <li><b>Tell us about your business</b>Name, what you do, your town. An email or an Instagram DM is enough.</li>
+    <li><b>We personalise it</b>Your name, photos, colours and menu or prices go into the concept you liked.</li>
+    <li><b>Go live</b>You review it, we fix what you want, then it goes online on your own link.</li>
+  </ol>
+  <div class="cta">
+    <a class="btn" id="cta" href="mailto:hello@mdxtora.com?subject=Website%20for%20my%20business&body=Business%20name%3A%0AWhat%20we%20do%3A%0ATown%3A%0A">Email hello@mdxtora.com</a>
+    <small>or send us a DM on Instagram, any message works.</small>
+  </div>
+  <p class="honest">These are concept designs made by MDXTORA to show what is possible. They are not real businesses. We personalise the one you like for your own business.</p>
+</section>
+<footer>Concept designs by MDXTORA · not real businesses</footer>
+<script type="module">import { CONTACT } from './src/config.js';if(CONTACT.whatsapp){const a=document.getElementById('cta');a.href=`https://wa.me/${CONTACT.whatsapp.replace(/\D/g,'')}?text=${encodeURIComponent('Hi MDXTORA, I saw your demo websites and I am interested.')}`;a.textContent='Message us on WhatsApp';}</script>
+</body>
+</html>

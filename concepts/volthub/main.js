@@ -1,0 +1,86 @@
+import { gsap, $, $$, smooth, preload, splitChars, revealUp, cursor, ribbon, magnet, isTouch } from '../src/core.js';
+import { flow, opt, chip, field, rs, esc } from '../src/flow.js';
+import { extras, progressBar, schema } from '../src/extras.js';
+import { polish } from '../src/polish.js';
+import './style.css';
+
+ribbon('Volt Hub');
+
+// ---- sample devices (generic names, no brand logos): [name, kind, price, emoji, [specs], warranty]
+const DEV = [
+  ['Nova 12 Pro', 'Smartphone', 189000, '📱', ['6.7" AMOLED · 120 Hz', '8 GB RAM · 256 GB', '5000 mAh · 67 W charge'], '1 year warranty'],
+  ['Nova 12 Lite', 'Smartphone', 79000, '📲', ['6.5" LCD · 90 Hz', '4 GB RAM · 128 GB', '5000 mAh'], '1 year warranty'],
+  ['Slate Book 14', 'Laptop', 235000, '💻', ['14" FHD · 16 GB RAM', '512 GB SSD', '10 h battery'], '2 year warranty'],
+  ['Pulse Buds', 'Earbuds', 14500, '🎧', ['Noise cancelling', '30 h with case', 'Water resistant'], '6 months warranty'],
+  ['Tick Watch S', 'Smart watch', 24900, '⌚', ['1.8" display', 'Heart rate · sleep', '7 day battery'], '1 year warranty'],
+  ['Charge Pack 20K', 'Power bank', 9800, '🔋', ['20 000 mAh', '45 W fast charge', 'USB-C + USB-A'], '6 months warranty'],
+];
+$('#dgrid').innerHTML = DEV.map((d, i) => `<article class="dev" data-cursor="Reserve"><span class="em" aria-hidden="true">${d[3]}</span><small>${d[1]}</small><h3>${d[0]}</h3><ul class="specs">${d[4].map((s) => `<li>${s}</li>`).join('')}</ul><div class="row"><span><b>${rs(d[2])}</b><br><span class="w">✓ ${d[5]}</span></span><button type="button" class="add" data-i="${i}" aria-label="Reserve ${d[0]}">Reserve</button></div></article>`).join('');
+$('#ogrid').innerHTML = [['10%', 'Off earbuds when bought with any phone', 'Sample offer'], ['0%', 'Installments on laptops, 6 months', 'Sample offer'], ['Free', 'Screen guard and case with every phone', 'Sample offer']].map(([b, t, s]) => `<div class="of"><b>${b}</b><span>${t}</span><small>${s}</small></div>`).join('');
+
+// ---- trust layer (sample content)
+const HOURS = [[540, 1200], [540, 1200], [540, 1200], [540, 1200], [540, 1200], [540, 1200], [540, 1200]];
+progressBar('#22d3ee');
+schema({ type: 'ElectronicsStore', name: 'Volt Hub (concept)', desc: 'Phones, laptops and accessories with warranty and reserve-and-collect.', street: 'Main Street, Oddamavadi', phone: '+94 65 000 0006', price: 'Rs 9,800 - Rs 235,000', hours: HOURS, themeColor: '#07090f' });
+extras({
+  before: '.visit', title: 'Sorted before you walk in.', eyebrow: 'Customers say',
+  theme: { bg: '#07090f', fg: '#eef2ff', mut: '#8b93a8', line: 'rgba(255,255,255,.16)', card: 'rgba(255,255,255,.06)', acc: '#22d3ee', on: '#04121a', font: "'Space Grotesk', system-ui, sans-serif", head: "'Sora', sans-serif" },
+  stats: [['6', '', 'Device categories'], ['12', ' mo', 'Typical warranty'], ['4.8', '★', 'Sample rating'], ['0', '%', 'Installment option']],
+  reviews: [
+    { n: 5, who: 'Dilshan · Phone upgrade', t: 'Reserved the phone at lunch, collected it after work. They had my screen guard fitted already.' },
+    { n: 5, who: 'Priya · Student', t: 'Clear specs, no pressure, and they set up the laptop with me. Warranty card stamped right there.' },
+    { n: 4, who: 'Mohamed · Repeat buyer', t: 'Honest about what is worth the extra money. Fair prices on accessories.' },
+  ],
+  faq: [
+    ['Is the warranty genuine?', 'Every device lists its warranty on the card and bill. The shop confirms the terms when you collect.'],
+    ['How long do you hold a reservation?', 'Reserved devices are held until closing time on the day you choose.'],
+    ['Do you offer installments?', 'Selected phones and laptops. Choose Installments in the reserve flow and we confirm eligibility.'],
+    ['Can I trade in my old phone?', 'Yes, bring it in and we value it against the new one.'],
+  ],
+  visit: { hours: HOURS, name: 'Volt Hub', street: 'Main Street, Oddamavadi', phone: '+94 65 000 0006', cta: 'Reserve a device', note: 'Concept address and number. Your real details go here.' },
+});
+
+// ---- RESERVE FLOW: device -> payment + day -> details -> reservation code (demo)
+const pick = (s) => DEV[+s.dev];
+const PAY = [['Cash', 'Pay at the counter'], ['Card', 'Visa or Master at the counter'], ['Installments', '6 months, 0% on selected devices']];
+const reserve = flow({
+  id: 'reserve', name: 'Volt Hub', title: 'Reserve a device', cta: 'Reserve it', persist: true,
+  theme: { bg: '#0d1020', fg: '#eef2ff', mut: '#8b93a8', line: 'rgba(255,255,255,.16)', card: 'rgba(255,255,255,.06)', acc: '#22d3ee', on: '#04121a', font: "'Space Grotesk', system-ui, sans-serif", head: "'Sora', sans-serif", r: '24px' },
+  init: { dev: '0', pay: 'Cash', when: 'Today', name: '', phone: '' },
+  steps: [
+    { title: 'Which device?', body: (s) => DEV.map((d, i) => opt('dev', String(i), d[0], d[1] + ' · ' + d[5], rs(d[2]), s.dev)).join('') },
+    { title: 'Payment and pickup day', body: (s) => '<div class="fl-chips">' + PAY.map(([p]) => chip('pay', p, p, s.pay)).join('') + '</div><p class="fl-note">' + esc(PAY.find((p) => p[0] === s.pay)[1]) + '</p><div class="fl-chips" style="margin-top:14px">' + ['Today', 'Tomorrow', 'This weekend'].map((t) => chip('when', t, t, s.when)).join('') + '</div>' },
+    { title: 'Your details', ok: (s) => s.name.trim().length > 1 && s.phone.replace(/\D/g, '').length >= 7, body: (s) => field('name', 'Your name', s.name, { ph: 'e.g. Dilshan', auto: 'name' }) + field('phone', 'Phone', s.phone, { ph: '07x xxx xxxx', type: 'tel', auto: 'tel' }) },
+  ],
+  total: (s) => ({ label: pick(s)[0], value: rs(pick(s)[2]) }),
+  finish: {
+    tag: 'Reserved', title: (s) => `${esc(s.name.split(' ')[0])}, it is on hold`, lead: (s) => `We will keep it ready for you ${esc(s.when.toLowerCase())}.`,
+    ticket: (s) => [['Code', '<em class="fl-code">VH-' + (100 + Math.floor(Math.random() * 900)) + '</em>'], ['Device', esc(pick(s)[0])], ['Warranty', esc(pick(s)[5])], ['Payment', esc(s.pay)], ['Price', rs(pick(s)[2])]],
+    note: 'On a real site the shop sees the reservation instantly and the device is marked as held, so it is never sold twice.',
+  },
+});
+$$('.dev .add').forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); reserve.set('dev', b.dataset.i); reserve.open(); }));
+
+// cursor glow + card spotlight
+if (!isTouch) {
+  const g = $('#glow');
+  const gx = gsap.quickTo(g, 'x', { duration: 0.6, ease: 'power3' });
+  const gy = gsap.quickTo(g, 'y', { duration: 0.6, ease: 'power3' });
+  addEventListener('pointermove', (e) => { gx(e.clientX); gy(e.clientY); });
+  $$('.dev').forEach((c) => c.addEventListener('pointermove', (e) => {
+    const r = c.getBoundingClientRect();
+    c.style.setProperty('--mx', e.clientX - r.left + 'px');
+    c.style.setProperty('--my', e.clientY - r.top + 'px');
+  }));
+}
+cursor();
+magnet();
+function intro() {
+  gsap.from(splitChars($('.big')), { yPercent: 110, opacity: 0, duration: 1, stagger: 0.03, ease: 'power4.out' });
+  gsap.from('.lead, .cta, .eyebrow', { y: 24, opacity: 0, duration: 1, stagger: 0.1, delay: 0.5 });
+  gsap.from('.orb', { scale: 0.7, opacity: 0, duration: 1.4, ease: 'power3.out', delay: 0.3 });
+}
+smooth();
+preload(intro);
+revealUp();
+polish({ nav: 'rgba(7,9,15,.78)', accent: '#22d3ee', grain: 0.05, heads: ['.offers h2', '.visit h2'], cards: ['#dgrid', '#ogrid'] });

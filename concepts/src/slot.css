@@ -1,0 +1,5 @@
+/* media slots: a photo or video drops in when the file exists, otherwise the .fb fallback (emoji / gradient) stays */
+.slot{position:relative;overflow:hidden}
+.slot-m{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slot .fb{transition:opacity .4s}
+.slot.has-media .fb{opacity:0}
