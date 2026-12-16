@@ -38,7 +38,7 @@ export function preload(done) {
   document.documentElement.classList.add('locked');
   gsap.to(o, {
     v: 100,
-    duration: reduce ? 0.1 : 1.9,
+    duration: reduce ? 0.08 : 1.05,
     ease: 'power2.inOut',
     onUpdate() {
       n.textContent = String(Math.round(o.v)).padStart(3, '0');
@@ -46,7 +46,7 @@ export function preload(done) {
     onComplete() {
       gsap.to(pre, {
         yPercent: -100,
-        duration: 0.9,
+        duration: reduce ? 0.08 : 0.55,
         ease: 'power4.inOut',
         onStart() {
           document.documentElement.classList.remove('locked');

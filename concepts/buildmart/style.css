@@ -75,6 +75,7 @@ h1,h2{text-wrap:balance}
 #cats.cats,.cats{grid-template-columns:repeat(3,1fr)}
 @media(max-width:900px){.cats{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.cats{grid-template-columns:1fr}}
+@media(max-width:600px){.big{font-size:clamp(2.35rem,9.5vw,3.25rem);letter-spacing:-.055em}.sticky-q{display:none}}
 .cat{overflow:hidden}
 .cat .cimg{height:0;margin:0}
 .cat .cimg.has-media{height:170px;margin:-24px -24px 18px}

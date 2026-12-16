@@ -66,6 +66,7 @@ h1,h2,h3,.logo{font-family:'Sora',sans-serif}
 .cwn{font:500 .72rem 'JetBrains Mono',monospace;letter-spacing:.08em;opacity:.8;min-width:11rem}
 .orb{display:none}
 @media(max-width:860px){.stage{position:relative;right:auto;top:auto;translate:none;width:100%;max-width:420px;margin:1rem auto 0}.hero{padding-bottom:4vh}}
+@media(max-width:520px){.cw{bottom:54px;max-width:calc(100vw - 32px);gap:8px;padding:8px 12px}.cwn{min-width:0;font-size:.62rem;letter-spacing:.04em}}
 .xray{padding:14vh 5vw;position:relative;z-index:2;background-image:linear-gradient(#ffffff0a 1px,transparent 1px),linear-gradient(90deg,#ffffff0a 1px,transparent 1px);background-size:48px 48px}
 .xray h2{font-weight:800;font-size:clamp(2.4rem,7vw,5.5rem);letter-spacing:-.04em;margin:.4rem 0 2.4rem;line-height:1}
 .xg{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(150px,auto);gap:16px}
