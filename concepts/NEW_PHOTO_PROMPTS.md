@@ -68,3 +68,13 @@ Collections for the page, each on a dark velvet backdrop.
 ## Homepage · `public/og/hub.jpg` (1200x630)
 `A clean flat-lay of a phone showing a shop website mockup (abstract blocks, no text) beside a notebook and a coffee cup on a dark desk, gold accent light, 16:9`
 Better: a real screenshot of the homepage on a phone mockup.
+
+## Volt Hub · `public/media/volthub/` (3 new devices, 4:3 landscape, backdrop `#121A24`, cyan `#22D3EE` rim light)
+Same light, camera angle and floor reflection as `p-1` to `p-6`, so the grid reads as one shoot. Generic, logo-free devices, no readable text on screens.
+| File | Card | Prompt (then add STYLE) |
+|---|---|---|
+| `p-7.jpg` | Nova 11 | A generic mid-range smartphone in deep graphite blue, three-quarter view showing the screen and back edge, cyan rim light, dark studio backdrop #121A24, no logo, same angle as p-1 |
+| `p-8.jpg` | Slate Book 15 Air | A thin generic 15.6-inch laptop in silver, half open at three-quarter angle, dark screen with a faint cyan glow, dark backdrop #121A24, no logo, same angle as p-3 |
+| `p-9.jpg` | Case & Guard Pack | A generic clear phone case with a sheet of tempered glass screen guard leaning beside it, soft cyan rim light, dark backdrop #121A24, no logo |
+
+Save as `public/media/volthub/p-7.jpg`, `p-8.jpg`, `p-9.jpg`. They show automatically, no code change needed.

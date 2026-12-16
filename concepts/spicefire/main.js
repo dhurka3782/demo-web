@@ -43,18 +43,26 @@ extras({
 
 // ---- ORDER FLOW: dishes -> pickup/delivery -> details -> ticket (demo)
 const lines = (s) => DISHES.map((d, i) => ({ d, n: +s['d' + i] || 0 })).filter((x) => x.n);
-const itemsTotal = (s) => lines(s).reduce((a, x) => a + x.n * x.d.price, 0);
+const SIDES = [['Chicken Kottu', 'Chopped roti, egg, vegetables, spice', 1100], ['Vegetable Dum Biryani', 'Dum-sealed with saffron, served with raita', 1100], ['Garlic Naan', 'Hot from the tandoor', 180]];
+const sLines = (s) => SIDES.map((d, i) => ({ d, n: +s['s' + i] || 0 })).filter((x) => x.n);
+const ADDONS = [['Raita', 'Cool cucumber yoghurt', 200], ['Extra salad', 'Onion, lime, green chilli', 150]];
+const PORTION = { Regular: 0, Large: 400 };
+const xLines = (s) => ADDONS.map((a, i) => ({ a, n: +s['x' + i] || 0 })).filter((x) => x.n);
+const big = (s) => lines(s).reduce((a, x) => a + (s['pt' + DISHES.indexOf(x.d)] === 'Large' ? x.n * PORTION.Large : 0), 0);
+const itemsTotal = (s) => lines(s).reduce((a, x) => a + x.n * x.d.price, 0) + sLines(s).reduce((a, x) => a + x.n * x.d[2], 0) + xLines(s).reduce((a, x) => a + x.n * x.a[2], 0) + big(s);
 const fee = (s) => (s.mode === 'delivery' ? 250 : 0);
 const order = flow({
   id: 'order', name: 'Spice & Fire', title: 'Order from Spice & Fire', cta: 'Place order', persist: true,
   theme: { bg: '#17100c', fg: '#fff4e0', mut: '#b9a48a', line: 'rgba(255,244,224,.14)', card: 'rgba(255,244,224,.05)', acc: '#e8b04a', on: '#1a0d05', font: 'Inter, system-ui, sans-serif', head: "'Playfair Display', serif" },
-  init: { mode: 'pickup', when: 'ASAP', spice: 'Medium', note: '', name: '', phone: '', addr: '' },
+  init: { mode: 'pickup', portion: 'Regular', when: 'ASAP', spice: 'Medium', note: '', name: '', phone: '', addr: '' },
   steps: [
-    { title: 'Pick your dishes', hint: 'Tap + to add. Every dish is cooked fresh when you order.', ok: (s) => lines(s).length > 0,
-      body: (s) => DISHES.map((d, i) => qty('d' + i, d.name, d.desc.split(',')[0].split('.')[0], d.price, +s['d' + i] || 0)).join('') },
+    { title: 'Pick your dishes', hint: 'Tap + to add. Every dish is cooked fresh when you order.', ok: (s) => lines(s).length + sLines(s).length > 0,
+      body: (s) => DISHES.map((d, i) => qty('d' + i, d.name, d.desc.split(',')[0].split('.')[0], d.price, +s['d' + i] || 0)).join('') + '<p class="fl-lbl">More from the kitchen</p>' + SIDES.map((d, i) => qty('s' + i, d[0], d[1], d[2], +s['s' + i] || 0)).join('') },
     { title: 'Pickup or delivery?',
       body: (s) => opt('mode', 'pickup', 'Pickup', 'Ready in about 25 minutes', 'Free', s.mode) + opt('mode', 'delivery', 'Delivery', 'About 45 minutes, Batticaloa town', rs(250), s.mode) +
         '<p class="fl-lbl">When?</p><div class="fl-chips">' + ['ASAP', '7:30 PM', '8:00 PM', '8:30 PM'].map((t) => chip('when', t, t, s.when)).join('') + '</div>' +
+        (lines(s).length ? '<p class="fl-lbl">Portion</p>' + lines(s).map((x) => { const i = DISHES.indexOf(x.d); return '<p class="fl-note" style="margin:6px 0 4px">' + esc(x.d.name) + (x.n > 1 ? ' × ' + x.n : '') + '</p><div class="fl-chips">' + ['Regular', 'Large'].map((v) => chip('pt' + i, v, v === 'Large' ? 'Large +' + rs(PORTION.Large) : v, s['pt' + i] || 'Regular')).join('') + '</div>'; }).join('') : '') +
+        '<p class="fl-lbl">Add-ons</p>' + ADDONS.map((a, i) => qty('x' + i, a[0], a[1], a[2], +s['x' + i] || 0)).join('') +
         '<p class="fl-lbl">Spice level</p><div class="fl-chips">' + ['Mild', 'Medium', 'Extra fire'].map((t) => chip('spice', t, t, s.spice)).join('') + '</div>' +
         field('note', 'Special instructions (optional)', s.note, { ph: 'e.g. no onions, extra raita' }) },
     { title: 'Almost there', hint: 'So we can call you when it is ready.',
@@ -62,11 +70,11 @@ const order = flow({
       body: (s) => field('name', 'Your name', s.name, { ph: 'e.g. Arun', auto: 'name' }) + field('phone', 'Phone', s.phone, { ph: '07x xxx xxxx', type: 'tel', auto: 'tel' }) + (s.mode === 'delivery' ? field('addr', 'Delivery address', s.addr, { ph: 'House no, street', auto: 'street-address' }) : '') },
   ],
   total: (s) => (itemsTotal(s) ? { label: s.mode === 'delivery' ? 'Total incl. delivery' : 'Total', value: rs(itemsTotal(s) + fee(s)) } : null),
-  bar: (s) => { const c = lines(s).reduce((a, x) => a + x.n, 0); return c ? { count: c, label: 'View order', value: rs(itemsTotal(s)) } : null; },
+  bar: (s) => { const c = lines(s).reduce((a, x) => a + x.n, 0) + sLines(s).reduce((a, x) => a + x.n, 0); return c ? { count: c, label: 'View order', value: rs(itemsTotal(s)) } : null; },
   finish: {
     tag: 'Order placed', title: (s) => `Thank you, ${esc(s.name.split(' ')[0])}!`,
     lead: (s) => (s.mode === 'delivery' ? 'Your handi is being sealed and will be on its way.' : 'Your handi is being sealed. It will be ready for pickup shortly.'),
-    ticket: (s) => [['Order', '#SF-' + (1000 + Math.floor(Math.random() * 9000))], ...lines(s).map((x) => [`${x.n} × ${x.d.name}`, rs(x.n * x.d.price)]), s.mode === 'delivery' && ['Delivery', rs(250)], ['Total', rs(itemsTotal(s) + fee(s))], ['Spice', s.spice], s.note.trim() && ['Note', esc(s.note)], ['Name', esc(s.name)], ['Phone', esc(s.phone)], [s.mode === 'delivery' ? 'Deliver to' : 'Pickup', s.mode === 'delivery' ? esc(s.addr) : esc(s.when)]],
+    ticket: (s) => [['Order', '#SF-' + (1000 + Math.floor(Math.random() * 9000))], ...lines(s).map((x) => [`${x.n} × ${x.d.name}`, rs(x.n * x.d.price)]), ...sLines(s).map((x) => [`${x.n} × ${x.d[0]}`, rs(x.n * x.d[2])]), ...xLines(s).map((x) => [`${x.n} × ${x.a[0]}`, rs(x.n * x.a[2])]), big(s) > 0 && ['Large portions', '+' + rs(big(s))], s.mode === 'delivery' && ['Delivery', rs(250)], ['Total', rs(itemsTotal(s) + fee(s))], ['Spice', s.spice], s.note.trim() && ['Note', esc(s.note)], ['Name', esc(s.name)], ['Phone', esc(s.phone)], [s.mode === 'delivery' ? 'Deliver to' : 'Pickup', s.mode === 'delivery' ? esc(s.addr) : esc(s.when)]],
     note: 'On a real site this order lands on the owner’s phone the moment it is placed, with no paper slips and no missed calls.',
   },
 });

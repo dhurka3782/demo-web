@@ -37,3 +37,8 @@ body{background:var(--cream);color:var(--brown);font-family:'Bricolage Grotesque
 .cta{justify-self:center;padding:20px 44px;border-radius:99px;background:var(--brown);color:var(--cream);font-weight:700}
 .foot{opacity:.8;font-size:.8rem}
 @media(hover:none){.float-e{display:none}}
+
+.bfil{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1.4rem}
+.bfil button{padding:8px 18px;border-radius:999px;border:1px solid rgba(42,18,8,.25);background:transparent;color:inherit;font:600 .85rem 'Bricolage Grotesque',system-ui,sans-serif;cursor:pointer;transition:.2s}
+.bfil button.on{background:#ff5a36;border-color:#ff5a36;color:#fff}
+.menu li[hidden],#more figure[hidden]{display:none}

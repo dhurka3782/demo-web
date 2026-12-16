@@ -37,17 +37,17 @@ const booked = (d) => (d.getDate() * 5 + d.getMonth() * 2) % 6 === 0 || (d.getDa
 const book = flow({
   id: 'date', name: 'Frame Studio', title: 'Is your date free?', cta: 'Hold my date',
   theme: { bg: '#141416', fg: '#f2f2ee', mut: '#9a9aa2', line: 'rgba(255,255,255,.16)', card: 'rgba(255,255,255,.05)', acc: '#c8ff3d', on: '#111', font: "Inter, system-ui, sans-serif", head: "'Instrument Serif', Georgia, serif", r: '24px' },
-  init: { kind: '', day: '', m: 0, pk: '', name: '', phone: '' },
+  init: { kind: '', day: '', m: 0, pk: '', venue: '', name: '', phone: '' },
   steps: [
     { title: 'What are we shooting?', ok: (s) => !!s.kind, body: (s) => '<div class="fl-chips">' + KINDS.map((k) => chip('kind', k, k, s.kind)).join('') + '</div><p class="fl-note">Not on the list? Pick “Other event”, we shoot all kinds.</p>' },
     { title: 'Pick your date', hint: 'Crossed-out dates are already booked.', ok: (s) => !!s.day, body: (s) => monthGrid('day', s.day, s.m, booked) },
     { title: 'Choose a package', ok: (s) => !!s.pk, body: (s) => Object.entries(PK).map(([k, v]) => opt('pk', k, v[0], v[1], 'from ' + rs(v[2]), s.pk)).join('') },
-    { title: 'Where do we send it?', hint: 'We will call to talk through your day.', ok: (s) => s.name.trim().length > 1 && s.phone.replace(/\D/g, '').length >= 7, body: (s) => field('name', 'Your name', s.name, { ph: 'e.g. Dilan', auto: 'name' }) + field('phone', 'Phone', s.phone, { ph: '07x xxx xxxx', type: 'tel', auto: 'tel' }) },
+    { title: 'Where do we send it?', hint: 'We will call to talk through your day.', ok: (s) => s.name.trim().length > 1 && s.phone.replace(/\D/g, '').length >= 7, body: (s) => field('venue', 'Venue or town (optional)', s.venue, { ph: 'e.g. hotel, church, hall, Batticaloa' }) + field('name', 'Your name', s.name, { ph: 'e.g. Dilan', auto: 'name' }) + field('phone', 'Phone', s.phone, { ph: '07x xxx xxxx', type: 'tel', auto: 'tel' }) },
   ],
   total: (s) => (s.pk ? { label: 'Package from', value: rs(PK[s.pk][2]) } : null),
   finish: {
     tag: 'Date held', title: (s) => `Locked in, ${esc(s.name.split(' ')[0])}`, lead: () => 'We are holding your date for 48 hours while we talk through your day.',
-    ticket: (s) => [['Shoot', esc(s.kind)], ['Date', fmtDay(s.day, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })], ['Package', PK[s.pk][0]], ['From', rs(PK[s.pk][2])], ['Reference', '#FS-' + (100 + Math.floor(Math.random() * 900))]],
+    ticket: (s) => [['Shoot', esc(s.kind)], ['Date', fmtDay(s.day, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })], ['Package', PK[s.pk][0]], ['From', rs(PK[s.pk][2])], s.venue.trim() && ['Venue', esc(s.venue)], ['Phone', esc(s.phone)], ['Reference', '#FS-' + (100 + Math.floor(Math.random() * 900))]],
     note: 'On a real site the calendar is the photographer’s real one, so clients only ever pick dates that are free.',
   },
 });

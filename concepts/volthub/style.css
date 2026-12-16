@@ -86,3 +86,11 @@ h1,h2{text-wrap:balance}
 .dev .dimg{display:grid;place-items:center;height:200px;margin:-8px -8px 18px;border-radius:16px;background:radial-gradient(circle at 50% 40%,#22d3ee22,#ffffff05 70%)}
 .dev .dimg .em{margin:0}
 .dev .dimg .slot-m{object-fit:cover;border-radius:16px}
+
+.vfil{display:flex;flex-direction:column;gap:10px;margin:0 0 22px}
+.vrow{display:flex;flex-wrap:wrap;gap:8px}
+.vrow button{padding:8px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.04);color:#eef2ff;font:600 13px 'Space Grotesk',system-ui,sans-serif;cursor:pointer;transition:.2s}
+.vrow button:hover{border-color:#22d3ee}
+.vrow button.on{background:#22d3ee;color:#04121a;border-color:#22d3ee}
+.vnone{color:#8b93a8;font-size:14px}
+.dev[hidden]{display:none}

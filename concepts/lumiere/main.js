@@ -41,18 +41,18 @@ const takenFor = (d) => TIMES.filter((t, k) => (d.getDate() * 7 + k * 13) % 5 ==
 const book = flow({
   id: 'book', name: 'Lumière Beauty & Bridal', title: 'Book your look', cta: 'Send request',
   theme: { bg: '#150d11', fg: '#f7e6dc', mut: '#b79c94', line: 'rgba(243,198,178,.18)', card: 'rgba(243,198,178,.06)', acc: '#f3c6b2', on: '#2a0f1d', font: 'Jost, system-ui, sans-serif', head: "'Cormorant Garamond', serif", r: '26px' },
-  init: { svc: '', day: '', time: '', name: '', phone: '', note: '' },
+  init: { svc: '', day: '', time: '', kind: 'Book the look', event: '', name: '', phone: '', note: '' },
   steps: [
     { title: 'What are we doing?', ok: (s) => !!s.svc, body: (s) => Object.entries(SVC).map(([k, v]) => opt('svc', k, v[0], v[1] + ' · ' + v[3], 'from ' + rs(v[2]), s.svc)).join('') },
     { title: 'Pick a day and time', hint: 'Closed on Sundays. Greyed slots are taken.', ok: (s) => !!(s.day && s.time),
       body: (s) => dayStrip('day', s.day, { n: 14, skip: (d) => d.getDay() === 0 }) + (s.day ? '<p class="fl-lbl">Available times</p>' + slots('time', s.time, TIMES, takenFor(new Date(s.day + 'T00:00:00'))) : '<p class="fl-note">Choose a day to see times.</p>') },
     { title: 'Who are we booking?', hint: 'We will call to confirm.', ok: (s) => s.name.trim().length > 1 && s.phone.replace(/\D/g, '').length >= 7,
-      body: (s) => field('name', 'Your name', s.name, { ph: 'e.g. Priya', auto: 'name' }) + field('phone', 'Phone', s.phone, { ph: '07x xxx xxxx', type: 'tel', auto: 'tel' }) + field('note', 'Notes (optional)', s.note, { ph: 'e.g. wedding date, reference photo' }) },
+      body: (s) => (s.svc === 'bridal' ? '<div class="fl-chips">' + ['Book the look', 'Bridal consultation first'].map((t) => chip('kind', t, t, s.kind)).join('') + '</div>' + field('event', 'Wedding date (if fixed)', s.event, { ph: 'e.g. 14 March' }) : '') + field('name', 'Your name', s.name, { ph: 'e.g. Priya', auto: 'name' }) + field('phone', 'Phone', s.phone, { ph: '07x xxx xxxx', type: 'tel', auto: 'tel' }) + field('note', 'Notes (optional)', s.note, { ph: 'e.g. wedding date, reference photo' }) },
   ],
   total: (s) => (s.svc ? { label: 'Starting from (sample)', value: rs(SVC[s.svc][2]) } : null),
   finish: {
     tag: 'Appointment requested', title: (s) => `See you soon, ${esc(s.name.split(' ')[0])} ✦`, lead: () => 'This is an appointment request. We will call to confirm your slot.',
-    ticket: (s) => [['Look', SVC[s.svc][0]], ['Date', fmtDay(s.day, { weekday: 'long', day: 'numeric', month: 'long' })], ['Time', s.time], ['Duration', SVC[s.svc][3]], ['Name', esc(s.name)], ['Phone', esc(s.phone)], s.note.trim() && ['Notes', esc(s.note)], ['Request', '#LB-' + (100 + Math.floor(Math.random() * 900))]],
+    ticket: (s) => [['Look', SVC[s.svc][0]], ['Date', fmtDay(s.day, { weekday: 'long', day: 'numeric', month: 'long' })], ['Time', s.time], ['Duration', SVC[s.svc][3]], s.svc === 'bridal' && ['Type', esc(s.kind)], s.svc === 'bridal' && s.event.trim() && ['Wedding date', esc(s.event)], ['Name', esc(s.name)], ['Phone', esc(s.phone)], s.note.trim() && ['Notes', esc(s.note)], ['Request', '#LB-' + (100 + Math.floor(Math.random() * 900))]],
     note: 'On a real site this lands in the salon’s calendar, so no double-bookings and no back-and-forth messages.',
   },
 });
@@ -61,6 +61,7 @@ $$('.services li').forEach((li) => {
   li.addEventListener('click', go);
   li.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
 });
+$$('.ba-s').forEach((f) => $('input', f).addEventListener('input', (e) => f.style.setProperty('--x', e.target.value + '%')));
 cursor();
 magnet();
 

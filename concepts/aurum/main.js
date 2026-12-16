@@ -38,11 +38,11 @@ const est = (s) => { const base = s.g * RATE[s.k]; const mk = base * TYPES[s.t][
 const viewing = flow({
   id: 'estimate', name: 'Aurum Jewellers', title: 'Price your piece', cta: 'Request viewing',
   theme: { bg: '#15110b', fg: '#f6ecd4', mut: '#a99a78', line: 'rgba(230,195,106,.22)', card: 'rgba(230,195,106,.06)', acc: '#e6c36a', on: '#15110b', font: 'Manrope, system-ui, sans-serif', head: "'Bodoni Moda', serif", r: '20px' },
-  init: { t: '', k: '22K', g: 12, day: '', name: '', phone: '', idea: '' },
+  init: { t: '', k: '22K', stone: 'Plain gold', g: 12, day: '', name: '', phone: '', idea: '' },
   steps: [
     { title: 'What are you looking for?', ok: (s) => !!s.t, body: (s) => Object.entries(TYPES).map(([k, v]) => opt('t', k, v[0], v[1], v[3], s.t)).join('') },
     { title: 'Purity and weight', hint: 'Slide to see the estimate update. Final price is confirmed after the design is agreed.',
-      body: (s) => '<div class="fl-chips">' + chip('k', '22K', '22K · classic', s.k) + chip('k', '18K', '18K · stronger, lighter shade', s.k) + '</div>' +
+      body: (s) => '<div class="fl-chips">' + chip('k', '22K', '22K · classic', s.k) + chip('k', '18K', '18K · stronger, lighter shade', s.k) + '</div><p class="fl-lbl">Stones</p><div class="fl-chips">' + ['Plain gold', 'With stones', 'Custom design'].map((t) => chip('stone', t, t, s.stone)).join('') + '</div>' +
         `<div class="fl-range"><header><span>Weight</span><output data-for="g">${s.g} g</output></header><input type="range" data-range="g" data-suffix=" g" min="2" max="80" step="1" value="${s.g}" aria-label="Weight in grams"></div>` +
         `<p class="fl-note">Sample gold rates used in this concept: 22K ${rs(RATE['22K'])}/g, 18K ${rs(RATE['18K'])}/g. A real site shows today’s rate.</p>` },
     { title: 'Book a private viewing', hint: 'See the piece and the gold weight in person, no pressure.', ok: (s) => !!s.day && s.name.trim().length > 1 && s.phone.replace(/\D/g, '').length >= 7,
@@ -51,7 +51,7 @@ const viewing = flow({
   total: (s) => (s.t ? { label: 'Estimated price', value: rs(est(s).total) } : null),
   finish: {
     tag: 'Viewing requested', title: (s) => `Thank you, ${esc(s.name.split(' ')[0])}`, lead: () => 'A goldsmith will call to confirm the time and show you designs.',
-    ticket: (s) => { const e = est(s); return [['Piece', TYPES[s.t][0]], ['Gold', `${s.g} g · ${s.k}`], ['Gold value', rs(e.base)], ['Making', rs(e.mk)], ['Estimate', rs(e.total)], s.idea.trim() && ['Design idea', esc(s.idea)], ['Phone', esc(s.phone)], ['Viewing', fmtDay(s.day, { weekday: 'long', day: 'numeric', month: 'long' })]]; },
+    ticket: (s) => { const e = est(s); return [['Piece', TYPES[s.t][0]], ['Gold', `${s.g} g · ${s.k}`], ['Style', esc(s.stone)], ['Gold value', rs(e.base)], ['Making', rs(e.mk)], ['Estimate', rs(e.total)], s.idea.trim() && ['Design idea', esc(s.idea)], ['Phone', esc(s.phone)], ['Viewing', fmtDay(s.day, { weekday: 'long', day: 'numeric', month: 'long' })]]; },
     note: 'Estimate uses sample rates. On a real site it uses today’s rate, and the request goes straight to the shop owner.',
   },
 });

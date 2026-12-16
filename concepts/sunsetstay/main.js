@@ -34,24 +34,33 @@ extras({
 // ---- BOOKING REQUEST FLOW: dates -> room -> guests + details (demo)
 const ROOMS = { garden: ['Garden Room', 'Fan or AC · hammock porch', 9500], suite: ['Sea View Suite', 'King bed · private balcony', 18500], villa: ['Family Villa', '2 bedrooms · sleeps 6', 32000] };
 const DINNER = 4500;
-const outDay = (s) => { const d = fromIso(s.day); d.setDate(d.getDate() + +s.nights); return iso(d); };
-const price = (s) => (s.room ? ROOMS[s.room][2] * s.nights + (s.dinner === 'yes' ? DINNER * s.guests : 0) : 0);
+const N = (s) => { const k = s.out && s.day ? Math.round((fromIso(s.out) - fromIso(s.day)) / 864e5) : 0; return k >= 1 && k <= 7 ? k : +s.nights; };
+const outDay = (s) => { const d = fromIso(s.day); d.setDate(d.getDate() + N(s)); return iso(d); };
+const outStrip = (s) => {
+  const o = [], cur = outDay(s);
+  for (let k = 1; k <= 7; k++) {
+    const d = fromIso(s.day); d.setDate(d.getDate() + k);
+    o.push(`<button type="button" class="fl-day${iso(d) === cur ? ' on' : ''}" data-set="out" data-val="${iso(d)}" aria-label="Check out ${d.toDateString()}"><small>${d.toLocaleDateString('en-GB', { weekday: 'short' })}</small><b>${d.getDate()}</b><small>${d.toLocaleDateString('en-GB', { month: 'short' })}</small></button>`);
+  }
+  return `<div class="fl-days" role="group">${o.join('')}</div>`;
+};
+const price = (s) => (s.room ? ROOMS[s.room][2] * N(s) + (s.dinner === 'yes' ? DINNER * s.guests : 0) : 0);
 const stay = flow({
   id: 'stay', name: 'Sunset Stay', title: 'Plan your stay', cta: 'Send request',
   theme: { bg: '#121638', fg: '#fff', mut: '#9aa0cf', line: 'rgba(255,255,255,.16)', card: 'rgba(255,255,255,.06)', acc: '#ffd27a', on: '#2b1000', font: "'DM Sans', system-ui, sans-serif", head: 'Fraunces, serif', r: '28px' },
-  init: { day: '', nights: '2', room: '', dinner: 'no', guests: '2', name: '', phone: '' },
+  init: { day: '', out: '', nights: '2', room: '', dinner: 'no', guests: '2', kids: '0', name: '', phone: '' },
   steps: [
     { title: 'When are you coming?', hint: 'Greyed dates are fully booked.', ok: (s) => !!s.day,
-      body: (s) => dayStrip('day', s.day, { n: 21, skip: (d) => d.getDate() % 9 === 0 }) + '<p class="fl-lbl">How many nights?</p><div class="fl-chips">' + ['1', '2', '3', '4', '5', '7'].map((n) => chip('nights', n, n + (n === '1' ? ' night' : ' nights'), s.nights)).join('') + '</div>' },
+      body: (s) => dayStrip('day', s.day, { n: 21, skip: (d) => d.getDate() % 9 === 0 }) + (s.day ? '<p class="fl-lbl">Check-out day</p>' + outStrip(s) + `<p class="fl-note">${N(s)} night${N(s) > 1 ? 's' : ''}, out on ${fmtDay(outDay(s), { weekday: 'long', day: 'numeric', month: 'long' })}</p>` : '<p class="fl-note">Pick a check-in day first.</p>') },
     { title: 'Choose your room', ok: (s) => !!s.room,
       body: (s) => Object.entries(ROOMS).map(([k, v]) => opt('room', k, v[0], v[1], rs(v[2]) + ' / night', s.room)).join('') + '<p class="fl-lbl">Make it special</p>' + opt('dinner', s.dinner === 'yes' ? 'no' : 'yes', 'Beach dinner each night', 'Fresh catch on the sand, table by the water', '+' + rs(DINNER) + ' pp', s.dinner === 'yes' ? 'yes' : '__') },
     { title: 'Guests and contact', ok: (s) => s.name.trim().length > 1 && s.phone.replace(/\D/g, '').length >= 7,
-      body: (s) => '<p class="fl-lbl" style="margin-top:0">Guests</p><div class="fl-chips">' + ['1', '2', '3', '4', '5', '6'].map((n) => chip('guests', n, n, s.guests)).join('') + '</div>' + field('name', 'Your name', s.name, { ph: 'e.g. Nisha', auto: 'name' }) + field('phone', 'Phone', s.phone, { ph: '07x xxx xxxx', type: 'tel', auto: 'tel' }) },
+      body: (s) => '<p class="fl-lbl" style="margin-top:0">Guests</p><div class="fl-chips">' + ['1', '2', '3', '4', '5', '6'].map((n) => chip('guests', n, n, s.guests)).join('') + '</div>' + '<p class="fl-lbl">Children (under 12)</p><div class="fl-chips">' + ['0', '1', '2', '3'].map((n) => chip('kids', n, n, s.kids)).join('') + '</div>' + field('name', 'Your name', s.name, { ph: 'e.g. Nisha', auto: 'name' }) + field('phone', 'Phone', s.phone, { ph: '07x xxx xxxx', type: 'tel', auto: 'tel' }) },
   ],
-  total: (s) => (s.room ? { label: `${s.nights} night${s.nights > 1 ? 's' : ''}${s.dinner === 'yes' ? ' + dinners' : ''}`, value: rs(price(s)) } : null),
+  total: (s) => (s.room ? { label: `${N(s)} night${N(s) > 1 ? 's' : ''}${s.dinner === 'yes' ? ' + dinners' : ''}`, value: rs(price(s)) } : null),
   finish: {
     tag: 'Request sent', title: (s) => `See you by the sea, ${esc(s.name.split(' ')[0])}`, lead: () => 'This is a booking request, not a confirmed booking. The owner confirms availability and the final rate.',
-    ticket: (s) => [['Room', ROOMS[s.room][0]], ['Check-in', fmtDay(s.day, { weekday: 'short', day: 'numeric', month: 'long' })], ['Check-out', fmtDay(outDay(s), { weekday: 'short', day: 'numeric', month: 'long' })], ['Guests', s.guests], s.dinner === 'yes' && ['Beach dinners', `${s.guests} × ${rs(DINNER)}`], ['Estimated total', rs(price(s))], ['Request', '#SS-' + (100 + Math.floor(Math.random() * 900))]],
+    ticket: (s) => [['Room', ROOMS[s.room][0]], ['Check-in', fmtDay(s.day, { weekday: 'short', day: 'numeric', month: 'long' })], ['Check-out', fmtDay(outDay(s), { weekday: 'short', day: 'numeric', month: 'long' })], ['Guests', s.guests + (+s.kids ? ` + ${s.kids} child${+s.kids > 1 ? 'ren' : ''}` : '')], s.dinner === 'yes' && ['Beach dinners', `${s.guests} × ${rs(DINNER)}`], ['Estimated total', rs(price(s))], ['Request', '#SS-' + (100 + Math.floor(Math.random() * 900))]],
     note: 'On a real site the request goes to the owner and the guest gets a confirmation. No phone tag, no missed enquiries at midnight.',
   },
 });

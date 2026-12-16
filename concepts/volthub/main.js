@@ -15,10 +15,37 @@ const DEV = [
   ['Pulse Buds', 'Earbuds', 14500, '🎧', ['Noise cancelling', '30 h with case', 'Water resistant'], '6 months warranty', 'Out of stock'],
   ['Tick Watch S', 'Smart watch', 24900, '⌚', ['1.8" display', 'Heart rate · sleep', '7 day battery'], '1 year warranty', 'Pre-order'],
   ['Charge Pack 20K', 'Power bank', 9800, '🔋', ['20 000 mAh', '45 W fast charge', 'USB-C + USB-A'], '6 months warranty', 'In stock'],
+  ['Nova 11', 'Smartphone', 124000, '📱', ['6.6" OLED · 120 Hz', '8 GB RAM · 128 GB', '4800 mAh · 45 W charge'], '1 year warranty', 'In stock'],
+  ['Slate Book 15 Air', 'Laptop', 168000, '💻', ['15.6" FHD · 8 GB RAM', '256 GB SSD', '8 h battery'], '1 year warranty', 'In stock'],
+  ['Case & Guard Pack', 'Accessories', 3500, '🛡️', ['Clear case', 'Tempered glass guard', 'Fits Nova series'], '3 months warranty', 'In stock'],
 ];
 const out = (d) => d[6] === 'Out of stock';
 $('#dgrid').innerHTML = DEV.map((d, i) => `<article class="dev" data-cursor="Reserve"><div class="dimg slot" data-img="volthub/p-${i + 1}.jpg" data-alt="${d[0]}"><span class="fb em" aria-hidden="true">${d[3]}</span></div><small>${d[1]}</small><h3>${d[0]}</h3><ul class="specs">${d[4].map((s) => `<li>${s}</li>`).join('')}</ul><div class="row"><span><b>${rs(d[2])}</b><br><span class="w">✓ ${d[5]} · ${d[6]} <em style="opacity:.6">(sample)</em></span></span><button type="button" class="add" data-i="${i}" aria-label="Reserve ${d[0]}">${out(d) ? 'Notify me' : d[6] === 'Pre-order' ? 'Pre-order' : 'Reserve'}</button></div></article>`).join('');
 $('#ogrid').innerHTML = [['10%', 'Off earbuds when bought with any phone', 'Sample offer'], ['0%', 'Installments on laptops, 6 months', 'Sample offer'], ['Free', 'Screen guard and case with every phone', 'Sample offer']].map(([b, t, s]) => `<div class="of"><b>${b}</b><span>${t}</span><small>${s}</small></div>`).join('');
+
+// ---- filters: device type + price band (sample catalogue)
+const BANDS = [['All prices', 0, 1e9], ['Under Rs 25,000', 0, 25000], ['Rs 25,000 – 100,000', 25000, 100000], ['Over Rs 100,000', 100000, 1e9]];
+const KINDS = ['All', ...new Set(DEV.map((d) => d[1]))];
+const fil = { k: 'All', b: 0 };
+const fbar = document.createElement('div');
+fbar.className = 'vfil';
+fbar.innerHTML = '<div class="vrow" role="group" aria-label="Device type">' + KINDS.map((k, i) => '<button type="button" class="' + (i ? '' : 'on') + '" data-k="' + k + '">' + k + '</button>').join('') + '</div><div class="vrow" role="group" aria-label="Price">' + BANDS.map((x, i) => '<button type="button" class="' + (i ? '' : 'on') + '" data-b="' + i + '">' + x[0] + '</button>').join('') + '</div><p class="vnone" hidden>No device in this range in the sample catalogue.</p>';
+$('#dgrid').before(fbar);
+$$('#dgrid .dev').forEach((c, i) => { c.dataset.k = DEV[i][1]; c.dataset.p = DEV[i][2]; });
+const applyFil = () => {
+  let shown = 0;
+  $$('#dgrid .dev').forEach((c) => {
+    const ok = (fil.k === 'All' || c.dataset.k === fil.k) && +c.dataset.p >= BANDS[fil.b][1] && +c.dataset.p < BANDS[fil.b][2];
+    c.hidden = !ok; if (ok) shown++;
+  });
+  fbar.querySelector('.vnone').hidden = shown > 0;
+};
+fbar.addEventListener('click', (e) => {
+  const x = e.target.closest('button'); if (!x) return;
+  $$('button', x.parentElement).forEach((y) => y.classList.toggle('on', y === x));
+  if (x.dataset.k) fil.k = x.dataset.k; else fil.b = +x.dataset.b;
+  applyFil();
+});
 
 // ---- trust layer (sample content)
 const HOURS = [[540, 1200], [540, 1200], [540, 1200], [540, 1200], [540, 1200], [540, 1200], [540, 1200]];

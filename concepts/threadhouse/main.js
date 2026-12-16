@@ -19,6 +19,8 @@ const ITEMS = [
   ['Everyday Sandals', 'Footwear', 3800, '🩴', '#d9ecec'],
 ];
 const SZ = { Men: ['S', 'M', 'L', 'XL', 'XXL'], Women: ['S', 'M', 'L', 'XL'], Kids: ['2-4 y', '5-7 y', '8-10 y', '11-13 y'], Footwear: ['UK 6', 'UK 7', 'UK 8', 'UK 9', 'UK 10'] };
+const COLS = ['Black', 'Navy', 'Beige', 'Olive', 'Maroon'];
+const colOf = (s, i) => s['c' + i] || COLS[i % COLS.length];
 const sizeOf = (s, i) => s['z' + i] || SZ[ITEMS[i][1]][Math.min(1, SZ[ITEMS[i][1]].length - 1)];
 const CATS = ['All', 'Men', 'Women', 'Kids', 'Footwear'];
 const SIZES = [['S', 'Chest 36"'], ['M', 'Chest 38"'], ['L', 'Chest 40"'], ['XL', 'Chest 42"'], ['XXL', 'Chest 44"']];
@@ -60,14 +62,14 @@ const order = flow({
   init: { how: 'Pickup', name: '', phone: '' },
   steps: [
     { title: 'What are you taking?', ok: (s) => lines(s).length > 0, body: (s) => ITEMS.map((m, i) => qty('p' + i, m[0], m[1], m[2], +s['p' + i] || 0)).join('') },
-    { title: 'Pick a size for each piece', hint: 'Sizes follow the shop size guide. Colours are confirmed by the shop.', body: (s) => lines(s).map((x) => { const i = ITEMS.indexOf(x.m); return '<p class="fl-lbl">' + esc(x.m[0]) + (x.n > 1 ? ' × ' + x.n : '') + '</p><div class="fl-chips">' + SZ[x.m[1]].map((z) => chip('z' + i, z, z, sizeOf(s, i))).join('') + '</div>'; }).join('') + '<p class="fl-lbl">How do you get it?</p><div class="fl-chips">' + chip('how', 'Pickup', 'Pick up in store (free)', s.how) + chip('how', 'Delivery', 'Delivery (+ Rs 350)', s.how) + '</div>' },
+    { title: 'Pick a size for each piece', hint: 'Sizes follow the shop size guide. Colours shown are samples; the shop confirms stock.', body: (s) => lines(s).map((x) => { const i = ITEMS.indexOf(x.m); return '<p class="fl-lbl">' + esc(x.m[0]) + (x.n > 1 ? ' × ' + x.n : '') + '</p><div class="fl-chips">' + SZ[x.m[1]].map((z) => chip('z' + i, z, z, sizeOf(s, i))).join('') + '</div><div class="fl-chips" style="margin-top:8px">' + COLS.map((c) => chip('c' + i, c, c, colOf(s, i))).join('') + '</div>'; }).join('') + '<p class="fl-lbl">How do you get it?</p><div class="fl-chips">' + chip('how', 'Pickup', 'Pick up in store (free)', s.how) + chip('how', 'Delivery', 'Delivery (+ Rs 350)', s.how) + '</div>' },
     { title: 'Your details', ok: (s) => s.name.trim().length > 1 && s.phone.replace(/\D/g, '').length >= 7, body: (s) => field('name', 'Your name', s.name, { ph: 'e.g. Nimsha', auto: 'name' }) + field('phone', 'Phone', s.phone, { ph: '07x xxx xxxx', type: 'tel', auto: 'tel' }) },
   ],
   total: (s) => (total(s) ? { label: 'Total', value: rs(total(s)) } : null),
   bar: (s) => { const c = lines(s).reduce((a, x) => a + x.n, 0); return c ? { count: c, label: 'View order', value: rs(total(s)) } : null; },
   finish: {
     tag: 'Order placed', title: (s) => `${esc(s.name.split(' ')[0])}, your rail is ready`, lead: (s) => `We will hold your sizes. ${s.how === 'Pickup' ? 'Come try it on, pay in store.' : 'Delivery time is confirmed by the shop (sample).'}`,
-    ticket: (s) => [['Order', '<em class="fl-code">TH-' + (100 + Math.floor(Math.random() * 900)) + '</em>'], ...lines(s).map((x) => [`${x.n} × ${x.m[0]} (${esc(sizeOf(s, ITEMS.indexOf(x.m)))})`, rs(x.n * x.m[2])]), ['Collect', esc(s.how)], ['Name', esc(s.name)], ['Phone', esc(s.phone)], ['Total', rs(total(s))]],
+    ticket: (s) => [['Order', '<em class="fl-code">TH-' + (100 + Math.floor(Math.random() * 900)) + '</em>'], ...lines(s).map((x) => [`${x.n} × ${x.m[0]} (${esc(sizeOf(s, ITEMS.indexOf(x.m)))}, ${colOf(s, ITEMS.indexOf(x.m))})`, rs(x.n * x.m[2])]), ['Collect', esc(s.how)], ['Name', esc(s.name)], ['Phone', esc(s.phone)], ['Total', rs(total(s))]],
     note: 'On a real site the shop owner gets this order on their phone the moment you tap the button.',
   },
 });

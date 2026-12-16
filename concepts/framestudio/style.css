@@ -86,3 +86,11 @@ h1 span,h2 i{font-style:italic}
 .lb-card{width:min(86vw,520px);aspect-ratio:3/4;border-radius:20px;display:grid;place-items:center;position:relative;text-align:center;overflow:hidden}
 .lb-card p{z-index:2;text-shadow:0 2px 10px #000;position:absolute;left:0;right:0;bottom:1.6rem;font:500 1rem var(--ui);padding:0 1rem}
 .lb-x{position:absolute;top:24px;right:5vw;padding:10px 18px;border-radius:99px;background:#fff;color:#111;font:600 .85rem var(--ui)}
+
+.cmp{margin:2.2rem 0 0;overflow-x:auto;border:1px solid #11111126;border-radius:18px;-webkit-overflow-scrolling:touch}
+.cmp table{width:100%;min-width:560px;border-collapse:collapse;font:500 .92rem var(--ui)}
+.cmp th,.cmp td{padding:.85rem 1rem;text-align:left;border-bottom:1px solid #11111114}
+.cmp thead th{font-weight:700;background:#1111110a}
+.cmp tbody th{font-weight:600;opacity:.75;white-space:nowrap}
+.cmp tr:last-child th,.cmp tr:last-child td{border-bottom:0;font-weight:700}
+.cmp .hl{background:#c8ff3d55}
