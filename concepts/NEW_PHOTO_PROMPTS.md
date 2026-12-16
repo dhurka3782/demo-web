@@ -78,3 +78,17 @@ Same light, camera angle and floor reflection as `p-1` to `p-6`, so the grid rea
 | `p-9.jpg` | Case & Guard Pack | A generic clear phone case with a sheet of tempered glass screen guard leaning beside it, soft cyan rim light, dark backdrop #121A24, no logo |
 
 Save as `public/media/volthub/p-7.jpg`, `p-8.jpg`, `p-9.jpg`. They show automatically, no code change needed.
+
+## Lumière before / after · `public/media/lumiere/` (4:5, no faces, blush `#F3C6B2`, plum `#150D11`)
+Used by the Before / After slider. **Make each pair from ONE base image**: generate the "before" first, then use it as the input image (image-to-image / edit) for the "after" so the framing, crop and background are identical. If a file is missing, the page shows a simulated sample, so these are optional.
+| File | Prompt |
+|---|---|
+| `before-hair.jpg` | Close-up of long dark hair from behind falling over a shoulder, dry, frizzy and dull with flyaways, flat lighting, soft grey-pink backdrop, no face |
+| `after-hair.jpg` | Edit the same image: the same hair now smooth, straight and glossy with a healthy shine, flyaways gone, warmer soft studio light, identical framing and backdrop |
+| `before-skin.jpg` | Close-up of a bare shoulder and upper arm, slightly dull and uneven skin tone, flat even light, soft pink backdrop, no face, no tattoos, no jewellery |
+| `after-skin.jpg` | Edit the same image: the same skin now even, soft and glowing with a natural healthy radiance, gentle warm light, identical framing and backdrop |
+
+**Notes:** keep the change realistic (not over-retouched). For a real client, use their own client photos with written permission instead.
+
+## Other new items (no photo needed)
+BuildMart steel rod, Spice & Fire Chicken Kottu / Vegetable Dum Biryani / Garlic Naan and the Frame Studio comparison table appear as text rows, so they have no image slot. Say so if you want photos for them and I will add slots and prompts.
