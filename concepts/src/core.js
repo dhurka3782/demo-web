@@ -158,7 +158,7 @@ export function ribbon(siteName) {
   const href = contactHref(siteName);
   const wrap = document.createElement('div');
   wrap.innerHTML = `
-    <div class="ribbon"><i></i>Concept design · by ${CONTACT.brand}</div>
+    <div class="ribbon"><i></i><span>Concept Preview · sample data</span><a href="../" aria-label="All demos">← All demos</a></div>
     <a class="ribbon-cta" href="${href}">Want a site like this? <b>→</b></a>`;
   document.body.append(...wrap.children);
   $$('a[href="#"]').forEach((a) => (a.href = href));

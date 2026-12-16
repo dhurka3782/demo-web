@@ -11,7 +11,7 @@ trail(['card-01-wedding','card-03-coming-of-age','card-04-baby','card-05-recepti
 // ---- trust layer (sample content)
 const HOURS = [null,[540,1080],[540,1080],[540,1080],[540,1080],[540,1080],[540,1080]];
 progressBar('#c8ff3d');
-schema({ type: 'Photographer', name: 'Frame Studio (concept)', desc: 'Wedding and event photography across Sri Lanka.', street: 'Studio by appointment', phone: '+94 77 000 0004', price: 'Rs 45,000 - Rs 185,000', hours: HOURS, themeColor: '#0e0e10' });
+schema({ type: 'Photographer', name: 'Frame Studio (concept)', desc: 'Wedding and event photography across Sri Lanka.', street: 'Studio by appointment', phone: '+94 XX XXX XXXX', price: 'Rs 45,000 - Rs 185,000', hours: HOURS, themeColor: '#0e0e10' });
 extras({
   before: '#book', title: 'Your day, kept the way it felt.', eyebrow: 'Happy couples',
   theme: { bg: '#101012', fg: '#f2f2ee', mut: '#9a9aa2', line: 'rgba(255,255,255,.16)', card: 'rgba(255,255,255,.05)', acc: '#c8ff3d', on: '#111', font: "Inter, system-ui, sans-serif", head: "'Instrument Serif', Georgia, serif" },
@@ -27,7 +27,7 @@ extras({
     ['Do you travel island-wide?', 'Yes. Travel and stay for outstation shoots are quoted up front.'],
     ['Can we shape the package?', 'Yes. Add a drone, a second photographer, or extra albums to any package.'],
   ],
-  visit: { hours: HOURS, name: 'Frame Studio', street: 'Studio by appointment', phone: '+94 77 000 0004', cta: 'Check my date', note: 'Concept details. Your real studio and number go here.' },
+  visit: { hours: HOURS, name: 'Frame Studio', street: 'Studio by appointment', phone: '+94 XX XXX XXXX', cta: 'Check my date', note: 'Concept details. Your real studio and number go here.' },
 });
 
 // ---- AVAILABILITY FLOW: shoot type -> free date -> package -> details (demo)
@@ -152,3 +152,9 @@ revealUp();
 
 // premium polish: glass nav, grain, heading + card reveals, button shine
 polish({ nav: 'rgba(14,14,16,.72)', accent: '#c8ff3d', grain: 0.07, heads: ['.packages h2', '.book h2'] });
+
+// album filter chips
+$$('.gal-chips button').forEach((c) => c.addEventListener('click', () => {
+  $$('.gal-chips button').forEach((x) => x.classList.toggle('on', x === c));
+  $$('#albums figure').forEach((g) => g.classList.toggle('hide', c.dataset.k !== 'all' && g.dataset.k !== c.dataset.k));
+}));

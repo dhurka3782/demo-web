@@ -11,7 +11,7 @@ skyScroll([['#ffb27a','#ff6a88'],['#ff8a5c','#7a4fd0'],['#4b3fb0','#14183f'],['#
 // ---- trust layer (sample content). Reception is open every day.
 const HOURS = [[360,1380],[360,1380],[360,1380],[360,1380],[360,1380],[360,1380],[360,1380]];
 progressBar('#ffd27a');
-schema({ type: 'LodgingBusiness', name: 'Sunset Stay (concept)', desc: 'Beach guesthouse on Pasikudah Road, Batticaloa.', street: 'Pasikudah Road', phone: '+94 65 000 0002', price: 'Rs 9,500 - Rs 32,000', hours: HOURS, themeColor: '#0a0d24' });
+schema({ type: 'LodgingBusiness', name: 'Sunset Stay (concept)', desc: 'Beach guesthouse on Pasikudah Road, Batticaloa.', street: 'Pasikudah Road', phone: '+94 XX XXX XXXX', price: 'Rs 9,500 - Rs 32,000', hours: HOURS, themeColor: '#0a0d24' });
 extras({
   before: '#book', title: 'Guests plan the next visit before they leave.', eyebrow: 'Guest stories',
   theme: { bg: '#0a0d24', fg: '#fff', mut: '#9aa0cf', line: 'rgba(255,255,255,.16)', card: 'rgba(255,255,255,.06)', acc: '#ffd27a', on: '#2b1000', font: "'DM Sans', system-ui, sans-serif", head: 'Fraunces, serif' },
@@ -28,7 +28,7 @@ extras({
     ['Can you arrange transport?', 'We arrange airport or bus-station pickup and local tuk-tuk or van tours at fair fixed prices.'],
     ['How do I pay?', 'A small advance holds your dates. The rest is paid when you arrive.'],
   ],
-  visit: { hours: HOURS, name: 'Sunset Stay', street: 'Pasikudah Road', phone: '+94 65 000 0002', cta: 'Plan your stay', note: 'Concept address and number. Your real details go here.' },
+  visit: { hours: HOURS, name: 'Sunset Stay', street: 'Pasikudah Road', phone: '+94 XX XXX XXXX', cta: 'Plan your stay', note: 'Concept address and number. Your real details go here.' },
 });
 
 // ---- BOOKING REQUEST FLOW: dates -> room -> guests + details (demo)
@@ -50,7 +50,7 @@ const stay = flow({
   ],
   total: (s) => (s.room ? { label: `${s.nights} night${s.nights > 1 ? 's' : ''}${s.dinner === 'yes' ? ' + dinners' : ''}`, value: rs(price(s)) } : null),
   finish: {
-    tag: 'Request sent', title: (s) => `See you by the sea, ${esc(s.name.split(' ')[0])}`, lead: () => 'We will confirm availability within a few hours and hold your dates.',
+    tag: 'Request sent', title: (s) => `See you by the sea, ${esc(s.name.split(' ')[0])}`, lead: () => 'This is a booking request, not a confirmed booking. The owner confirms availability and the final rate.',
     ticket: (s) => [['Room', ROOMS[s.room][0]], ['Check-in', fmtDay(s.day, { weekday: 'short', day: 'numeric', month: 'long' })], ['Check-out', fmtDay(outDay(s), { weekday: 'short', day: 'numeric', month: 'long' })], ['Guests', s.guests], s.dinner === 'yes' && ['Beach dinners', `${s.guests} × ${rs(DINNER)}`], ['Estimated total', rs(price(s))], ['Request', '#SS-' + (100 + Math.floor(Math.random() * 900))]],
     note: 'On a real site the request goes to the owner and the guest gets a confirmation. No phone tag, no missed enquiries at midnight.',
   },

@@ -11,7 +11,7 @@ ripple('rgba(232,180,184,.8)'); sparks('#e8b4b8', { glyph: '✿' });
 // ---- trust layer (sample content)
 const HOURS = [null,[540,1200],[540,1200],[540,1200],[540,1200],[540,1200],[540,1200]];
 progressBar('#f3c6b2');
-schema({ type: 'BeautySalon', name: 'Lumière Beauty & Bridal (concept)', desc: 'Bridal, hair, skin, makeup and nails in Batticaloa.', street: 'Trinco Road', phone: '+94 65 000 0000', price: 'Rs 3,000 - Rs 25,000', hours: HOURS, themeColor: '#0b0709' });
+schema({ type: 'BeautySalon', name: 'Lumière Beauty & Bridal (concept)', desc: 'Bridal, hair, skin, makeup and nails in Batticaloa.', street: 'Trinco Road', phone: '+94 XX XXX XXXX', price: 'Rs 3,000 - Rs 25,000', hours: HOURS, themeColor: '#0b0709' });
 extras({
   before: '#book', title: 'Brides remember how they felt.', eyebrow: 'Kind words',
   theme: { bg: '#0f080c', fg: '#f7e6dc', mut: '#b79c94', line: 'rgba(243,198,178,.18)', card: 'rgba(243,198,178,.06)', acc: '#f3c6b2', on: '#2a0f1d', font: 'Jost, system-ui, sans-serif', head: "'Cormorant Garamond', serif" },
@@ -28,7 +28,7 @@ extras({
     ['Do you travel to the venue?', 'Yes, island-wide for bridal. Travel is quoted with the package.'],
     ['Which products do you use?', 'Professional, skin-tested brands. Tell us about allergies at booking and we choose accordingly.'],
   ],
-  visit: { hours: HOURS, name: 'Lumière', street: 'Trinco Road', phone: '+94 65 000 0000', cta: 'Book a look', note: 'Concept address and number. Your real details go here.' },
+  visit: { hours: HOURS, name: 'Lumière', street: 'Trinco Road', phone: '+94 XX XXX XXXX', cta: 'Book a look', note: 'Concept address and number. Your real details go here.' },
 });
 
 // ---- BOOKING FLOW: service -> date + time -> details -> confirmation (demo)
@@ -39,20 +39,20 @@ const SVC = {
 const TIMES = ['9:00 AM', '10:00 AM', '11:00 AM', '12:00 PM', '2:00 PM', '3:00 PM', '4:00 PM', '5:00 PM', '6:00 PM'];
 const takenFor = (d) => TIMES.filter((t, k) => (d.getDate() * 7 + k * 13) % 5 === 0);
 const book = flow({
-  id: 'book', name: 'Lumière Beauty & Bridal', title: 'Book your look', cta: 'Confirm booking',
+  id: 'book', name: 'Lumière Beauty & Bridal', title: 'Book your look', cta: 'Send request',
   theme: { bg: '#150d11', fg: '#f7e6dc', mut: '#b79c94', line: 'rgba(243,198,178,.18)', card: 'rgba(243,198,178,.06)', acc: '#f3c6b2', on: '#2a0f1d', font: 'Jost, system-ui, sans-serif', head: "'Cormorant Garamond', serif", r: '26px' },
-  init: { svc: '', day: '', time: '', name: '', phone: '' },
+  init: { svc: '', day: '', time: '', name: '', phone: '', note: '' },
   steps: [
     { title: 'What are we doing?', ok: (s) => !!s.svc, body: (s) => Object.entries(SVC).map(([k, v]) => opt('svc', k, v[0], v[1] + ' · ' + v[3], 'from ' + rs(v[2]), s.svc)).join('') },
     { title: 'Pick a day and time', hint: 'Closed on Sundays. Greyed slots are taken.', ok: (s) => !!(s.day && s.time),
       body: (s) => dayStrip('day', s.day, { n: 14, skip: (d) => d.getDay() === 0 }) + (s.day ? '<p class="fl-lbl">Available times</p>' + slots('time', s.time, TIMES, takenFor(new Date(s.day + 'T00:00:00'))) : '<p class="fl-note">Choose a day to see times.</p>') },
     { title: 'Who are we booking?', hint: 'We will call to confirm.', ok: (s) => s.name.trim().length > 1 && s.phone.replace(/\D/g, '').length >= 7,
-      body: (s) => field('name', 'Your name', s.name, { ph: 'e.g. Priya', auto: 'name' }) + field('phone', 'Phone', s.phone, { ph: '07x xxx xxxx', type: 'tel', auto: 'tel' }) },
+      body: (s) => field('name', 'Your name', s.name, { ph: 'e.g. Priya', auto: 'name' }) + field('phone', 'Phone', s.phone, { ph: '07x xxx xxxx', type: 'tel', auto: 'tel' }) + field('note', 'Notes (optional)', s.note, { ph: 'e.g. wedding date, reference photo' }) },
   ],
-  total: (s) => (s.svc ? { label: 'Starting from', value: rs(SVC[s.svc][2]) } : null),
+  total: (s) => (s.svc ? { label: 'Starting from (sample)', value: rs(SVC[s.svc][2]) } : null),
   finish: {
-    tag: 'Booked', title: (s) => `See you soon, ${esc(s.name.split(' ')[0])} ✦`, lead: () => 'Your slot is held. We will message you a reminder the day before.',
-    ticket: (s) => [['Look', SVC[s.svc][0]], ['Date', fmtDay(s.day, { weekday: 'long', day: 'numeric', month: 'long' })], ['Time', s.time], ['Duration', SVC[s.svc][3]], ['Booking', '#LB-' + (100 + Math.floor(Math.random() * 900))]],
+    tag: 'Appointment requested', title: (s) => `See you soon, ${esc(s.name.split(' ')[0])} ✦`, lead: () => 'This is an appointment request. We will call to confirm your slot.',
+    ticket: (s) => [['Look', SVC[s.svc][0]], ['Date', fmtDay(s.day, { weekday: 'long', day: 'numeric', month: 'long' })], ['Time', s.time], ['Duration', SVC[s.svc][3]], ['Name', esc(s.name)], ['Phone', esc(s.phone)], s.note.trim() && ['Notes', esc(s.note)], ['Request', '#LB-' + (100 + Math.floor(Math.random() * 900))]],
     note: 'On a real site this lands in the salon’s calendar, so no double-bookings and no back-and-forth messages.',
   },
 });

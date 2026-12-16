@@ -11,7 +11,7 @@ pourMeter({ color: '#a8672f', label: 'Your cup' }); sparks('#d9a066', { glyph: '
 // ---- trust layer (sample content)
 const HOURS = [[420,1320],[420,1320],[420,1320],[420,1320],[420,1320],[420,1320],[420,1320]];
 progressBar('#ff5a36');
-schema({ type: 'CafeOrCoffeeShop', name: 'Brew & Co (concept)', desc: 'Slow cold brew, fresh bakes and pre-order pickup in Batticaloa.', street: "Lady's Garden Road", phone: '+94 65 000 0003', price: 'Rs 450 - Rs 780', hours: HOURS, themeColor: '#f6ecdc' });
+schema({ type: 'CafeOrCoffeeShop', name: 'Brew & Co (concept)', desc: 'Slow cold brew, fresh bakes and pre-order pickup in Batticaloa.', street: "Lady's Garden Road", phone: '+94 XX XXX XXXX', price: 'Rs 450 - Rs 780', hours: HOURS, themeColor: '#f6ecdc' });
 extras({
   before: '.visit', title: 'The queue is shorter. The coffee is not.', eyebrow: 'Regulars say',
   theme: { bg: '#f6ecdc', fg: '#2a1208', mut: '#8a6f5c', line: 'rgba(42,18,8,.16)', card: 'rgba(42,18,8,.05)', acc: '#ff5a36', on: '#fff', font: "'Bricolage Grotesque', system-ui, sans-serif", head: "'Bricolage Grotesque', sans-serif" },
@@ -27,27 +27,27 @@ extras({
     ['Is there Wi-Fi and seating?', 'Free Wi-Fi, power sockets at the window bar and a quiet back room.'],
     ['Can I book for a group?', 'Tables of 6 or more can be reserved. Send us a message with the time.'],
   ],
-  visit: { hours: HOURS, name: 'Brew & Co', street: "Lady's Garden Road", phone: '+94 65 000 0003', cta: 'Pre-order now', note: 'Concept address and number. Your real details go here.' },
+  visit: { hours: HOURS, name: 'Brew & Co', street: "Lady's Garden Road", phone: '+94 XX XXX XXXX', cta: 'Pre-order now', note: 'Concept address and number. Your real details go here.' },
 });
 
 // ---- PRE-ORDER FLOW: drinks -> pickup time -> name -> pickup code (demo)
-const MENU = [['Cold Brew', '12h steeped', 650], ['Iced Latte', 'Smooth & milky', 700], ['Mocha', 'Dark chocolate', 780], ['Croissant', 'Baked at 6am', 450], ['Cheesecake', 'Slice of the day', 650]];
+const MENU = [['Cold Brew', '12h steeped', 650], ['Iced Latte', 'Smooth & milky', 700], ['Mocha', 'Dark chocolate', 780], ['Croissant', 'Baked at 6am', 450], ['Cheesecake', 'Slice of the day', 650], ['Cappuccino', 'Hot, double shot', 620], ['Masala Tea', 'Hot, spiced', 300], ['Brownie', 'Warm, with sauce', 500]];
 const mLines = (s) => MENU.map((m, i) => ({ m, n: +s['m' + i] || 0 })).filter((x) => x.n);
 const mTotal = (s) => mLines(s).reduce((a, x) => a + x.n * x.m[2], 0);
 const order = flow({
   id: 'preorder', name: 'Brew & Co', title: 'Pre-order, skip the queue', cta: 'Place pre-order', persist: true,
   theme: { bg: '#fbf3e6', fg: '#2a1208', mut: '#8a6f5c', line: 'rgba(42,18,8,.16)', card: 'rgba(42,18,8,.05)', acc: '#ff5a36', on: '#fff', font: "'Bricolage Grotesque', system-ui, sans-serif", head: "'Bricolage Grotesque', sans-serif", r: '26px' },
-  init: { when: '15 min', name: '', phone: '' },
+  init: { when: '15 min', serve: 'Takeaway', milk: 'Dairy', name: '', phone: '' },
   steps: [
     { title: 'What are you having?', ok: (s) => mLines(s).length > 0, body: (s) => MENU.map((m, i) => qty('m' + i, m[0], m[1], m[2], +s['m' + i] || 0)).join('') },
-    { title: 'When will you be here?', hint: 'We will have it ready at the counter.', body: (s) => '<div class="fl-chips">' + ['15 min', '30 min', '45 min', '1 hour'].map((t) => chip('when', t, 'In ' + t, s.when)).join('') + '</div><p class="fl-note">Open 7am – 10pm. Pay at the counter.</p>' },
+    { title: 'When will you be here?', hint: 'We will have it ready at the counter.', body: (s) => '<div class="fl-chips">' + ['15 min', '30 min', '45 min', '1 hour'].map((t) => chip('when', t, 'In ' + t, s.when)).join('') + '</div><p class="fl-lbl">Dine-in or takeaway?</p><div class="fl-chips">' + ['Dine-in', 'Takeaway'].map((t) => chip('serve', t, t, s.serve)).join('') + '</div><p class="fl-lbl">Milk</p><div class="fl-chips">' + ['Dairy', 'Oat', 'No milk'].map((t) => chip('milk', t, t, s.milk)).join('') + '</div><p class="fl-note">Sample hours 7am – 10pm. Pay at the counter.</p>' },
     { title: 'Name for the cup', ok: (s) => s.name.trim().length > 1 && s.phone.replace(/\D/g, '').length >= 7, body: (s) => field('name', 'Your name', s.name, { ph: 'e.g. Sam', auto: 'name' }) + field('phone', 'Phone', s.phone, { ph: '07x xxx xxxx', type: 'tel', auto: 'tel' }) },
   ],
   total: (s) => (mTotal(s) ? { label: 'Pay at counter', value: rs(mTotal(s)) } : null),
   bar: (s) => { const c = mLines(s).reduce((a, x) => a + x.n, 0); return c ? { count: c, label: 'View order', value: rs(mTotal(s)) } : null; },
   finish: {
     tag: 'Pre-order placed', title: (s) => `${esc(s.name.split(' ')[0])}, it is on the way`, lead: (s) => `Show this code at the counter. Ready in about ${s.when}.`,
-    ticket: (s) => [['Pickup code', '<em class="fl-code">BC-' + (10 + Math.floor(Math.random() * 90)) + '</em>'], ...mLines(s).map((x) => [`${x.n} × ${x.m[0]}`, rs(x.n * x.m[2])]), ['Total', rs(mTotal(s))]],
+    ticket: (s) => [['Pickup code', '<em class="fl-code">BC-' + (10 + Math.floor(Math.random() * 90)) + '</em>'], ...mLines(s).map((x) => [`${x.n} × ${x.m[0]}`, rs(x.n * x.m[2])]), ['Total', rs(mTotal(s))], ['Serve', s.serve], ['Milk', s.milk], ['Name', esc(s.name)], ['Phone', esc(s.phone)]],
     note: 'On a real site the barista’s screen shows the order the moment it is placed, so the queue never builds.',
   },
 });
@@ -120,3 +120,9 @@ revealUp();
 
 // premium polish: glass nav, grain, heading + card reveals, button shine
 polish({ nav: 'rgba(246,236,220,.8)', accent: '#ff5a36', grain: 0.05, heads: ['.visit h2'] });
+
+// extra menu cards (Cappuccino, Masala Tea, Brownie) feed the same pre-order
+$$('.gal .add').forEach((b) => b.addEventListener('click', () => {
+  order.add('m' + b.dataset.i, 1);
+  b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
+}));

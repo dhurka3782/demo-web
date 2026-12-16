@@ -18,6 +18,8 @@ const ITEMS = [
   ['Street Sneakers', 'Footwear', 9900, '👟', '#d6e8d9'],
   ['Everyday Sandals', 'Footwear', 3800, '🩴', '#d9ecec'],
 ];
+const SZ = { Men: ['S', 'M', 'L', 'XL', 'XXL'], Women: ['S', 'M', 'L', 'XL'], Kids: ['2-4 y', '5-7 y', '8-10 y', '11-13 y'], Footwear: ['UK 6', 'UK 7', 'UK 8', 'UK 9', 'UK 10'] };
+const sizeOf = (s, i) => s['z' + i] || SZ[ITEMS[i][1]][Math.min(1, SZ[ITEMS[i][1]].length - 1)];
 const CATS = ['All', 'Men', 'Women', 'Kids', 'Footwear'];
 const SIZES = [['S', 'Chest 36"'], ['M', 'Chest 38"'], ['L', 'Chest 40"'], ['XL', 'Chest 42"'], ['XXL', 'Chest 44"']];
 
@@ -30,23 +32,23 @@ $('#sz').innerHTML = SIZES.map(([s, d]) => `<div><b>${s}</b><small>${d}</small><
 // ---- trust layer (sample content)
 const HOURS = [[540, 1260], [540, 1260], [540, 1260], [540, 1260], [540, 1260], [540, 1260], [540, 1260]];
 progressBar('#B9532E');
-schema({ type: 'ClothingStore', name: 'Thread House (concept)', desc: 'Family fashion with order-ahead pickup and delivery.', street: 'Main Street, Batticaloa', phone: '+94 65 000 0004', price: 'Rs 2,400 - Rs 9,900', hours: HOURS, themeColor: '#FBFAF7' });
+schema({ type: 'ClothingStore', name: 'Thread House (concept)', desc: 'Family fashion with order-ahead pickup and delivery.', street: 'Main Street, Batticaloa', phone: '+94 XX XXX XXXX', price: 'Rs 2,400 - Rs 9,900', hours: HOURS, themeColor: '#FBFAF7' });
 extras({
   before: '.visit', title: 'Dressed well, delivered fast.', eyebrow: 'Shoppers say',
   theme: { bg: '#FBFAF7', fg: '#1E1A17', mut: '#6F6A64', line: 'rgba(30,26,23,.16)', card: 'rgba(30,26,23,.05)', acc: '#B9532E', on: '#fff', font: "'Manrope', system-ui, sans-serif", head: "'Fraunces', serif" },
-  stats: [['500', '+', 'Styles in store'], ['7', ' days', 'Free size exchange'], ['4.8', '★', 'Sample rating'], ['24', ' h', 'Local delivery']],
+  stats: [['500', '+', 'Styles (sample)'], ['7', ' days', 'Exchange (sample policy)'], ['4.8', '★', 'Sample rating'], ['24', ' h', 'Delivery (sample)']],
   reviews: [
     { n: 5, who: 'Nimsha · Festive shopper', t: 'I picked three outfits on my phone, sent the order and tried them on at the shop. Zero waiting.' },
     { n: 5, who: 'Riyas · Dad of two', t: 'Kids sizes are listed properly. First time the school-event outfits fit without a return.' },
     { n: 4, who: 'Fathima · Regular', t: 'New arrivals every Friday keeps me coming back. The exchange policy is genuinely easy.' },
   ],
   faq: [
-    ['Can I try before I buy?', 'Yes. Order ahead, we keep your sizes ready in the fitting room and you pay in store.'],
-    ['Do you deliver?', 'Local delivery within 24 hours. Island-wide shipping takes 2 to 4 days.'],
-    ['Can I exchange a size?', 'Within 7 days, tags on, with the bill. Free of charge.'],
+    ['Can I try before I buy?', 'Sample policy. Order ahead and your sizes are kept ready to try in store. Your shop\'s real policy goes here.'],
+    ['Do you deliver?', 'Sample answer. Your real delivery areas, charges and times go here.'],
+    ['Can I exchange a size?', 'Sample policy. Your shop\'s real exchange terms go here.'],
     ['Do you take bulk or uniform orders?', 'Yes. Send us the quantity and sizes and we will quote the same day.'],
   ],
-  visit: { hours: HOURS, name: 'Thread House', street: 'Main Street, Batticaloa', phone: '+94 65 000 0004', cta: 'Start my order', note: 'Concept address and number. Your real details go here.' },
+  visit: { hours: HOURS, name: 'Thread House', street: 'Main Street, Batticaloa', phone: '+94 XX XXX XXXX', cta: 'Start my order', note: 'Concept address and number. Your real details go here.' },
 });
 
 // ---- ORDER FLOW: pieces -> size + collection -> details -> order ticket (demo)
@@ -55,17 +57,17 @@ const total = (s) => lines(s).reduce((a, x) => a + x.n * x.m[2], 0) + (s.how ===
 const order = flow({
   id: 'order', name: 'Thread House', title: 'Order your outfit', cta: 'Place order', persist: true,
   theme: { bg: '#fff', fg: '#1E1A17', mut: '#6F6A64', line: 'rgba(30,26,23,.16)', card: 'rgba(30,26,23,.05)', acc: '#B9532E', on: '#fff', font: "'Manrope', system-ui, sans-serif", head: "'Fraunces', serif", r: '24px' },
-  init: { size: 'M', how: 'Pickup', name: '', phone: '' },
+  init: { how: 'Pickup', name: '', phone: '' },
   steps: [
     { title: 'What are you taking?', ok: (s) => lines(s).length > 0, body: (s) => ITEMS.map((m, i) => qty('p' + i, m[0], m[1], m[2], +s['p' + i] || 0)).join('') },
-    { title: 'Size and how you get it', hint: 'Need different sizes per piece? Tell us at pickup.', body: (s) => '<div class="fl-chips">' + SIZES.map(([z, d]) => chip('size', z, z + ' · ' + d, s.size)).join('') + '</div><div class="fl-chips" style="margin-top:14px">' + chip('how', 'Pickup', 'Pick up in store (free)', s.how) + chip('how', 'Delivery', 'Delivery (+ Rs 350)', s.how) + '</div>' },
+    { title: 'Pick a size for each piece', hint: 'Sizes follow the shop size guide. Colours are confirmed by the shop.', body: (s) => lines(s).map((x) => { const i = ITEMS.indexOf(x.m); return '<p class="fl-lbl">' + esc(x.m[0]) + (x.n > 1 ? ' × ' + x.n : '') + '</p><div class="fl-chips">' + SZ[x.m[1]].map((z) => chip('z' + i, z, z, sizeOf(s, i))).join('') + '</div>'; }).join('') + '<p class="fl-lbl">How do you get it?</p><div class="fl-chips">' + chip('how', 'Pickup', 'Pick up in store (free)', s.how) + chip('how', 'Delivery', 'Delivery (+ Rs 350)', s.how) + '</div>' },
     { title: 'Your details', ok: (s) => s.name.trim().length > 1 && s.phone.replace(/\D/g, '').length >= 7, body: (s) => field('name', 'Your name', s.name, { ph: 'e.g. Nimsha', auto: 'name' }) + field('phone', 'Phone', s.phone, { ph: '07x xxx xxxx', type: 'tel', auto: 'tel' }) },
   ],
   total: (s) => (total(s) ? { label: 'Total', value: rs(total(s)) } : null),
   bar: (s) => { const c = lines(s).reduce((a, x) => a + x.n, 0); return c ? { count: c, label: 'View order', value: rs(total(s)) } : null; },
   finish: {
-    tag: 'Order placed', title: (s) => `${esc(s.name.split(' ')[0])}, your rail is ready`, lead: (s) => `We will hold size ${esc(s.size)}. ${s.how === 'Pickup' ? 'Come try it on, pay in store.' : 'Delivery within 24 hours.'}`,
-    ticket: (s) => [['Order', '<em class="fl-code">TH-' + (100 + Math.floor(Math.random() * 900)) + '</em>'], ...lines(s).map((x) => [`${x.n} × ${x.m[0]}`, rs(x.n * x.m[2])]), ['Size', esc(s.size)], ['Total', rs(total(s))]],
+    tag: 'Order placed', title: (s) => `${esc(s.name.split(' ')[0])}, your rail is ready`, lead: (s) => `We will hold your sizes. ${s.how === 'Pickup' ? 'Come try it on, pay in store.' : 'Delivery time is confirmed by the shop (sample).'}`,
+    ticket: (s) => [['Order', '<em class="fl-code">TH-' + (100 + Math.floor(Math.random() * 900)) + '</em>'], ...lines(s).map((x) => [`${x.n} × ${x.m[0]} (${esc(sizeOf(s, ITEMS.indexOf(x.m)))})`, rs(x.n * x.m[2])]), ['Collect', esc(s.how)], ['Name', esc(s.name)], ['Phone', esc(s.phone)], ['Total', rs(total(s))]],
     note: 'On a real site the shop owner gets this order on their phone the moment you tap the button.',
   },
 });

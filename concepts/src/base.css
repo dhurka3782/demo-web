@@ -18,6 +18,8 @@ img,svg,canvas{display:block;max-width:100%}
 
 /* ribbon + cta */
 .ribbon{position:fixed;left:14px;bottom:14px;z-index:90;display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:99px;background:rgba(0,0,0,.72);color:#fff;font:600 11px/1 system-ui,sans-serif;letter-spacing:.06em;backdrop-filter:blur(10px)}
+.ribbon a{padding-left:8px;margin-left:2px;border-left:1px solid rgba(255,255,255,.25);color:#fff;opacity:.85}.ribbon a:hover{opacity:1}
+@media(max-width:520px){.ribbon span{display:none}.ribbon{padding:8px 12px}}
 .ribbon i{width:7px;height:7px;border-radius:50%;background:#35e08a;box-shadow:0 0 0 0 #35e08a;animation:rb 1.8s infinite}
 @keyframes rb{70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
 .ribbon-cta{position:fixed;right:14px;bottom:14px;z-index:90;padding:10px 16px;border-radius:99px;background:#fff;color:#000;font:700 12px/1 system-ui,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.35);transition:transform .3s}
@@ -44,3 +46,32 @@ img,svg,canvas{display:block;max-width:100%}
 html.rec .ribbon,html.rec .ribbon-cta{display:none!important}
 html.rec,html.rec *{cursor:none!important}
 html.rec ::-webkit-scrollbar{display:none}
+
+/* photo galleries (shared by the concept sites) */
+.gal{padding:clamp(56px,9vw,110px) clamp(18px,5vw,64px);position:relative;z-index:2}
+.gal-in{max-width:1200px;margin:0 auto}
+.gal .eyebrow{display:block;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;opacity:.7;margin-bottom:.6rem}
+.gal h2{font-size:clamp(1.8rem,4.4vw,3.2rem);line-height:1.08;font-weight:500;margin-bottom:.6rem}
+.gal .sub{opacity:.7;max-width:38rem;margin-bottom:1.8rem}
+.gal-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px}
+.gal-g figure{margin:0}
+.gal-g .im{border-radius:18px;overflow:hidden;background:rgba(127,127,127,.15)}
+.gal-g{align-items:start}
+.gal-g img{width:100%;height:auto;object-fit:cover;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.gal-g.wide img{aspect-ratio:16/9}
+.gal-g figure:hover img{transform:scale(1.05)}
+.gal-g figcaption{padding:12px 2px 0;display:flex;flex-direction:column;gap:3px;font-size:.92rem}
+.gal-g figcaption b{font-weight:700}
+.gal-g figcaption span{opacity:.65;font-size:.84rem}
+.gal-g figcaption em{font-style:normal;opacity:.85;font-weight:600}
+.gal-g figure.hide{display:none}
+.gal-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:1.4rem}
+.gal-chips button{padding:9px 16px;border-radius:99px;border:1px solid rgba(127,127,127,.4);font-size:.84rem;font-weight:600;opacity:.8;transition:.25s}
+.gal-chips button.on{opacity:1;border-color:currentColor;box-shadow:inset 0 0 0 1px currentColor}
+.gal-chips button:hover{opacity:1}
+.gal-btn{margin-top:10px;align-self:flex-start;padding:9px 16px;border-radius:99px;border:1px solid currentColor;font-size:.82rem;font-weight:700;transition:.25s}
+.gal-btn:hover{transform:translateY(-2px)}
+.gal-note{margin-top:1.4rem;font-size:.8rem;opacity:.6}
+.gal-list{display:flex;flex-wrap:wrap;gap:8px;margin:1.4rem 0 0;list-style:none}
+.gal-list li{padding:8px 14px;border-radius:99px;border:1px solid rgba(127,127,127,.35);font-size:.84rem}
+.gal-link{display:inline-block;margin-top:1rem;font-weight:700;border-bottom:1px solid currentColor}

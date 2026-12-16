@@ -132,3 +132,6 @@
 @keyframes addpop{40%{transform:scale(1.08)}}
 
 @media(prefers-reduced-motion:reduce){.fl-bar{transition:none}}
+
+.fl-wa{display:flex;justify-content:center;align-items:center;height:48px;margin-bottom:10px;border-radius:99px;border:1.5px solid var(--fl-acc);color:var(--fl-fg);font-weight:700;font-size:.9rem;text-align:center;padding:0 16px;transition:transform .3s}
+.fl-wa:hover{transform:translateY(-2px)}

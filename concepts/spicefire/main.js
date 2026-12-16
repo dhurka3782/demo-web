@@ -21,11 +21,11 @@ sparks('#ffb347'); torch('.hero', { r: 300, a: .5 });
 // ---- trust layer: progress, proof, reviews, FAQ, live hours (sample content)
 const HOURS = [[660,1320],[660,1320],[660,1320],[660,1320],[660,1320],[660,1320],[660,1320]];
 progressBar('#e8b04a');
-schema({ type: 'Restaurant', name: 'Spice & Fire (concept)', desc: 'Dum-cooked biryani and fire-grilled tandoor in Batticaloa.', street: 'Main Street', phone: '+94 70 000 0000', price: 'Rs 450 - Rs 1,650', hours: HOURS, themeColor: '#0d0907' });
+schema({ type: 'Restaurant', name: 'Spice & Fire (concept)', desc: 'Dum-cooked biryani and fire-grilled tandoor in Batticaloa.', street: 'Main Street', phone: '+94 XX XXX XXXX', price: 'Rs 450 - Rs 1,650', hours: HOURS, themeColor: '#0d0907' });
 extras({
   before: '.visit', title: 'Guests keep coming back for the handi.', eyebrow: 'Loved locally',
   theme: { bg: '#120c09', fg: '#fff4e0', mut: '#b9a48a', line: 'rgba(255,244,224,.14)', card: 'rgba(255,244,224,.05)', acc: '#e8b04a', on: '#1a0d05', font: 'Inter, system-ui, sans-serif', head: "'Playfair Display', serif" },
-  stats: [['28', '', 'Years of dum'], ['6', '', 'Signature dishes'], ['4.8', '★', 'Sample rating'], ['25', ' min', 'Typical pickup']],
+  stats: [['9', '', 'Dishes on the menu (sample)'], ['6', '', 'Signature dishes'], ['4.8', '★', 'Sample rating'], ['25', ' min', 'Typical pickup']],
   reviews: [
     { n: 5, who: 'Arun · Batticaloa', t: 'Opened the handi at the table and the whole room smelled of saffron. Best biryani in town, no contest.' },
     { n: 5, who: 'Nisha · Kalmunai', t: 'Ordered delivery for a family dinner. Still piping hot, and the tandoori was properly smoky.' },
@@ -38,7 +38,7 @@ extras({
     ['How spicy is it?', 'Medium by default. Tell us “mild” or “extra fire” and the kitchen adjusts.'],
     ['Is there vegetarian food?', 'Dal, paneer dishes and a vegetable dum biryani are on the menu every day.'],
   ],
-  visit: { hours: HOURS, name: 'Spice & Fire', street: 'Main Street', phone: '+94 70 000 0000', cta: 'Order online', note: 'Concept address and number. Your real details go here.' },
+  visit: { hours: HOURS, name: 'Spice & Fire', street: 'Main Street', phone: '+94 XX XXX XXXX', cta: 'Order online', note: 'Concept address and number. Your real details go here.' },
 });
 
 // ---- ORDER FLOW: dishes -> pickup/delivery -> details -> ticket (demo)
@@ -48,13 +48,15 @@ const fee = (s) => (s.mode === 'delivery' ? 250 : 0);
 const order = flow({
   id: 'order', name: 'Spice & Fire', title: 'Order from Spice & Fire', cta: 'Place order', persist: true,
   theme: { bg: '#17100c', fg: '#fff4e0', mut: '#b9a48a', line: 'rgba(255,244,224,.14)', card: 'rgba(255,244,224,.05)', acc: '#e8b04a', on: '#1a0d05', font: 'Inter, system-ui, sans-serif', head: "'Playfair Display', serif" },
-  init: { mode: 'pickup', when: 'ASAP', name: '', phone: '', addr: '' },
+  init: { mode: 'pickup', when: 'ASAP', spice: 'Medium', note: '', name: '', phone: '', addr: '' },
   steps: [
     { title: 'Pick your dishes', hint: 'Tap + to add. Every dish is cooked fresh when you order.', ok: (s) => lines(s).length > 0,
       body: (s) => DISHES.map((d, i) => qty('d' + i, d.name, d.desc.split(',')[0].split('.')[0], d.price, +s['d' + i] || 0)).join('') },
     { title: 'Pickup or delivery?',
       body: (s) => opt('mode', 'pickup', 'Pickup', 'Ready in about 25 minutes', 'Free', s.mode) + opt('mode', 'delivery', 'Delivery', 'About 45 minutes, Batticaloa town', rs(250), s.mode) +
-        '<p class="fl-lbl">When?</p><div class="fl-chips">' + ['ASAP', '7:30 PM', '8:00 PM', '8:30 PM'].map((t) => chip('when', t, t, s.when)).join('') + '</div>' },
+        '<p class="fl-lbl">When?</p><div class="fl-chips">' + ['ASAP', '7:30 PM', '8:00 PM', '8:30 PM'].map((t) => chip('when', t, t, s.when)).join('') + '</div>' +
+        '<p class="fl-lbl">Spice level</p><div class="fl-chips">' + ['Mild', 'Medium', 'Extra fire'].map((t) => chip('spice', t, t, s.spice)).join('') + '</div>' +
+        field('note', 'Special instructions (optional)', s.note, { ph: 'e.g. no onions, extra raita' }) },
     { title: 'Almost there', hint: 'So we can call you when it is ready.',
       ok: (s) => s.name.trim().length > 1 && s.phone.replace(/\D/g, '').length >= 7 && (s.mode === 'pickup' || s.addr.trim().length > 3),
       body: (s) => field('name', 'Your name', s.name, { ph: 'e.g. Arun', auto: 'name' }) + field('phone', 'Phone', s.phone, { ph: '07x xxx xxxx', type: 'tel', auto: 'tel' }) + (s.mode === 'delivery' ? field('addr', 'Delivery address', s.addr, { ph: 'House no, street', auto: 'street-address' }) : '') },
@@ -64,7 +66,7 @@ const order = flow({
   finish: {
     tag: 'Order placed', title: (s) => `Thank you, ${esc(s.name.split(' ')[0])}!`,
     lead: (s) => (s.mode === 'delivery' ? 'Your handi is being sealed and will be on its way.' : 'Your handi is being sealed. It will be ready for pickup shortly.'),
-    ticket: (s) => [['Order', '#SF-' + (1000 + Math.floor(Math.random() * 9000))], ...lines(s).map((x) => [`${x.n} × ${x.d.name}`, rs(x.n * x.d.price)]), s.mode === 'delivery' && ['Delivery', rs(250)], ['Total', rs(itemsTotal(s) + fee(s))], [s.mode === 'delivery' ? 'Deliver to' : 'Pickup', s.mode === 'delivery' ? esc(s.addr) : esc(s.when)]],
+    ticket: (s) => [['Order', '#SF-' + (1000 + Math.floor(Math.random() * 9000))], ...lines(s).map((x) => [`${x.n} × ${x.d.name}`, rs(x.n * x.d.price)]), s.mode === 'delivery' && ['Delivery', rs(250)], ['Total', rs(itemsTotal(s) + fee(s))], ['Spice', s.spice], s.note.trim() && ['Note', esc(s.note)], ['Name', esc(s.name)], ['Phone', esc(s.phone)], [s.mode === 'delivery' ? 'Deliver to' : 'Pickup', s.mode === 'delivery' ? esc(s.addr) : esc(s.when)]],
     note: 'On a real site this order lands on the owner’s phone the moment it is placed, with no paper slips and no missed calls.',
   },
 });

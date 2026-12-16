@@ -3,6 +3,15 @@
 // keeps state, validates, animates and shows an honest "demo" confirmation that sells MDXTORA.
 import './flow.css';
 import { gsap, $, $$, reduce, contactHref, lock } from './core.js';
+import { CONTACT } from './config.js';
+
+// Plain-text order summary, so the demo can show the real "order lands on WhatsApp" moment.
+const waSummary = (name, rows) => {
+  const d = document.createElement('div');
+  const lines = rows.filter(Boolean).map(([k, v]) => { d.innerHTML = v; return `${k}: ${d.textContent}`; });
+  const text = `[DEMO] New request from the ${name} concept site\n` + lines.join('\n');
+  return `https://wa.me/${CONTACT.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(text)}`;
+};
 
 export const esc = (v) => String(v ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 export const rs = (n) => 'Rs ' + Math.round(n).toLocaleString('en-US');
@@ -160,12 +169,13 @@ export function flow(cfg) {
       ${f.lead ? `<p class="fl-lead">${f.lead(s)}</p>` : ''}
       <div class="fl-ticket">${ticketRows(f.ticket(s))}</div>
       <p class="fl-demo"><b>This is a demo.</b> ${f.note}</p>
+      ${CONTACT.whatsapp ? `<a class="fl-wa" target="_blank" rel="noopener" href="${waSummary(cfg.name, f.ticket(s))}">Send this to WhatsApp, as your customers would</a>` : ''}
       <a class="fl-mine" href="${contactHref(cfg.name)}">I want this for my business <span>→</span></a>`;
     el('.fl-f').style.display = 'none';
     if (!reduce) {
       gsap.fromTo('.fl-ok circle', { strokeDashoffset: 151 }, { strokeDashoffset: 0, duration: 0.7, ease: 'power2.out' });
       gsap.fromTo('.fl-ok path', { strokeDashoffset: 48 }, { strokeDashoffset: 0, duration: 0.5, delay: 0.45, ease: 'power2.out' });
-      gsap.from('.fl-ticket div, .fl-lead, .fl-demo, .fl-mine', { y: 14, opacity: 0, duration: 0.5, stagger: 0.08, delay: 0.5, ease: 'power3.out' });
+      gsap.from('.fl-ticket div, .fl-lead, .fl-demo, .fl-wa, .fl-mine', { y: 14, opacity: 0, duration: 0.5, stagger: 0.08, delay: 0.5, ease: 'power3.out' });
     }
     if (cfg.persist) { s = fresh(); i = 0; }
     cfg.onChange && cfg.onChange(s);
