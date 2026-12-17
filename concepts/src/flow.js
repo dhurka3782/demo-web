@@ -68,6 +68,44 @@ export const slots = (key, cur, list, taken = []) =>
 
 export const ticketRows = (rows) => rows.filter(Boolean).map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join('');
 
+// A small visual token carries the selected product/service into its next step.
+// Source can be a card, a menu row or a CTA; the motion is themed by the concept.
+function carry(source, target, motion = 'item') {
+  if (!source?.getBoundingClientRect || !target?.getBoundingClientRect || reduce) return;
+  const box = source.getBoundingClientRect();
+  const visual = source.matches?.('img,video') ? source : source.querySelector?.('.slot-m,img,video,[data-img],[data-vid],.im,.ph,.dimg,.cimg');
+  const media = visual?.matches?.('img,video') ? visual : visual?.querySelector?.('img,video');
+  const src = media?.tagName === 'IMG' ? (media.currentSrc || media.src)
+    : media?.tagName === 'VIDEO' ? (media.poster || '')
+      : visual?.dataset?.img ? new URL('../media/' + visual.dataset.img, location.href).href
+        : visual?.dataset?.vid ? new URL('../media/' + visual.dataset.vid.replace(/\.mp4$/, '.jpg'), location.href).href : '';
+  const bg = visual && getComputedStyle(visual).backgroundImage;
+  const w = Math.max(48, Math.min(108, box.width * 0.48 || 76));
+  const h = Math.max(54, Math.min(118, box.height * 0.42 || 88));
+  const tile = document.createElement('div');
+  tile.className = `fl-flight fl-flight--${motion}`;
+  tile.setAttribute('aria-hidden', 'true');
+  tile.style.cssText = `left:${box.left + box.width / 2 - w / 2}px;top:${box.top + box.height / 2 - h / 2}px;width:${w}px;height:${h}px`;
+  const theme = getComputedStyle(target);
+  ['--fl-acc', '--fl-bg', '--fl-fg'].forEach((key) => tile.style.setProperty(key, theme.getPropertyValue(key).trim() || '#fff'));
+  if (src) tile.innerHTML = `<img src="${esc(src)}" alt="">`;
+  else if (bg && bg !== 'none') tile.style.backgroundImage = bg;
+  else {
+    const label = source.querySelector?.('h2,h3,b,.logo')?.textContent || source.getAttribute?.('aria-label') || source.textContent;
+    tile.innerHTML = `<span>${esc(label.trim().split(/\s+/).slice(0, 3).join(' '))}</span>`;
+  }
+  document.body.appendChild(tile);
+  const end = target.getBoundingClientRect();
+  const dx = end.left + end.width / 2 - (box.left + box.width / 2);
+  const dy = end.top + end.height / 2 - (box.top + box.height / 2);
+  const tune = {
+    clothes: [0.08, 16, 'power3.inOut'], coffee: [0.05, 170, 'power2.in'], ember: [0.04, -125, 'power3.in'],
+    blueprint: [0.12, 0, 'power3.inOut'], wave: [0.08, 5, 'power3.inOut'], beauty: [0.04, 90, 'power3.in'],
+    gold: [0.04, 210, 'power3.in'], film: [0.08, -12, 'power3.inOut'], tech: [0.08, 0, 'power3.inOut'],
+  }[motion] || [0.08, 10, 'power3.inOut'];
+  gsap.to(tile, { x: dx, y: dy, scale: tune[0], rotate: tune[1], opacity: 0, duration: 0.82, ease: tune[2], onComplete: () => tile.remove() });
+}
+
 // ---------------------------------------------------------------- engine
 /**
  * flow({ id, name, theme, title, steps, total, bar, finish, persist, triggers, onChange, init, cta })
@@ -182,7 +220,7 @@ export function flow(cfg) {
     refreshBar();
   }
 
-  function open() {
+  function open(source, motion = cfg.motion) {
     if (!root) build();
     if (!root.classList.contains('on')) opener = document.activeElement;
     if (done) { done = false; el('.fl-sheet').classList.remove('done'); el('.fl-f').style.display = ''; i = 0; if (!cfg.persist) s = fresh(); }
@@ -190,6 +228,7 @@ export function flow(cfg) {
     root.setAttribute('aria-hidden', 'false');
     draw(true);
     lock(true);
+    if (source?.getBoundingClientRect) carry(source, el('.fl-sheet'), motion);
     if (!reduce) {
       gsap.fromTo(el('.fl-sheet'), { yPercent: 8, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.55, ease: 'power4.out' });
       gsap.fromTo(el('.fl-bd'), { opacity: 0 }, { opacity: 1, duration: 0.4 });
@@ -213,7 +252,7 @@ export function flow(cfg) {
       bar.type = 'button';
       bar.className = 'fl-bar';
       bar.style.cssText = `--fl-bg:${T.bg};--fl-fg:${T.fg};--fl-acc:${T.acc};--fl-on:${T.on};--fl-font:${T.font}`;
-      bar.onclick = open;
+      bar.onclick = () => open(bar, cfg.motion);
       document.body.appendChild(bar);
     }
     if (!b) { bar.classList.remove('on'); return; }
@@ -223,7 +262,7 @@ export function flow(cfg) {
     if (!reduce) gsap.fromTo(bar, { scale: was ? 1.07 : 0.9 }, { scale: 1, duration: 0.45, ease: 'back.out(2)' });
   }
 
-  $$(cfg.triggers || '[data-flow]').forEach((t) => t.addEventListener('click', (e) => { e.preventDefault(); open(); }));
+  $$(cfg.triggers || '[data-flow]').forEach((t) => t.addEventListener('click', (e) => { e.preventDefault(); open(t, cfg.motion); }));
   // ?open=<id> opens a flow on load (screenshots, reels)
   if (new URLSearchParams(location.search).get('open') === cfg.id) setTimeout(open, 600);
 
@@ -232,6 +271,10 @@ export function flow(cfg) {
     state: () => s,
     set(k, v) { s[k] = v; if (root) foot(); },
     /** change a numeric state key from outside the sheet (e.g. "Add to order" buttons) */
-    add(k, d = 1) { s[k] = Math.max(0, (+s[k] || 0) + d); if (root) foot(); else { cfg.onChange && cfg.onChange(s); refreshBar(); } },
+    add(k, d = 1, source, motion = cfg.motion) {
+      s[k] = Math.max(0, (+s[k] || 0) + d);
+      if (root) foot(); else { cfg.onChange && cfg.onChange(s); refreshBar(); }
+      if (source) carry(source, bar, motion);
+    },
   };
 }

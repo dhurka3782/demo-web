@@ -17,6 +17,8 @@ Nine animated demo sites, one per business type. Use them to (1) screen-record r
 ## Conversion flows (the part that brings customers)
 Every site has a real order / booking flow (`src/flow.js` + `src/flow.css`, one small engine, six themes). It is a demo: nothing is sent anywhere, the last screen says so and offers "I want this for my business" (mailto).
 
+Adding a product now carries a tiny visual token from its card into the cart / quotation pill. Booking and reservation choices travel into the flow sheet. Each business has its own motion: fashion arc, café spin, restaurant ember, hardware blueprint, guesthouse wave, salon glow, jewellery orbit, photography film frame and electronics scan. These are skipped when reduced motion is requested.
+
 | Site | Flow | Entry points |
 |---|---|---|
 | spicefire | Add dishes, pickup or delivery, details, order ticket | "Add to order" on each dish, floating cart pill, nav + footer button |
@@ -38,6 +40,7 @@ One `polish({...})` call at the end of each `main.js` adds the premium details f
 - **Glass nav**: transparent over the hero, frosted once you scroll, hides while reading down, comes back on scroll up.
 - **Film grain** (4-7%) over the whole page, for a printed, cinematic feel with no gradient banding.
 - **Reveals**: section headings rise word by word, stats and FAQ items arrive in sequence, room photos open like a window (clip-path).
+- **Editorial title rule**: each selected section heading draws a fine line in that site's own accent colour as it enters view.
 - **Buttons**: light sweep on hover, focus ring, press feedback. Anchor links glide with Lenis.
 - **One loud colour per site** (60 · 30 · 10). Spice & Fire buttons are now all gold; red stays in the glow and food imagery.
 Options: `nav` (glass colour), `navBlend` (Lumière keeps its difference-blend nav), `grain`, `heads`, `cards`, `media`, `accent` (favicon).
@@ -82,7 +85,7 @@ All backgrounds / visuals are real clips, not emoji. Originals (with the CapCut 
 | aurum | ring-spin (scroll-scrub), sparkle-bg, craft-gold, purity-stamp, forever-necklace |
 | sunsetstay | timelapse-day-to-night (scroll-scrub), room-garden / suite / villa, dinner |
 | brewco | pour-sequence (scroll-scrub), menu-coldbrew / latte / mocha / croissant / cheesecake |
-| framestudio | **no videos yet** (hero-bg + card-01..10 still to generate, still uses gradient cards) |
+| framestudio | hero-bg + card-01..10 (scroll-driven 3D gallery and lightbox) |
 
 Helpers live in `src/core.js`: `video()`, `playInView()`, `scrubber()`.
 Tip: export from CapCut without the watermark and the 56px crop can be removed.

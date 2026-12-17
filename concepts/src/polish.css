@@ -9,6 +9,7 @@ html.locked .px-nav{translate:none}
 
 .px-wm{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
 .px-w{display:inline-block;transform-origin:0 100%;will-change:translate}
+.px-rule{display:block;width:clamp(48px,7vw,92px);height:1px;margin-top:.48em;background:linear-gradient(90deg,var(--px-rule-accent),transparent);transform-origin:left center;box-shadow:0 0 16px color-mix(in srgb,var(--px-rule-accent) 42%,transparent);will-change:transform}
 
 .px-btn{position:relative;overflow:hidden;isolation:isolate;transition:filter .3s,box-shadow .4s}
 .px-btn:hover{filter:brightness(1.06)}

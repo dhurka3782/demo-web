@@ -35,7 +35,7 @@ const PK = { story: ['Story', 'Half day · 150 edited photos · online gallery',
 const KINDS = ['Wedding', 'Engagement', 'Puberty ceremony', 'Baby shoot', 'Birthday', 'Other event'];
 const booked = (d) => (d.getDate() * 5 + d.getMonth() * 2) % 6 === 0 || (d.getDay() === 6 && d.getDate() % 2 === 0);
 const book = flow({
-  id: 'date', name: 'Frame Studio', title: 'Is your date free?', cta: 'Hold my date',
+  id: 'date', name: 'Frame Studio', title: 'Is your date free?', cta: 'Hold my date', motion: 'film',
   theme: { bg: '#141416', fg: '#f2f2ee', mut: '#9a9aa2', line: 'rgba(255,255,255,.16)', card: 'rgba(255,255,255,.05)', acc: '#c8ff3d', on: '#111', font: "Inter, system-ui, sans-serif", head: "'Instrument Serif', Georgia, serif", r: '24px' },
   init: { kind: '', day: '', m: 0, pk: '', venue: '', name: '', phone: '' },
   steps: [
@@ -52,7 +52,7 @@ const book = flow({
   },
 });
 $$('.pk [data-pk]').forEach((p) => {
-  const go = () => { book.set('pk', p.dataset.pk); book.open(); };
+  const go = () => { book.set('pk', p.dataset.pk); book.open(p, 'film'); };
   p.addEventListener('click', go);
   p.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
 });

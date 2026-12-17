@@ -57,7 +57,7 @@ extras({
 const lines = (s) => ITEMS.map((m, i) => ({ m, n: +s['p' + i] || 0 })).filter((x) => x.n);
 const total = (s) => lines(s).reduce((a, x) => a + x.n * x.m[2], 0) + (s.how === 'Delivery' && lines(s).length ? 350 : 0);
 const order = flow({
-  id: 'order', name: 'Thread House', title: 'Order your outfit', cta: 'Place order', persist: true,
+  id: 'order', name: 'Thread House', title: 'Order your outfit', cta: 'Place order', persist: true, motion: 'clothes',
   theme: { bg: '#fff', fg: '#1E1A17', mut: '#6F6A64', line: 'rgba(30,26,23,.16)', card: 'rgba(30,26,23,.05)', acc: '#B9532E', on: '#fff', font: "'Manrope', system-ui, sans-serif", head: "'Fraunces', serif", r: '24px' },
   init: { how: 'Pickup', name: '', phone: '' },
   steps: [
@@ -75,7 +75,7 @@ const order = flow({
 });
 $$('.card .add').forEach((b) => b.addEventListener('click', (e) => {
   e.stopPropagation();
-  order.add('p' + b.dataset.i, 1);
+  order.add('p' + b.dataset.i, 1, b.closest('.card'), 'clothes');
   b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
 }));
 

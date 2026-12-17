@@ -36,7 +36,7 @@ const RATE = { '22K': 27500, '18K': 22500 };
 const TYPES = { ring: ['Ring', 'Everyday or engagement', 0.1, '3 to 8 g'], chain: ['Chain / necklace', 'Plain or patterned', 0.06, '10 to 30 g'], bangle: ['Bangle', 'Single or pair', 0.08, '15 to 35 g'], set: ['Wedding set', 'Necklace, earrings, bangles', 0.14, '40 to 80 g'], custom: ['Custom design', 'Bring a photo or a sketch', 0.18, 'Any weight'] };
 const est = (s) => { const base = s.g * RATE[s.k]; const mk = base * TYPES[s.t][2]; return { base, mk, total: Math.round((base + mk) / 100) * 100 }; };
 const viewing = flow({
-  id: 'estimate', name: 'Aurum Jewellers', title: 'Price your piece', cta: 'Request viewing',
+  id: 'estimate', name: 'Aurum Jewellers', title: 'Price your piece', cta: 'Request viewing', motion: 'gold',
   theme: { bg: '#15110b', fg: '#f6ecd4', mut: '#a99a78', line: 'rgba(230,195,106,.22)', card: 'rgba(230,195,106,.06)', acc: '#e6c36a', on: '#15110b', font: 'Manrope, system-ui, sans-serif', head: "'Bodoni Moda', serif", r: '20px' },
   init: { t: '', k: '22K', stone: 'Plain gold', g: 12, day: '', name: '', phone: '', idea: '' },
   steps: [

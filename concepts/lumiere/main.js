@@ -39,7 +39,7 @@ const SVC = {
 const TIMES = ['9:00 AM', '10:00 AM', '11:00 AM', '12:00 PM', '2:00 PM', '3:00 PM', '4:00 PM', '5:00 PM', '6:00 PM'];
 const takenFor = (d) => TIMES.filter((t, k) => (d.getDate() * 7 + k * 13) % 5 === 0);
 const book = flow({
-  id: 'book', name: 'Lumière Beauty & Bridal', title: 'Book your look', cta: 'Send request',
+  id: 'book', name: 'Lumière Beauty & Bridal', title: 'Book your look', cta: 'Send request', motion: 'beauty',
   theme: { bg: '#150d11', fg: '#f7e6dc', mut: '#b79c94', line: 'rgba(243,198,178,.18)', card: 'rgba(243,198,178,.06)', acc: '#f3c6b2', on: '#2a0f1d', font: 'Jost, system-ui, sans-serif', head: "'Cormorant Garamond', serif", r: '26px' },
   init: { svc: '', day: '', time: '', kind: 'Book the look', event: '', name: '', phone: '', note: '' },
   steps: [
@@ -57,7 +57,7 @@ const book = flow({
   },
 });
 $$('.services li').forEach((li) => {
-  const go = () => { book.set('svc', li.dataset.svc); book.open(); };
+  const go = () => { book.set('svc', li.dataset.svc); book.open(li, 'beauty'); };
   li.addEventListener('click', go);
   li.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
 });

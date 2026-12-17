@@ -66,7 +66,7 @@ function mediaReveal(sels) {
 }
 
 /** Headings rise word by word from behind a mask. */
-function headings(sels) {
+function headings(sels, accent) {
   if (reduce) return;
   sels.forEach((sel) => $$(sel).forEach((h) => {
     if (h.dataset.pxSplit) return;
@@ -91,6 +91,13 @@ function headings(sels) {
     walk(h);
     gsap.from(words, { yPercent: 110, rotate: 4, duration: 1.1, ease: 'power4.out', stagger: 0.06,
       scrollTrigger: { trigger: h, start: 'top 86%' } });
+    const rule = document.createElement('span');
+    rule.className = 'px-rule';
+    rule.setAttribute('aria-hidden', 'true');
+    rule.style.setProperty('--px-rule-accent', accent);
+    h.append(rule);
+    gsap.fromTo(rule, { scaleX: 0, opacity: 0.45 }, { scaleX: 1, opacity: 1, duration: 0.9, delay: 0.12, ease: 'power3.out',
+      scrollTrigger: { trigger: h, start: 'top 86%', once: true } });
   }));
 }
 
@@ -136,7 +143,7 @@ export function polish(o = {}) {
   anchors();
   if (g) grain(g, grainBlend);
   mediaReveal(media);
-  headings(['.ex-head h2', ...heads]);
+  headings(['.ex-head h2', ...heads], accent);
   cards(['.ex-stats', '.ex-faq', ...c]);
   buttons(btns);
   ScrollTrigger.refresh();

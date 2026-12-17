@@ -52,7 +52,7 @@ const big = (s) => lines(s).reduce((a, x) => a + (s['pt' + DISHES.indexOf(x.d)] 
 const itemsTotal = (s) => lines(s).reduce((a, x) => a + x.n * x.d.price, 0) + sLines(s).reduce((a, x) => a + x.n * x.d[2], 0) + xLines(s).reduce((a, x) => a + x.n * x.a[2], 0) + big(s);
 const fee = (s) => (s.mode === 'delivery' ? 250 : 0);
 const order = flow({
-  id: 'order', name: 'Spice & Fire', title: 'Order from Spice & Fire', cta: 'Place order', persist: true,
+  id: 'order', name: 'Spice & Fire', title: 'Order from Spice & Fire', cta: 'Place order', persist: true, motion: 'ember',
   theme: { bg: '#17100c', fg: '#fff4e0', mut: '#b9a48a', line: 'rgba(255,244,224,.14)', card: 'rgba(255,244,224,.05)', acc: '#e8b04a', on: '#1a0d05', font: 'Inter, system-ui, sans-serif', head: "'Playfair Display', serif" },
   init: { mode: 'pickup', portion: 'Regular', when: 'ASAP', spice: 'Medium', note: '', name: '', phone: '', addr: '' },
   steps: [
@@ -81,7 +81,7 @@ const order = flow({
 const addBtn = $('#dAdd');
 let curDish = 0;
 addBtn.addEventListener('click', () => {
-  order.add('d' + curDish, 1);
+  order.add('d' + curDish, 1, $('.d-stage'), 'ember');
   addBtn.classList.remove('pop'); void addBtn.offsetWidth; addBtn.classList.add('pop');
 });
 cursor();

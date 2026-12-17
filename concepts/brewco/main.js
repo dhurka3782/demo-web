@@ -38,7 +38,7 @@ const SIZE = { Regular: 0, Large: 150 };
 const drinks = (s) => mLines(s).filter((x) => x.m[0] !== 'Croissant' && x.m[0] !== 'Cheesecake' && x.m[0] !== 'Brownie').reduce((a, x) => a + x.n, 0);
 const mTotal = (s) => mLines(s).reduce((a, x) => a + x.n * x.m[2], 0) + (s.size === 'Large' ? drinks(s) * SIZE.Large : 0) + (s.shot ? XTRA.Shot : 0) + (s.syrup ? XTRA.Syrup : 0);
 const order = flow({
-  id: 'preorder', name: 'Brew & Co', title: 'Pre-order, skip the queue', cta: 'Place pre-order', persist: true,
+  id: 'preorder', name: 'Brew & Co', title: 'Pre-order, skip the queue', cta: 'Place pre-order', persist: true, motion: 'coffee',
   theme: { bg: '#fbf3e6', fg: '#2a1208', mut: '#8a6f5c', line: 'rgba(42,18,8,.16)', card: 'rgba(42,18,8,.05)', acc: '#ff5a36', on: '#fff', font: "'Bricolage Grotesque', system-ui, sans-serif", head: "'Bricolage Grotesque', sans-serif", r: '26px' },
   init: { when: '15 min', serve: 'Takeaway', size: 'Regular', shot: '', syrup: '', milk: 'Dairy', name: '', phone: '' },
   steps: [
@@ -66,7 +66,7 @@ $$('.bfil button').forEach((b) => b.addEventListener('click', () => {
 }));
 $$('.menu .add').forEach((b) => b.addEventListener('click', (e) => {
   e.stopPropagation();
-  order.add('m' + b.dataset.i, 1);
+  order.add('m' + b.dataset.i, 1, b.closest('li,figure'), 'coffee');
   b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
 }));
 cursor();
@@ -136,6 +136,6 @@ polish({ nav: 'rgba(246,236,220,.8)', accent: '#ff5a36', grain: 0.05, heads: ['.
 
 // extra menu cards (Cappuccino, Masala Tea, Brownie) feed the same pre-order
 $$('.gal .add').forEach((b) => b.addEventListener('click', () => {
-  order.add('m' + b.dataset.i, 1);
+  order.add('m' + b.dataset.i, 1, b.closest('figure'), 'coffee');
   b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
 }));

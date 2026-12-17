@@ -54,7 +54,7 @@ const unitOf = (s, i) => s['u' + i] || unitsOf(ITEMS[i])[0];
 const lines = (s) => ITEMS.map((m, i) => ({ m, i, n: +s['m' + i] || 0, u: unitOf(s, i) })).filter((x) => x.n);
 const count = (s) => lines(s).reduce((a, x) => a + x.n, 0);
 const quote = flow({
-  id: 'quote', name: 'BuildMart Hardware', title: 'Request a quotation', cta: 'Send request', persist: true,
+  id: 'quote', name: 'BuildMart Hardware', title: 'Request a quotation', cta: 'Send request', persist: true, motion: 'blueprint',
   theme: { bg: '#202226', fg: '#f4f4f1', mut: '#a1a1a6', line: 'rgba(255,255,255,.16)', card: 'rgba(255,255,255,.06)', acc: '#ffc400', on: '#16181b', font: "'Inter', system-ui, sans-serif", head: "'Archivo', sans-serif", r: '14px' },
   init: { job: 'Home build', how: 'Pickup', when: 'This week', addr: '', note: '', name: '', phone: '' },
   steps: [
@@ -73,7 +73,7 @@ const quote = flow({
 });
 $$('.cat .add').forEach((b) => b.addEventListener('click', (e) => {
   e.stopPropagation();
-  quote.add('m' + b.dataset.i, 1);
+  quote.add('m' + b.dataset.i, 1, b.closest('.cat'), 'blueprint');
   b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
 }));
 

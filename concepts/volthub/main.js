@@ -73,7 +73,7 @@ extras({
 const pick = (s) => DEV[+s.dev];
 const PAY = [['Cash', 'Pay at the counter'], ['Card', 'Visa or Master at the counter'], ['Installments', '6 months, 0% on selected devices']];
 const reserve = flow({
-  id: 'reserve', name: 'Volt Hub', title: 'Reserve a device', cta: 'Reserve it', persist: true,
+  id: 'reserve', name: 'Volt Hub', title: 'Reserve a device', cta: 'Reserve it', persist: true, motion: 'tech',
   theme: { bg: '#0d1020', fg: '#eef2ff', mut: '#8b93a8', line: 'rgba(255,255,255,.16)', card: 'rgba(255,255,255,.06)', acc: '#22d3ee', on: '#04121a', font: "'Space Grotesk', system-ui, sans-serif", head: "'Sora', sans-serif", r: '24px' },
   init: { dev: '0', cmp: '', pay: 'Cash', when: 'Today', name: '', phone: '' },
   steps: [
@@ -88,7 +88,7 @@ const reserve = flow({
     note: 'On a real site the shop sees the reservation instantly and the device is marked as held, so it is never sold twice.',
   },
 });
-$$('.dev .add').forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); reserve.set('dev', b.dataset.i); reserve.open(); }));
+$$('.dev .add').forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); reserve.set('dev', b.dataset.i); reserve.open(b.closest('.dev'), 'tech'); }));
 
 // cursor glow + card spotlight
 if (!isTouch) {
