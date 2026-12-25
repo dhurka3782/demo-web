@@ -18,3 +18,69 @@ html.locked .px-nav{translate:none}
 .px-btn:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 
 @media(prefers-reduced-motion:reduce){.px-grain{animation:none}.px-nav{transition:none}}
+
+/* The navigation and conversion chrome follow each shop's visual language. */
+body[data-site="threadhouse"] .nav{inset:16px 0 auto;width:min(930px,calc(100% - 32px));margin-inline:auto;padding:11px 18px;border:1px solid #1e1a1720;border-radius:999px;background:rgba(251,250,247,.88);box-shadow:0 14px 44px #1e1a1718;backdrop-filter:blur(18px)}
+body[data-site="threadhouse"] .nav.px-solid{background:rgba(251,250,247,.94)}
+body[data-site="buildmart"] .nav{padding:14px 5vw;border-bottom:2px dashed #ffc40066;background:linear-gradient(90deg,#16181bf2,#16181be0)}
+body[data-site="buildmart"] .nav nav{font:700 .74rem ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+body[data-site="buildmart"] .nav .pill{border-radius:4px;box-shadow:4px 4px 0 #fff2}
+body[data-site="volthub"] .nav{padding:13px 5vw;border-bottom:1px solid #22d3ee55;background:#07090fee}
+body[data-site="volthub"] .nav nav{font:600 .72rem ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase}
+body[data-site="volthub"] .nav .pill{border-radius:8px 2px 8px 2px}
+body[data-site="aurum"] .nav{justify-content:center;gap:clamp(14px,3vw,46px);padding:20px 4vw;border-bottom:1px solid #e6c36a30;background:linear-gradient(#0a0806e8,#0a0806a8,transparent)}
+body[data-site="aurum"] .nav .logo{font-size:1.22rem;letter-spacing:.26em}
+body[data-site="aurum"] .nav nav{margin-left:0;gap:clamp(12px,2vw,30px)}
+body[data-site="aurum"] .nav .navbtn{white-space:nowrap}
+body[data-site="spicefire"] .nav{padding:18px 5vw;border-bottom:1px solid #e8b04a42;background:linear-gradient(#0d0907d9,transparent);backdrop-filter:blur(8px)}
+body[data-site="spicefire"] .nav nav{gap:1rem;font:600 .7rem ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase}
+body[data-site="spicefire"] .nav .btn{border-radius:4px;box-shadow:4px 4px 0 #e0431f66}
+body[data-site="brewco"] .nav{inset:14px 0 auto;width:min(760px,calc(100% - 28px));margin-inline:auto;padding:12px 17px;border:1px solid #6f351e33;border-radius:18px 18px 28px 28px;background:rgba(246,236,220,.9);box-shadow:0 12px 36px #2a120822;backdrop-filter:blur(16px)}
+body[data-site="brewco"] .nav.px-solid{background:rgba(246,236,220,.97)}
+body[data-site="brewco"] .nav .pill{border-radius:12px 12px 22px 22px}
+body[data-site="sunsetstay"] .nav{inset:16px 0 auto;width:92%;margin-inline:auto;padding:14px 22px;border:1px solid #fff5;border-radius:14px 14px 28px 28px;background:rgba(31,20,58,.42);backdrop-filter:blur(18px)}
+body[data-site="sunsetstay"] .nav .pill{background:linear-gradient(120deg,#ffd27a,#ff9b50);border-radius:14px 14px 24px 24px}
+body[data-site="lumiere"] .nav{inset:20px 0 auto;width:calc(100% - 48px);max-width:1180px;margin-inline:auto;padding:10px 0}
+body[data-site="lumiere"] .nav .logo{font-size:1.9rem;font-weight:300;letter-spacing:.08em}
+body[data-site="lumiere"] .nav .navbook{border-radius:2px;padding:12px 22px}
+body[data-site="framestudio"] .nav{padding:16px 5vw;border-block:1px solid #c8ff3d55;background:linear-gradient(90deg,#0e0e10ed,#0e0e10bd);backdrop-filter:blur(12px)}
+body[data-site="framestudio"] .nav nav{font:500 .72rem ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase}
+body[data-site="framestudio"] .nav .pill{border-radius:3px;box-shadow:inset 0 0 0 1px #111}
+
+body[data-site="threadhouse"] .ribbon{border-radius:5px 18px 18px 5px;background:#1e1a17}
+body[data-site="threadhouse"] .ribbon-cta{border-radius:8px 22px 22px 8px;background:#b9532e;color:#fff}
+body[data-site="buildmart"] .ribbon{border-radius:4px;border:1px dashed #ffc400;background:#16181b}
+body[data-site="buildmart"] .ribbon-cta{border-radius:4px;background:#ffc400;color:#16181b;box-shadow:4px 4px 0 #0008}
+body[data-site="volthub"] .ribbon{border-radius:8px 2px 8px 2px;border:1px solid #22d3ee55;background:#080c12}
+body[data-site="volthub"] .ribbon-cta{border-radius:8px 2px 8px 2px;background:#22d3ee;color:#04121a}
+body[data-site="aurum"] .ribbon{border-radius:3px;background:#120d05;border:1px solid #c9a46a66;color:#f3e7c8}
+body[data-site="aurum"] .ribbon-cta{border-radius:3px;background:#c9a46a;color:#17120a}
+body[data-site="spicefire"] .ribbon{border-radius:4px;background:#0d0907;border:1px solid #e8b04a55}
+body[data-site="spicefire"] .ribbon-cta{border-radius:4px;background:#e8b04a;color:#1a0d05}
+body[data-site="brewco"] .ribbon{border-radius:12px 12px 20px 20px;background:#2a1208}
+body[data-site="brewco"] .ribbon-cta{border-radius:12px 12px 22px 22px;background:#ff5a36;color:#fff}
+body[data-site="sunsetstay"] .ribbon{border-radius:14px;background:#2a1346cc;border:1px solid #fff4}
+body[data-site="sunsetstay"] .ribbon-cta{border-radius:14px 14px 26px 26px;background:#ffad68;color:#2b1000}
+body[data-site="lumiere"] .ribbon{border-radius:2px;background:#1b0a14;border:1px solid #f59db655;letter-spacing:.12em}
+body[data-site="lumiere"] .ribbon-cta{border-radius:2px;background:#f3c6b2;color:#2a0f1d;letter-spacing:.04em}
+body[data-site="framestudio"] .ribbon{border-radius:3px;border:1px dashed #c8ff3d;background:#0e0e10}
+body[data-site="framestudio"] .ribbon-cta{border-radius:3px;background:#c8ff3d;color:#111}
+
+body[data-site="threadhouse"] .foot{display:inline-block;margin-top:1.5rem;padding:12px 18px;border-left:3px solid #b9532e;background:#fff5}
+body[data-site="buildmart"] .foot{font: .68rem ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;border-top:1px dashed currentColor;padding-top:14px}
+body[data-site="volthub"] .foot{font: .68rem ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase}
+body[data-site="aurum"] .foot{font-family:var(--disp);font-style:italic;letter-spacing:.08em}
+body[data-site="spicefire"] footer{display:inline-block;padding:12px 18px;border:1px solid #e8b04a33;letter-spacing:.14em;text-transform:uppercase}
+body[data-site="brewco"] .foot{display:inline-block;padding:12px 20px;border-radius:999px;background:#2a120811;font-size:.72rem;letter-spacing:.08em}
+body[data-site="sunsetstay"] .foot{display:inline-block;padding:12px 18px;border:1px solid #fff5;border-radius:999px;backdrop-filter:blur(10px)}
+body[data-site="lumiere"] .foot{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase}
+body[data-site="framestudio"] .foot{font: .68rem ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase}
+body[data-site="threadhouse"] .visit .cta{border-radius:8px 24px 8px 24px}
+body[data-site="buildmart"] .visit .cta{border-radius:4px;box-shadow:5px 5px 0 #0004}
+body[data-site="volthub"] .visit .cta{border-radius:10px 2px 10px 2px;letter-spacing:.08em;text-transform:uppercase}
+body[data-site="aurum"] .visit .cta{border-radius:2px;padding-inline:clamp(28px,5vw,72px);letter-spacing:.22em}
+body[data-site="spicefire"] .visit .btn,body[data-site="spicefire"] .visit .cta{border-radius:4px;letter-spacing:.12em;text-transform:uppercase}
+body[data-site="brewco"] .visit .cta{border-radius:14px 14px 28px 28px}
+body[data-site="sunsetstay"] .visit .cta{border-radius:4px 24px 4px 24px}
+body[data-site="lumiere"] .visit .cta{border-radius:2px;letter-spacing:.18em}
+body[data-site="framestudio"] .visit .cta{border-radius:3px;letter-spacing:.1em;text-transform:uppercase}

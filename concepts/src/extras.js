@@ -64,8 +64,18 @@ const stars = (n = 5) => '★'.repeat(n) + '☆'.repeat(5 - n);
  */
 export function extras(o) {
   const T = o.theme;
+  const site = document.body.dataset.site || 'concept';
+  const faqHeadings = {
+    threadhouse: 'Fit and fabric', buildmart: 'Project notes', volthub: 'Before you reserve', aurum: 'The finer details',
+    spicefire: 'From our kitchen', brewco: 'Before your first sip', sunsetstay: 'Plan your stay', lumiere: 'Your appointment', framestudio: 'Booking notes',
+  };
+  const visitHeadings = {
+    threadhouse: 'Come try it on', buildmart: 'Find the trade desk', volthub: 'Pickup and support', aurum: 'Visit the atelier',
+    spicefire: 'Come hungry', brewco: 'Find your coffee', sunsetstay: 'Arrive by the coast', lumiere: 'Find the studio', framestudio: 'Meet behind the lens',
+  };
   const sec = document.createElement('section');
-  sec.className = 'ex';
+  sec.className = `ex ex--${site}`;
+  sec.dataset.site = site;
   sec.id = 'info';
   sec.style.cssText = `--ex-bg:${T.bg};--ex-fg:${T.fg};--ex-mut:${T.mut};--ex-line:${T.line};--ex-card:${T.card};--ex-acc:${T.acc};--ex-on:${T.on};--ex-font:${T.font};--ex-head:${T.head}`;
   const v = o.visit;
@@ -73,15 +83,30 @@ export function extras(o) {
   const today = colombo().day;
   const hoursRows = [1, 2, 3, 4, 5, 6, 0].map((d) => `<li${d === today ? ' class="now"' : ''}><span>${DAYS[d]}</span><b>${v.hours[d] ? `${t12(v.hours[d][0])} – ${t12(v.hours[d][1])}` : 'Closed'}</b></li>`).join('');
   const map = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(v.street + ', Batticaloa, Sri Lanka')}`;
+  const faqItems = o.faq.map(([q, a], i) => {
+    const n = String(i + 1).padStart(2, '0');
+    const labels = {
+      threadhouse: `<small>STYLE NOTE ${n}</small><b>${q}</b><i>↗</i>`,
+      buildmart: `<code>SPEC / ${n}</code><b>${q}</b><i>+</i>`,
+      volthub: `<small>HELP-${n}</small><b>${q}</b><i>+</i>`,
+      aurum: `<em>${['I','II','III','IV','V'][i]}</em><b>${q}</b><i>+</i>`,
+      spicefire: `<small>Q.${n}</small><b>${q}</b><i>+</i>`,
+      brewco: `<i class="ex-qnum">${n}</i><b>${q}</b><i>+</i>`,
+      sunsetstay: `<small>STAY ${n}</small><b>${q}</b><i>+</i>`,
+      lumiere: `<span class="ex-qstar">✦</span><b>${q}</b><i>+</i>`,
+      framestudio: `<code>FRAME ${n}</code><b>${q}</b><i>+</i>`,
+    }[site] || `<b>${q}</b><i>+</i>`;
+    return `<details class="ex-q ex-q--${site}"><summary>${labels}</summary><p>${a}</p></details>`;
+  }).join('');
   sec.innerHTML = `
     ${o.stats ? `<div class="ex-stats">${o.stats.map(([n, sfx, l]) => `<div><b><span data-n="${n}">${n}</span>${sfx}</b><small>${l}</small></div>`).join('')}</div>` : ''}
     <div class="ex-head"><p class="ex-eye">${o.eyebrow || 'Loved locally'}</p><h2>${o.title}</h2></div>
     <div class="ex-rv" tabindex="0" aria-label="Customer reviews, scroll sideways">${o.reviews.map((r) => `<figure class="ex-card"><div class="ex-stars" role="img" aria-label="${r.n} out of 5 stars">${stars(r.n)}</div><blockquote>${esc(r.t)}</blockquote><figcaption>${esc(r.who)}</figcaption></figure>`).join('')}</div>
     <p class="ex-note">Sample reviews for this concept. Your real customer reviews go here.</p>
     <div class="ex-grid">
-      <div class="ex-faq"><h3>Good to know</h3>${o.faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>
+      <div class="ex-faq ex-faq--${site}"><h3>${faqHeadings[site] || 'Good to know'}</h3>${faqItems}</div>
       <div class="ex-visit">
-        <h3>Visit us</h3>
+        <h3>${visitHeadings[site] || 'Visit us'}</h3>
         <div class="ex-open ${status.open ? 'is-open' : ''}"><i></i><b>${status.open ? 'Open now' : 'Closed now'}</b><span>${status.text}</span></div>
         <ul class="ex-hours">${hoursRows}</ul>
         <address>${esc(v.street)}, Batticaloa<br><a href="tel:${v.phone.replace(/\s/g, '')}">${esc(v.phone)}</a></address>

@@ -122,19 +122,25 @@ export function flow(cfg) {
 
   function build() {
     root = document.createElement('div');
-    root.className = 'fl';
+    const skin = (cfg.name || cfg.id || 'default').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '');
+    const presentation = cfg.presentation || 'sheet';
+    root.className = `fl fl--${skin} fl-mode-${presentation}`;
+    root.dataset.skin = skin;
+    root.dataset.presentation = presentation;
     root.setAttribute('data-lenis-prevent', '');
     root.setAttribute('aria-hidden', 'true');
     root.style.cssText = `--fl-bg:${T.bg};--fl-fg:${T.fg};--fl-mut:${T.mut};--fl-line:${T.line};--fl-card:${T.card};--fl-acc:${T.acc};--fl-on:${T.on};--fl-font:${T.font};--fl-head:${T.head};--fl-r:${T.r}`;
     root.innerHTML = `<div class="fl-bd"></div>
-      <div class="fl-sheet" role="dialog" aria-modal="true" aria-label="${esc(cfg.title)}" tabindex="-1">
+      <div class="fl-sheet" role="${presentation === 'inline' ? 'region' : 'dialog'}" ${presentation === 'inline' ? '' : 'aria-modal="true"'} aria-label="${esc(cfg.title)}" tabindex="-1">
         <div class="fl-grab"></div>
         <header class="fl-h"><div><small class="fl-k"></small><h3 class="fl-t"></h3></div><button type="button" class="fl-x" aria-label="Close">✕</button></header>
         <div class="fl-prog"><i></i></div>
         <div class="fl-body" aria-live="polite"></div>
         <footer class="fl-f"><div class="fl-sum"></div><div class="fl-btns"><button type="button" class="fl-back">Back</button><button type="button" class="fl-next"></button></div></footer>
       </div>`;
-    document.body.appendChild(root);
+    const mount = cfg.mount && $(cfg.mount);
+    if (mount) mount.after(root);
+    else document.body.appendChild(root);
 
     el('.fl-bd').onclick = close;
     el('.fl-x').onclick = close;
@@ -142,7 +148,7 @@ export function flow(cfg) {
     el('.fl-next').onclick = () => (i === n - 1 ? finish() : go(1));
     root.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') return close();
-      if (e.key !== 'Tab') return;
+      if (e.key !== 'Tab' || presentation === 'inline') return;
       const f = $$('button:not([disabled]),input,a[href]', el('.fl-sheet')).filter((x) => x.offsetParent);
       if (!f.length) return;
       const a = f[0], z = f[f.length - 1];
@@ -189,7 +195,18 @@ export function flow(cfg) {
     body.innerHTML = (st.hint ? `<p class="fl-hint">${st.hint}</p>` : '') + st.body(s);
     body.scrollTop = animate ? 0 : sc;
     gsap.to(el('.fl-prog i'), { width: ((i + 1) / n) * 100 + '%', duration: reduce ? 0 : 0.5, ease: 'power3.out' });
-    if (animate && !reduce) gsap.from(body.children, { y: 18, opacity: 0, duration: 0.45, stagger: 0.05, ease: 'power3.out' });
+    const arrivals = {
+      threadhouse: { x: 28, y: 8, rotate: -1.5, duration: 0.62, ease: 'back.out(1.35)' },
+      buildmarthardware: { x: -22, y: 0, opacity: 0.25, duration: 0.38, ease: 'power2.out' },
+      volthub: { y: 0, rotateY: -8, transformPerspective: 700, duration: 0.56, ease: 'power3.out' },
+      aurumjewellers: { y: 12, scale: 0.94, duration: 0.9, ease: 'power3.out' },
+      spicefire: { y: 28, scale: 0.96, duration: 0.42, ease: 'power4.out' },
+      brewco: { y: 18, scale: 0.96, rotate: 1.5, duration: 0.72, ease: 'power2.out' },
+      sunsetstay: { y: -18, scaleX: 0.97, duration: 0.78, ease: 'power2.out' },
+      lumierebeautybridal: { y: 16, scale: 0.98, filter: 'blur(5px)', duration: 0.72, ease: 'power3.out' },
+      framestudio: { x: 20, rotate: 2, duration: 0.68, ease: 'power2.out' },
+    }[root.dataset.skin] || { y: 18, duration: 0.45, ease: 'power3.out' };
+    if (animate && !reduce) gsap.from(body.children, { ...arrivals, opacity: 0, stagger: 0.05 });
     foot();
   }
 
@@ -227,10 +244,31 @@ export function flow(cfg) {
     root.classList.add('on'); // visible BEFORE draw(): gsap.from() on display:none rows never plays
     root.setAttribute('aria-hidden', 'false');
     draw(true);
-    lock(true);
+    const inline = cfg.presentation === 'inline';
+    lock(!inline);
     if (source?.getBoundingClientRect) carry(source, el('.fl-sheet'), motion);
-    if (!reduce) {
-      gsap.fromTo(el('.fl-sheet'), { yPercent: 8, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.55, ease: 'power4.out' });
+    if (inline) {
+      root.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    } else if (!reduce) {
+      const entrances = {
+        threadhouse: [{ yPercent: 12, rotate: -1 }, { duration: 0.62, ease: 'back.out(1.25)' }],
+        buildmarthardware: [{ xPercent: 5, opacity: 0 }, { duration: 0.42, ease: 'power2.out' }],
+        volthub: [{ yPercent: 5, rotateY: 7, opacity: 0 }, { duration: 0.58, ease: 'power3.out' }],
+        aurumjewellers: [{ scale: 0.92, opacity: 0 }, { duration: 0.9, ease: 'power3.out' }],
+        spicefire: [{ yPercent: 7, scale: 0.97, opacity: 0 }, { duration: 0.4, ease: 'power4.out' }],
+        brewco: [{ yPercent: 10, rotate: 1.5, opacity: 0 }, { duration: 0.72, ease: 'power2.out' }],
+        sunsetstay: [{ yPercent: 9, scaleX: 0.98, opacity: 0 }, { duration: 0.8, ease: 'power2.out' }],
+        lumierebeautybridal: [{ scale: 0.96, filter: 'blur(8px)', opacity: 0 }, { duration: 0.72, ease: 'power3.out' }],
+        framestudio: [{ yPercent: 6, rotate: -1.5, opacity: 0 }, { duration: 0.7, ease: 'power2.out' }],
+      }[root.dataset.skin] || [{ yPercent: 8, opacity: 0 }, { duration: 0.55, ease: 'power4.out' }];
+      const presentation = cfg.presentation || 'sheet';
+      const modeFrom = {
+        drawer: { xPercent: 14, yPercent: 0 },
+        page: { yPercent: 4, xPercent: 0, rotate: 0 },
+        dialog: { scale: 0.92, yPercent: 0 },
+        sheet: {},
+      }[presentation] || {};
+      gsap.fromTo(el('.fl-sheet'), { ...entrances[0], ...modeFrom }, { yPercent: 0, xPercent: 0, scale: 1, rotate: 0, rotateY: 0, opacity: 1, filter: 'blur(0px)', ...entrances[1] });
       gsap.fromTo(el('.fl-bd'), { opacity: 0 }, { opacity: 1, duration: 0.4 });
     }
     setTimeout(() => el('.fl-sheet').focus({ preventScroll: true }), 50);
@@ -250,7 +288,7 @@ export function flow(cfg) {
     if (!bar) {
       bar = document.createElement('button');
       bar.type = 'button';
-      bar.className = 'fl-bar';
+      bar.className = `fl-bar fl-bar--${root.dataset.skin}`;
       bar.style.cssText = `--fl-bg:${T.bg};--fl-fg:${T.fg};--fl-acc:${T.acc};--fl-on:${T.on};--fl-font:${T.font}`;
       bar.onclick = () => open(bar, cfg.motion);
       document.body.appendChild(bar);

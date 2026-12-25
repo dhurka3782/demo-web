@@ -49,7 +49,7 @@ export function preload(done) {
         duration: reduce ? 0.08 : 0.55,
         ease: 'power4.inOut',
         onStart() {
-          document.documentElement.classList.remove('locked');
+          if (!document.querySelector('.fl.on:not(.fl-mode-inline)')) document.documentElement.classList.remove('locked');
           done();
         },
         onComplete: () => pre.remove(),
@@ -155,6 +155,12 @@ export function contactHref(siteName) {
 
 /** Honest "concept" ribbon + CTA so every demo sells you. Also wires every dead href="#" button. */
 export function ribbon(siteName) {
+  const site = {
+    'Thread House': 'threadhouse', 'BuildMart Hardware': 'buildmart', 'Volt Hub': 'volthub',
+    'Aurum Jewellers': 'aurum', 'Spice & Fire': 'spicefire', 'Brew & Co': 'brewco',
+    'Sunset Stay': 'sunsetstay', 'Lumière Beauty & Bridal': 'lumiere', 'Frame Studio': 'framestudio',
+  }[siteName] || 'concept';
+  document.body.dataset.site = site;
   const href = contactHref(siteName);
   const wrap = document.createElement('div');
   wrap.innerHTML = `

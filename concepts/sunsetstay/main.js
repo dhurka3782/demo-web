@@ -46,7 +46,7 @@ const outStrip = (s) => {
 };
 const price = (s) => (s.room ? ROOMS[s.room][2] * N(s) + (s.dinner === 'yes' ? DINNER * s.guests : 0) : 0);
 const stay = flow({
-  id: 'stay', name: 'Sunset Stay', title: 'Plan your stay', cta: 'Send request', motion: 'wave',
+  id: 'stay', name: 'Sunset Stay', title: 'Plan your stay', cta: 'Send request', motion: 'wave', presentation: 'page',
   theme: { bg: '#121638', fg: '#fff', mut: '#9aa0cf', line: 'rgba(255,255,255,.16)', card: 'rgba(255,255,255,.06)', acc: '#ffd27a', on: '#2b1000', font: "'DM Sans', system-ui, sans-serif", head: 'Fraunces, serif', r: '28px' },
   init: { day: '', out: '', nights: '2', room: '', dinner: 'no', guests: '2', kids: '0', name: '', phone: '' },
   steps: [

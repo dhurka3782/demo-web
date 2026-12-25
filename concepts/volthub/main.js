@@ -73,7 +73,7 @@ extras({
 const pick = (s) => DEV[+s.dev];
 const PAY = [['Cash', 'Pay at the counter'], ['Card', 'Visa or Master at the counter'], ['Installments', '6 months, 0% on selected devices']];
 const reserve = flow({
-  id: 'reserve', name: 'Volt Hub', title: 'Reserve a device', cta: 'Reserve it', persist: true, motion: 'tech',
+  id: 'reserve', name: 'Volt Hub', title: 'Reserve a device', cta: 'Reserve it', persist: true, motion: 'tech', presentation: 'dialog',
   theme: { bg: '#0d1020', fg: '#eef2ff', mut: '#8b93a8', line: 'rgba(255,255,255,.16)', card: 'rgba(255,255,255,.06)', acc: '#22d3ee', on: '#04121a', font: "'Space Grotesk', system-ui, sans-serif", head: "'Sora', sans-serif", r: '24px' },
   init: { dev: '0', cmp: '', pay: 'Cash', when: 'Today', name: '', phone: '' },
   steps: [

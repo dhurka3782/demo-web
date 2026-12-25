@@ -49,3 +49,75 @@
 .ex-btn.alt{background:transparent;color:var(--ex-fg);border:1px solid var(--ex-line)}
 .ex-btn:hover{transform:translateY(-3px)}
 .ex a:focus-visible{outline:2px solid var(--ex-acc);outline-offset:3px}
+
+/* Reviews, FAQ and visit details use distinct layouts for each kind of business. */
+body[data-site="threadhouse"] .ex{padding-top:8vh}
+body[data-site="threadhouse"] .ex-rv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;padding:0;margin:0 0 24px;gap:12px}
+body[data-site="threadhouse"] .ex-card{width:auto;min-height:240px;border-radius:4px 22px 4px 22px;background:var(--ex-bg);box-shadow:8px 8px 0 color-mix(in srgb,var(--ex-acc) 12%,transparent)}
+body[data-site="threadhouse"] .ex-faq details{border:1px solid var(--ex-line);border-radius:4px 16px 4px 16px;padding:0 16px;margin:0 0 10px;background:var(--ex-card)}
+body[data-site="threadhouse"] .ex-visit{border-radius:4px 28px 4px 28px;box-shadow:10px 10px 0 color-mix(in srgb,var(--ex-acc) 13%,transparent)}
+body[data-site="buildmart"] .ex{background-image:linear-gradient(var(--ex-line) 1px,transparent 1px),linear-gradient(90deg,var(--ex-line) 1px,transparent 1px);background-size:42px 42px}
+body[data-site="buildmart"] .ex-stats{border-radius:3px;border-style:dashed}
+body[data-site="buildmart"] .ex-rv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible;padding:0;margin:0 0 24px}
+body[data-site="buildmart"] .ex-card{width:auto;border-radius:3px;border-style:dashed;background:var(--ex-bg)}
+body[data-site="buildmart"] .ex-faq details{border:1px dashed var(--ex-line);padding:0 14px;margin-bottom:8px}
+body[data-site="buildmart"] .ex-visit{border-radius:4px;border:2px solid var(--ex-line);box-shadow:6px 6px 0 color-mix(in srgb,var(--ex-acc) 18%,transparent)}
+body[data-site="volthub"] .ex-stats{border-radius:10px 2px 10px 2px}
+body[data-site="volthub"] .ex-rv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;padding:0;margin:0 0 28px}
+body[data-site="volthub"] .ex-card{width:auto;min-height:215px;border-radius:12px 2px 12px 2px;background:linear-gradient(145deg,var(--ex-card),transparent);font-family:ui-monospace,monospace}
+body[data-site="volthub"] .ex-faq{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+body[data-site="volthub"] .ex-faq h3{grid-column:1/-1}
+body[data-site="volthub"] .ex-faq details{border:1px solid var(--ex-line);padding:0 12px;margin-bottom:8px;border-radius:8px 2px 8px 2px}
+body[data-site="volthub"] .ex-visit{border-radius:12px 2px 12px 2px;background-image:linear-gradient(var(--ex-line) 1px,transparent 1px);background-size:100% 28px}
+body[data-site="aurum"] .ex-stats{border-radius:0;background:transparent;gap:0}
+body[data-site="aurum"] .ex-stats div{border-right:1px solid var(--ex-line)}
+body[data-site="aurum"] .ex-rv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;padding:0;margin:0 0 28px}
+body[data-site="aurum"] .ex-card{width:auto;min-height:210px;border-radius:0;border-inline:0;border-top:1px solid var(--ex-line);background:transparent}
+body[data-site="aurum"] .ex-faq details{border-top:1px solid color-mix(in srgb,var(--ex-acc) 30%,transparent)}
+body[data-site="aurum"] .ex-faq summary{font-family:var(--ex-head);font-weight:400;letter-spacing:.02em}
+body[data-site="aurum"] .ex-visit{border-radius:0;border:1px solid color-mix(in srgb,var(--ex-acc) 30%,transparent);background:linear-gradient(145deg,var(--ex-card),transparent)}
+body[data-site="spicefire"] .ex-rv{gap:10px}
+body[data-site="spicefire"] .ex-card{border-radius:3px 22px 3px 22px;background:radial-gradient(ellipse at 100% 0%,color-mix(in srgb,var(--ex-acc) 14%,var(--ex-bg)),var(--ex-card) 62%)}
+body[data-site="spicefire"] .ex-faq details{padding-inline:16px;background:#fff1;border-radius:3px;margin-bottom:7px}
+body[data-site="spicefire"] .ex-faq details[open]{background:color-mix(in srgb,var(--ex-acc) 10%,transparent)}
+body[data-site="spicefire"] .ex-visit{border-radius:3px;border-top:3px solid var(--ex-acc)}
+body[data-site="brewco"] .ex-stats{border-radius:28px 28px 8px 8px}
+body[data-site="brewco"] .ex-rv{padding-top:8px}
+body[data-site="brewco"] .ex-card{border-radius:24px 24px 10px 10px;box-shadow:0 8px 0 color-mix(in srgb,var(--ex-acc) 14%,transparent)}
+body[data-site="brewco"] .ex-faq details{border-top:1px dotted var(--ex-line)}
+body[data-site="brewco"] .ex-faq summary::after{border-radius:12px 12px 50% 50%;background:var(--ex-card)}
+body[data-site="brewco"] .ex-visit{border-radius:28px 28px 10px 10px}
+body[data-site="sunsetstay"] .ex{background-image:radial-gradient(ellipse 70% 40% at 100% 0%,color-mix(in srgb,var(--ex-acc) 13%,transparent),transparent)}
+body[data-site="sunsetstay"] .ex-rv{scroll-padding-inline:5vw}
+body[data-site="sunsetstay"] .ex-card{border-radius:4px 30px 4px 30px;background:linear-gradient(145deg,#fff2,var(--ex-card))}
+body[data-site="sunsetstay"] .ex-grid{grid-template-columns:1fr 1.1fr}
+body[data-site="sunsetstay"] .ex-visit{order:-1;border-radius:4px 30px 4px 30px;background:linear-gradient(145deg,color-mix(in srgb,var(--ex-acc) 12%,var(--ex-card)),var(--ex-card))}
+body[data-site="sunsetstay"] .ex-faq details{border:1px solid var(--ex-line);border-radius:4px 16px 4px 16px;margin-bottom:8px;padding:0 14px}
+body[data-site="lumiere"] .ex-head{text-align:center}
+body[data-site="lumiere"] .ex-head h2{margin-inline:auto}
+body[data-site="lumiere"] .ex-rv{justify-content:center;flex-wrap:wrap;overflow:visible;padding:0;margin:0 0 28px}
+body[data-site="lumiere"] .ex-card{width:min(30%,320px);min-width:220px;border-radius:2px 26px 2px 26px;background:linear-gradient(160deg,color-mix(in srgb,var(--ex-acc) 12%,var(--ex-card)),var(--ex-card))}
+body[data-site="lumiere"] .ex-faq details{border:0;border-bottom:1px solid var(--ex-line)}
+body[data-site="lumiere"] .ex-faq summary::after{content:"✦";border:0;border-radius:0;color:var(--ex-acc)}
+body[data-site="lumiere"] .ex-faq details[open] summary::after{transform:rotate(45deg);background:transparent;color:var(--ex-acc)}
+body[data-site="lumiere"] .ex-visit{border-radius:2px 28px 2px 28px;backdrop-filter:blur(18px)}
+body[data-site="framestudio"] .ex-stats{border-radius:2px;border:8px solid color-mix(in srgb,var(--ex-acc) 17%,var(--ex-bg));outline:1px dashed var(--ex-acc);outline-offset:-4px}
+body[data-site="framestudio"] .ex-rv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;padding:0;margin:0 0 28px}
+body[data-site="framestudio"] .ex-card{width:auto;min-height:220px;border-radius:3px;border:1px dashed var(--ex-acc);background:var(--ex-bg)}
+body[data-site="framestudio"] .ex-faq{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+body[data-site="framestudio"] .ex-faq h3{grid-column:1/-1}
+body[data-site="framestudio"] .ex-faq details{border-top:2px solid var(--ex-line)}
+body[data-site="framestudio"] .ex-faq summary::after{border-radius:3px;border-style:dashed}
+body[data-site="framestudio"] .ex-visit{border-radius:3px;border:8px solid color-mix(in srgb,var(--ex-acc) 16%,var(--ex-bg));outline:1px dashed var(--ex-acc);outline-offset:-4px}
+.ex-q summary{display:grid!important;grid-template-columns:auto 1fr auto;gap:10px!important;align-items:center!important}.ex-q summary::after{display:none!important;content:none!important}.ex-q summary>b{font:inherit;font-weight:600}.ex-q summary>i:last-child{font-style:normal;flex:none;width:28px;height:28px;display:grid;place-items:center;border:1px solid var(--ex-line);border-radius:50%;transition:transform .3s,background .3s,color .3s}.ex-q[open] summary>i:last-child{transform:rotate(45deg);background:var(--ex-acc);color:var(--ex-on)}
+body[data-site="threadhouse"] .ex-q summary{grid-template-columns:1fr auto}.ex-q--threadhouse summary small{grid-column:1/-1;font-size:.62rem;letter-spacing:.16em;color:var(--ex-acc)}.ex-q--threadhouse summary>b{font-family:var(--ex-head)}.ex-q--threadhouse summary>i{font-size:1.1rem}
+body[data-site="buildmart"] .ex-q summary{grid-template-columns:1fr auto}.ex-q--buildmart summary code{grid-column:1/-1;font:.65rem ui-monospace,monospace;letter-spacing:.1em;color:var(--ex-acc)}.ex-q--buildmart summary>b{font:600 .94rem ui-monospace,monospace}.ex-q--buildmart summary>i{border-radius:2px}
+body[data-site="volthub"] .ex-q summary{grid-template-columns:auto 1fr auto}.ex-q--volthub summary small{font:.62rem ui-monospace,monospace;color:var(--ex-acc);writing-mode:vertical-rl}.ex-q--volthub summary>b{font-size:.88rem}.ex-q--volthub summary>i{border-radius:4px}
+body[data-site="aurum"] .ex-q summary{grid-template-columns:36px 1fr auto}.ex-q--aurum summary>em{font:italic 1.2rem var(--ex-head);color:var(--ex-acc)}.ex-q--aurum summary>b{font:400 1rem var(--ex-head)}.ex-q--aurum summary>i{border:0;border-radius:0;color:var(--ex-acc)}
+body[data-site="spicefire"] .ex-q summary{grid-template-columns:54px 1fr auto}.ex-q--spicefire summary small{font:700 .68rem ui-monospace,monospace;color:var(--ex-acc)}.ex-q--spicefire summary>b{font-family:var(--ex-head)}.ex-q--spicefire summary>i{border-radius:3px}
+body[data-site="brewco"] .ex-q summary{grid-template-columns:34px 1fr auto}.ex-q--brewco .ex-qnum{font:700 .65rem ui-monospace,monospace;color:var(--ex-acc);font-style:normal}.ex-q--brewco summary>b{font-weight:700}.ex-q--brewco summary>i{border-radius:12px 12px 50% 50%}
+body[data-site="sunsetstay"] .ex-q summary{grid-template-columns:62px 1fr auto}.ex-q--sunsetstay summary small{font-size:.62rem;letter-spacing:.12em;color:var(--ex-acc)}.ex-q--sunsetstay summary>b{font-family:var(--ex-head);font-weight:500}.ex-q--sunsetstay summary>i{border-radius:4px 12px 4px 12px}
+body[data-site="lumiere"] .ex-q summary{grid-template-columns:24px 1fr auto}.ex-q--lumiere .ex-qstar{color:var(--ex-acc)}.ex-q--lumiere summary>b{font-weight:500;letter-spacing:.02em}.ex-q--lumiere summary>i{border:0;color:var(--ex-acc)}
+body[data-site="framestudio"] .ex-q summary{grid-template-columns:78px 1fr auto}.ex-q--framestudio summary code{font:600 .6rem ui-monospace,monospace;color:var(--ex-acc)}.ex-q--framestudio summary>b{font-size:.92rem}.ex-q--framestudio summary>i{border-radius:3px;border-style:dashed}
+@media(max-width:860px){body[data-site="threadhouse"] .ex-rv,body[data-site="buildmart"] .ex-rv,body[data-site="volthub"] .ex-rv,body[data-site="aurum"] .ex-rv,body[data-site="framestudio"] .ex-rv{grid-template-columns:1fr}body[data-site="threadhouse"] .ex-card,body[data-site="buildmart"] .ex-card,body[data-site="volthub"] .ex-card,body[data-site="aurum"] .ex-card,body[data-site="framestudio"] .ex-card{min-height:0}body[data-site="sunsetstay"] .ex-grid{grid-template-columns:1fr}}
+@media(max-width:620px){body[data-site="lumiere"] .ex-card{width:100%;min-width:0}body[data-site="volthub"] .ex-faq,body[data-site="framestudio"] .ex-faq{grid-template-columns:1fr}}
