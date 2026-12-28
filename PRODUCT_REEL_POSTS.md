@@ -16,7 +16,7 @@ Goal: website clients in Batticaloa and Sri Lanka, with product proof. Every ree
 | 2 | Day 4 | 7:30 PM | **Wayvert** | Broadest appeal, most shareable |
 | 3 | Day 7 | 7:30 PM | **Faviqo** | Designer / developer audience, proof you ship |
 
-Same days and times in week 2. In between: a story every day and one concept reel (Spice & Fire, Aurum, ...) from `CONTENT_CALENDAR.md`. After 14 days open Insights and repost the best format.
+Same days and times in week 2. In between: a story every day. After 14 days open Insights and repost the best format.
 
 Why this order: QRinst talks to the people who buy websites from you. Wayvert is the one people forward. Faviqo is for credibility with developers and designers.
 
